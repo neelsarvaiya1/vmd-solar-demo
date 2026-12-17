@@ -1,0 +1,157 @@
+    "service.cta": "Send a service request", "service.demo": "Demo form • No request is actually sent.",
+    "enquiry.eyebrow": "Contact", "enquiry.title": "Send your enquiry",
+    "enquiry.lede": "Fill in your details about a product or service. This is a demo form only.",
+    "enquiry.wa.k": "Quick question on WhatsApp", "enquiry.wa.v": "Message demo number XXXXX XXXXX on WhatsApp",
+    "enquiry.call.k": "Call us", "enquiry.call.demo": "(demo number)",
+    "enquiry.loc.k": "Location", "enquiry.loc.v": "[District], Gujarat, India",
+    "enquiry.sideNote": "The WhatsApp button opens WhatsApp with the demo number. The form sends nothing and stores nothing.",
+    "enquiry.successTitle": "Thank you! Your details were entered successfully in the demo form.",
+    "enquiry.successText": "This is a preview. Your enquiry has not been sent to VMD Solar Energy.",
+    "enquiry.successExtra": "No data was sent to a server or stored.",
+    "enquiry.again": "Fill a new enquiry",
+    "form.name": "Full name", "form.namePh": "Your full name",
+    "form.village": "Village", "form.villagePh": "Your village",
+    "form.phone": "Phone number", "form.phonePh": "10-digit mobile number", "form.phoneHint": "Enter a 10-digit mobile number.",
+    "form.product": "Product of interest", "form.productPh": "Select a product",
+    "form.message": "Your message", "form.optional": "Optional", "form.messagePh": "Tell us what you need in a few words",
+    "form.pumpModel": "Pump model", "form.pumpModelPh": "e.g. Sample Pump A",
+    "form.problem": "Problem description", "form.problemPh": "Describe the problem with your pump",
+    "form.submit": "Send enquiry (demo)", "form.note": "Demo form: nothing is sent and nothing is stored.",
+    "opt.solarPump": "Solar Pump", "opt.pv": "Solar PV Modules", "opt.heater": "Solar Water Heater", "opt.rooftop": "Rooftop Solar", "opt.street": "Solar Street Light", "opt.other": "Other",
+    "modal.title": "Service request", "modal.sub": "Fill in the details below. This is a demo form only.",
+    "modal.closeAria": "Close", "modal.submit": "Send request (demo)", "modal.cancel": "Cancel",
+    "modal.successTitle": "Your service request was entered in the demo form.",
+    "modal.successText": "This is a preview. No real request was sent and no data was stored.",
+    "modal.again": "Fill another request", "modal.close": "Close",
+    "errors.required": "This field is required.", "errors.select": "Choose an option.",
+    "errors.phone": "Enter a valid 10-digit mobile number.", "errors.min10": "Add a few more words of detail.",
+    "footer.desc": "VMD Solar Energy offers solar solutions for farmers, homes and small businesses: solar pumps, rooftop solar, water heaters and street lights.",
+    "footer.products": "Products", "footer.linksAria": "Footer links",
+    "footer.link.pumps": "Solar pump range", "footer.link.finder": "Find the right pump", "footer.link.products": "Other solar solutions", "footer.link.service": "Service request", "footer.link.enquiry": "Enquiry form",
+    "footer.contact": "Contact", "footer.address": "[Address placeholder], [District], Gujarat, India", "footer.phoneNote": "(demo number)",
+    "footer.waCta": "Ask on WhatsApp (demo)", "footer.mapBtn": "View map (placeholder)", "footer.mapNote": "Map will be added soon. This is not a real address yet.",
+    "footer.copy": "© 2026 VMD Solar Energy • Prototype for approval", "footer.demo": "All phone, WhatsApp, map and form features are demos.", "footer.top": "Back to top ↑",
+  }
+};
+/* ---------- 2. Pump data + dedicated illustrations ---------- */
+/* Swap these sample records for real client data after approval. */
+var PUMPS = [
+  { id: "A", name: "Sample Pump A", watts: "XX W", land: "1-2", landKey: "pump.A.land", benefitKey: "pump.A.benefit" },
+  { id: "B", name: "Sample Pump B", watts: "XX W", land: "2-5", landKey: "pump.B.land", benefitKey: "pump.B.benefit" },
+  { id: "C", name: "Sample Pump C", watts: "XX W", land: "5-10", landKey: "pump.C.land", benefitKey: "pump.C.benefit" },
+  { id: "D", name: "Sample Pump D", watts: "XX W", land: "10+", landKey: "pump.D.land", benefitKey: "pump.D.benefit" }
+];
+/* Only land size decides the suggestion. Crop type never changes the pump. */
+var LAND_TO_PUMP = { "1-2": "A", "2-5": "B", "5-10": "C", "10+": "D" };
+
+var PUMP_ART = {
+  A: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="paField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE3CB"/><stop offset="1" stop-color="#E9F2E7"/></linearGradient>
+      <linearGradient id="paSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F9187"/><stop offset=".3" stop-color="#F7FAF7"/><stop offset=".62" stop-color="#C2CEC5"/><stop offset="1" stop-color="#8A9B91"/></linearGradient>
+      <linearGradient id="paCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+    </defs>
+    <path d="M0 150C70 132 130 142 190 138 250 134 286 122 320 130V210H0Z" fill="url(#paField)"/>
+    <g fill="none" stroke="#1B7F3B" stroke-opacity=".2" stroke-width="2"><path d="M0 172C80 154 180 164 320 150"/><path d="M0 190C100 172 200 182 320 168"/></g>
+    <circle cx="42" cy="40" r="38" fill="#F5B400" opacity=".16"/><circle cx="42" cy="40" r="22" fill="#F5B400"/>
+    <g transform="translate(172 28)">
+      <polygon points="0,24 84,4 112,46 26,70" fill="#0B2A24"/>
+      <polygon points="5,25 82,8 106,44 28,64" fill="url(#paCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M32,18 50,56M58,13 78,50M38,26 74,18M50,42 92,32"/></g>
+      <polygon points="0,24 84,4 112,46 26,70" fill="none" stroke="#D2DDD4" stroke-width="3"/>
+      <path d="M52 63 58 92M88 53 102 88" fill="none" stroke="#7E9085" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(104 26)">
+      <ellipse cx="30" cy="150" rx="46" ry="8" fill="#104C2B" opacity=".18"/>
+      <path d="M30 128V150M46 128V150" stroke="#68736B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 38C60 42 64 70 42 80 30 86 32 100 38 110" fill="none" stroke="#F5B400" stroke-width="3" stroke-linecap="round"/>
+      <rect x="14" y="26" width="38" height="72" rx="14" fill="url(#paSteel)" stroke="#7E9085" stroke-width="1.5"/>
+      <g stroke="#6F8177" stroke-opacity=".5" stroke-width="1.4"><path d="M15 46h36M15 58h36M15 74h36M15 86h36"/></g>
+      <rect x="10" y="18" width="46" height="14" rx="6" fill="#104C2B"/>
+      <rect x="20" y="8" width="26" height="12" rx="5" fill="url(#paSteel)" stroke="#7E9085" stroke-width="1.2"/>
+      <path d="M33 9V-2Q33-10 42-10H60" fill="none" stroke="url(#paSteel)" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="33" cy="20" r="5.5" fill="#F5B400" stroke="#8A6200" stroke-width="1.5"/>
+      <rect x="10" y="98" width="46" height="32" rx="8" fill="#1B7F3B"/>
+      <g fill="none" stroke="#CDE8D4" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"><path d="M18 108h30M18 116h30M18 124h18"/></g>
+      <g fill="none" stroke="#1B7F3B" stroke-opacity=".35" stroke-width="2"><path d="M-6 146C6 140 18 152 30 146S54 140 66 146"/><path d="M-18 155C0 148 18 160 36 154S60 148 78 154" opacity=".6"/></g>
+    </g>
+  </svg>`,
+
+  B: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pbField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE5CE"/><stop offset="1" stop-color="#EAF3E8"/></linearGradient>
+      <linearGradient id="pbSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAF8"/><stop offset=".45" stop-color="#D5DFD7"/><stop offset="1" stop-color="#8C9D93"/></linearGradient>
+      <linearGradient id="pbCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+      <linearGradient id="pbGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E9A50"/><stop offset="1" stop-color="#146230"/></linearGradient>
+    </defs>
+    <path d="M0 148C76 130 150 140 216 136 262 133 292 122 320 130V210H0Z" fill="url(#pbField)"/>
+    <circle cx="284" cy="36" r="36" fill="#F5B400" opacity=".16"/><circle cx="284" cy="36" r="21" fill="#F5B400"/>
+    <g transform="translate(16 24)">
+      <polygon points="0,22 64,6 86,36 22,54" fill="#0B2A24"/><polygon points="5,23 62,9 81,34 24,49" fill="url(#pbCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M24,17 38,44M44,13 59,39M28,25 56,18M37,38 68,30"/></g>
+      <polygon points="0,22 64,6 86,36 22,54" fill="none" stroke="#D2DDD4" stroke-width="2.6"/>
+      <polygon points="14,58 78,42 102,72 38,90" fill="#0B2A24"/><polygon points="19,58 76,45 97,70 40,85" fill="url(#pbCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M38,53 52,80M58,49 73,75M42,61 70,54M51,74 84,66"/></g>
+      <polygon points="14,58 78,42 102,72 38,90" fill="none" stroke="#D2DDD4" stroke-width="2.6"/>
+      <path d="M24 54 34 94M84 40 100 84M52 86 58 98" fill="none" stroke="#7E9085" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(96 70)">
+      <ellipse cx="78" cy="106" rx="90" ry="9" fill="#104C2B" opacity=".2"/>
+      <rect x="-8" y="88" width="172" height="15" rx="6" fill="#104C2B"/>
+      <rect x="8" y="38" width="92" height="52" rx="24" fill="url(#pbSteel)" stroke="#7E9085" stroke-width="1.6"/>
+      <g stroke="#7E9085" stroke-opacity=".55" stroke-width="1.6"><path d="M26 44V84M38 42V86M50 42V86M62 42V86M74 43V86"/></g>
+      <rect x="8" y="76" width="24" height="12" rx="4" fill="#68736B"/>
+      <circle cx="126" cy="64" r="36" fill="url(#pbGreen)" stroke="#0C3B21" stroke-width="2"/>
+      <circle cx="126" cy="64" r="19" fill="url(#pbSteel)" stroke="#0C3B21" stroke-width="1.6"/><circle cx="126" cy="64" r="6" fill="#104C2B"/>
+      <g fill="#F5B400"><circle cx="126" cy="37" r="2.6"/><circle cx="126" cy="91" r="2.6"/><circle cx="99" cy="64" r="2.6"/><circle cx="153" cy="64" r="2.6"/></g>
+      <path d="M126 30V8H106" fill="none" stroke="url(#pbSteel)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M126 30V8H106" fill="none" stroke="#7E9085" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+      <rect x="96" y="0" width="10" height="19" rx="3" fill="#CBD6CE" stroke="#7E9085" stroke-width="1.3"/>
+      <path d="M158 64H198" fill="none" stroke="url(#pbSteel)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M158 64H198" fill="none" stroke="#7E9085" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+      <rect x="195" y="52" width="10" height="24" rx="3" fill="#CBD6CE" stroke="#7E9085" stroke-width="1.3"/>
+      <g fill="none" stroke="#1B7F3B" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"><path d="M208 78C214 84 216 92 214 100"/><path d="M216 82C222 88 224 94 222 100" opacity=".6"/></g>
+    </g>
+    <g fill="#fff" opacity=".85"><circle cx="44" cy="172" r="4"/><circle cx="70" cy="188" r="3.2"/><circle cx="96" cy="166" r="3.5"/></g>
+  </svg>`,
+
+  C: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pcField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE3CC"/><stop offset="1" stop-color="#E9F2E8"/></linearGradient>
+      <linearGradient id="pcSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F9187"/><stop offset=".3" stop-color="#F7FAF7"/><stop offset=".62" stop-color="#C2CEC5"/><stop offset="1" stop-color="#8A9B91"/></linearGradient>
+      <linearGradient id="pcCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+      <linearGradient id="pcTank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9A50"/><stop offset=".55" stop-color="#1B7F3B"/><stop offset="1" stop-color="#0F5628"/></linearGradient>
+    </defs>
+    <path d="M0 156C76 138 152 146 220 142 262 139 292 128 320 136V210H0Z" fill="url(#pcField)"/>
+    <circle cx="274" cy="36" r="36" fill="#F5B400" opacity=".15"/><circle cx="274" cy="36" r="21" fill="#F5B400"/>
+    <g transform="translate(18 26)">
+      <polygon points="0,20 68,4 94,32 26,50" fill="#0B2A24"/><polygon points="5,21 66,7 89,30 28,45" fill="url(#pcCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M27,15 40,40M46,11 60,36M32,23 60,16M42,34 72,27"/></g>
+      <polygon points="0,20 68,4 94,32 26,50" fill="none" stroke="#D2DDD4" stroke-width="2.6"/>
+      <polygon points="4,54 72,38 98,66 30,84" fill="#0B2A24"/><polygon points="9,54 70,41 93,64 32,79" fill="url(#pcCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M31,49 44,74M50,45 64,70M36,57 64,50M46,68 76,61"/></g>
+      <polygon points="4,54 72,38 98,66 30,84" fill="none" stroke="#D2DDD4" stroke-width="2.6"/>
+      <path d="M22 48 30 86M76 36 94 78" fill="none" stroke="#7E9085" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(222 26)">
+      <path d="M12 42V128M64 42V122M12 92H64" fill="none" stroke="#9DACA1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="0" y="0" width="76" height="46" rx="13" fill="url(#pcTank)" stroke="#0B3A20" stroke-width="2"/>
+      <rect x="9" y="8" width="58" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+      <g stroke="#0B3A20" stroke-opacity=".3" stroke-width="1.5"><path d="M22 2V44M38 2V44M54 2V44"/></g>
+      <rect x="28" y="44" width="20" height="10" rx="3" fill="#0B3A20"/>
+    </g>
+    <g transform="translate(132 42)">
+      <ellipse cx="34" cy="136" rx="44" ry="8" fill="#104C2B" opacity=".2"/>
+      <rect x="14" y="46" width="40" height="86" rx="14" fill="url(#pcSteel)" stroke="#7E9085" stroke-width="1.5"/>
+      <g stroke="#6F8177" stroke-opacity=".5" stroke-width="1.4"><path d="M15 66h38M15 78h38M15 104h38M15 116h38"/></g>
+      <rect x="10" y="38" width="48" height="15" rx="6" fill="#104C2B"/>
+      <rect x="12" y="132" width="44" height="30" rx="9" fill="#1B7F3B"/>
+      <g fill="none" stroke="#CDE8D4" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"><path d="M21 142h26M21 150h26M21 158h16"/></g>
+      <path d="M34 40V22Q34 10 48 10H98" fill="none" stroke="url(#pcSteel)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M34 40V22Q34 10 48 10H98" fill="none" stroke="#7E9085" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <g transform="translate(40 106)">
+      <rect x="0" y="0" width="72" height="74" rx="11" fill="#FFFFFF" stroke="#AAB8AD" stroke-width="2"/>
+      <rect x="10" y="10" width="52" height="30" rx="5" fill="#0F3326"/>
+      <path d="M17 31l8-8 7 7 9-12 10 9" fill="none" stroke="#F5B400" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="51" cy="55" r="6" fill="#F5B400"/><circle cx="19" cy="55" r="3.5" fill="#1B7F3B"/>
