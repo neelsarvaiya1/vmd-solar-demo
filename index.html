@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#104C2B">
+<title>VMD સોલર એનર્જી | ખેડૂત માટે સોલર પંપ, [District], ગુજરાત</title>
+<meta name="description" content="VMD Solar Energy — solar pumps, rooftop solar, water heaters and street lights for farmers and homes in [District], Gujarat. Demo prototype for approval.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23104C2B'/%3E%3Ccircle cx='20' cy='17' r='6.5' fill='%23F5B400'/%3E%3Cpath d='M7 27c5-3.2 9.5-3.2 13 0s8 3.2 13 0' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.className += ' js';</script>
+<style>
+/* =========================================================
+   VMD Solar Energy — single-file prototype
+   1. Tokens & base   2. Buttons   3. Header   4. Hero
+   5. Pumps   6. Finder   7. Photo strip   8. Trust
+   9. Other products  10. Service  11. Forms  12. Dialog
+   13. Footer  14. Motion & responsive
+   ========================================================= */
+:root{
+  --green:#1B7F3B; --forest:#104C2B; --sun:#F5B400;
+  --warm:#FAFBF7; --white:#FFFFFF; --soft:#F1F3EF;
+  --ink:#202820; --muted:#68736B;
+  --line:rgba(32,40,32,.12); --line-soft:rgba(32,40,32,.08);
+  --line-dark:rgba(255,255,255,.15);
+  --font-gu:"Noto Sans Gujarati","Nirmala UI","Shruti",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-en:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --wrap:1200px; --gutter:clamp(16px,4vw,32px);
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px;
+  --sh-sm:0 2px 10px rgba(16,76,43,.06);
+  --sh-md:0 22px 44px -24px rgba(16,76,43,.32);
+  --sh-lg:0 36px 70px -30px rgba(6,32,17,.45);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{margin:0;background:var(--warm);color:var(--ink);font-size:16px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+html[lang="gu"] body{font-family:var(--font-gu)}
+html[lang="en"] body{font-family:var(--font-en)}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{font-weight:800;color:inherit}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+[hidden]{display:none!important}
+::selection{background:var(--sun);color:var(--ink)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible,.site-footer :focus-visible,.hero :focus-visible{outline-color:var(--sun)}
+.btn-primary:focus-visible{outline-color:var(--forest);box-shadow:0 0 0 5px rgba(255,255,255,.9)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-70px;z-index:200;background:var(--sun);color:var(--ink);font-weight:800;padding:11px 16px;border-radius:10px;text-decoration:none;transition:top .2s ease}
+.skip-link:focus{top:10px}
+.wrap{width:min(100% - (var(--gutter) * 2),var(--wrap));margin-inline:auto}
+.section{position:relative;padding:clamp(54px,7vw,100px) 0}
+section[id]{scroll-margin-top:72px}
+.bg-warm{background:var(--warm)}
+.bg-soft{background:var(--soft)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--green);line-height:1.4}
+html[lang="gu"] .eyebrow{letter-spacing:.04em;font-size:.82rem}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--sun);border-radius:2px;flex:none}
+.on-dark .eyebrow,.hero .eyebrow{color:#CFE6D5}
+h2{font-size:clamp(1.72rem,3.3vw + .55rem,2.85rem);line-height:1.2;letter-spacing:-.02em}
+html[lang="gu"] h2{line-height:1.32;letter-spacing:0}
+h3{line-height:1.35}
+.lede{margin-top:12px;color:var(--muted);font-size:clamp(.98rem,.2vw + .94rem,1.07rem);line-height:1.72;max-width:62ch}
+html[lang="en"] .lede{line-height:1.62}
+.sec-head{max-width:780px;margin-bottom:clamp(24px,3.6vw,42px)}
+.sec-head h2{margin-top:11px}
+.sec-head--split{max-width:none}
+.sec-head--split .lede{margin-top:12px}
+@media (min-width:900px){
+  .sec-head--split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:32px;align-items:end}
+  .sec-head--split .lede{justify-self:end;max-width:38ch;margin-top:0;padding-bottom:5px}
+}
+/* ---------- 2. Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border:1.5px solid transparent;border-radius:12px;font-weight:800;font-size:1rem;line-height:1.25;text-decoration:none;text-align:center;transition:transform .2s var(--ease),background-color .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent;user-select:none}
+.btn svg{width:20px;height:20px;flex:none}
+.btn .arr{transition:transform .2s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn:hover .arr-down{transform:translateY(3px)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-primary{background:var(--sun);color:var(--ink);box-shadow:0 12px 24px -14px rgba(245,180,0,.9)}
+.btn-primary:hover{background:#FFC21F;transform:translateY(-2px);box-shadow:0 16px 28px -14px rgba(245,180,0,.95)}
+.btn-outline-light{border-color:rgba(255,255,255,.36);color:#fff;background:rgba(255,255,255,.05)}
+.btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--forest);transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green);color:var(--forest)}
+.btn-sm{min-height:46px;padding:0 16px;font-size:.92rem}
+.text-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 0;background:none;border:0;color:var(--green);font-weight:800;font-size:.93rem;text-align:left;-webkit-tap-highlight-color:transparent}
+.text-link svg{width:18px;height:18px;flex:none;transition:transform .2s var(--ease)}
+.text-link:hover svg{transform:translateX(4px)}
+/* ---------- 3. Header ---------- */
+.site-header{position:sticky;top:0;z-index:90;background:rgba(250,251,247,.97);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
+.site-header.is-stuck{box-shadow:0 10px 26px -18px rgba(16,76,43,.45)}
+.nav-row{display:flex;align-items:center;gap:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0;margin-right:auto;border-radius:10px}
+.brand-mark{width:34px;height:34px;flex:none;border-radius:10px;box-shadow:0 7px 14px -8px rgba(16,76,43,.6)}
+.brand-mark svg{width:100%;height:100%}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-name{font-weight:800;font-size:1rem;letter-spacing:-.015em;white-space:nowrap}
+.brand-tag{display:none;font-family:var(--font-gu);font-size:.7rem;font-weight:600;color:var(--muted);margin-top:2px;white-space:nowrap}
+.nav-links{display:none}
+.nav-actions{display:flex;align-items:center;gap:5px;flex:none}
+.lang-switch{display:inline-flex;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.lang-btn{min-width:32px;height:34px;padding:0 7px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-family:var(--font-gu);font-size:.8rem;font-weight:800;line-height:1;transition:background-color .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent}
+.lang-btn[lang="en"]{font-family:var(--font-en)}
+.lang-btn[aria-pressed="true"]{background:var(--forest);color:#fff;box-shadow:0 3px 8px -2px rgba(16,76,43,.4)}
+.lang-full{display:none}
+.lang-short{display:inline}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--forest);text-decoration:none;font-weight:800;font-size:.82rem;transition:transform .2s var(--ease),box-shadow .2s ease,background-color .2s ease;-webkit-tap-highlight-color:transparent}
+.icon-btn svg{width:20px;height:20px;flex:none}
+.icon-btn:hover{transform:translateY(-1px);box-shadow:0 9px 16px -10px rgba(16,76,43,.45)}
+.icon-wa{background:var(--green);border-color:var(--green);color:#fff}
+.icon-wa:hover{background:var(--forest)}
+.nav-extra{display:none}
+@media (max-width:380px){
+  .brand-mark{width:29px;height:29px;border-radius:9px}
+  .brand-name{font-size:.84rem}
+  .nav-row{gap:6px}
+  .nav-actions{gap:4px}
+  .lang-btn{min-width:30px;padding:0 5px}
+  .icon-btn{width:38px;height:38px}
+}
+@media (min-width:600px){
+  .lang-full{display:inline}
+  .lang-short{display:none}
+  .brand-tag{display:block}
+  .nav-row{min-height:66px}
+  .icon-btn{width:42px;height:42px}
+}
+@media (min-width:1000px){
+  .nav-row{gap:14px}
+  .nav-links{display:flex;align-items:center;gap:2px}
+  .nav-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 11px;border-radius:9px;text-decoration:none;font-size:.9rem;font-weight:700;color:#33403a;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+  .nav-links a:hover{background:var(--soft);color:var(--forest)}
+  .brand-name{font-size:1.02rem}
+}
+@media (min-width:1200px){
+  .nav-extra{display:inline}
+  .icon-btn{width:auto;padding:0 13px}
+  .icon-btn.icon-call{background:#fff}
+  .brand-tag{display:block}
+  .nav-links a{padding:0 13px}
+}
+/* ---------- 4. Hero ---------- */
+.hero{position:relative;background:var(--forest);color:#fff;overflow:hidden;padding:clamp(24px,3.6vw,46px) 0 20px;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(46% 56% at 84% 14%,rgba(245,180,0,.22),rgba(245,180,0,0) 72%),linear-gradient(158deg,#11512E 0%,#0E4527 52%,#0B3A20 100%)}
+.hero-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(85% 78% at 62% 36%,#000 18%,transparent 76%);mask-image:radial-gradient(85% 78% at 62% 36%,#000 18%,transparent 76%)}
+.hero-bg::after{content:"";position:absolute;right:-190px;top:-260px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,transparent 0 58%,rgba(255,255,255,.055) 58.3% 58.8%,transparent 59.1% 72%,rgba(255,255,255,.045) 72.3% 72.8%,transparent 73.1% 86%,rgba(255,255,255,.035) 86.3% 86.8%,transparent 87.1%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:center}
+.hero-copy{min-width:0}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(255,255,255,.17);border-radius:8px;background:rgba(255,255,255,.07);color:#D9ECDE;font-size:.8rem;font-weight:700;line-height:1.45;letter-spacing:.02em}
+.hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun);flex:none;box-shadow:0 0 0 3px rgba(245,180,0,.2)}
+.hero h1{margin-top:16px;font-size:clamp(2rem,7.2vw + .2rem,4.1rem);letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+html[lang="en"] .hero h1{font-size:clamp(2rem,4.6vw + .4rem,4rem)}
+html[lang="gu"] .hero h1{font-size:clamp(2.02rem,6.2vw + .35rem,4rem);letter-spacing:0;line-height:1.3}
+.hero h1 .line{display:block}
+.hero h1 .line:empty{display:none}
+.hero h1 .hl{color:var(--sun)}
+.hero-lede{margin-top:15px;max-width:35rem;color:rgba(255,255,255,.84);font-size:clamp(1rem,.35vw + .93rem,1.13rem);line-height:1.78}
+html[lang="en"] .hero-lede{line-height:1.62}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:21px}
+.hero-ctas .btn{flex:1 1 auto}
+.hero-demo{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:rgba(255,255,255,.68);font-size:.8rem;line-height:1.55}
+.hero-demo svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--sun)}
+.hero-trust-wrap{position:relative;z-index:1}
+.hero-trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;padding-top:15px;border-top:1px solid rgba(255,255,255,.15)}
+.hero-trust li{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;line-height:1.45;color:rgba(255,255,255,.8)}
+.hero-trust svg{width:17px;height:17px;flex:none;color:var(--sun)}
+/* Hero illustration: light static version on phones, 3D on 768px+ */
+.hero-visual{margin-top:8px;min-width:0}
+.hero-stage{width:100%;max-width:560px;margin:0 auto;perspective:1100px}
+.hero-art{position:relative;width:100%;aspect-ratio:560/470;transform-style:preserve-3d}
+.hero-sun{position:absolute;top:1%;right:8%;width:23%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 36%,#FFDB6B 0%,#F5B400 52%,#E6A600 78%,rgba(245,180,0,.9) 100%);box-shadow:0 0 0 9% rgba(245,180,0,.13),0 0 0 20% rgba(245,180,0,.06);z-index:0}
+.hero-fields{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-panel{position:absolute;left:1%;top:7%;width:65%;z-index:2;padding:1.5%;border-radius:10px;background:linear-gradient(135deg,#EEF3ED 0%,#B7C5BA 30%,#F8FAF7 48%,#93A69A 70%,#DCE5DE 100%);box-shadow:0 26px 34px -16px rgba(3,24,12,.6),0 8px 12px rgba(3,24,12,.35),inset 0 0 0 1px rgba(255,255,255,.65);transform:rotateY(-22deg) rotateX(7deg) rotateZ(-3deg)}
+.hero-panel-face{position:relative;overflow:hidden;border-radius:5px;background:#061a17;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
+.hero-panel-face svg{width:100%;height:auto}
+.hero-panel-face::after{content:"";position:absolute;inset:-10% -30%;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.3) 46%,rgba(255,255,255,.08) 51%,transparent 60%);transform:translateX(-70%);pointer-events:none;display:none}
+.hero-pump{position:absolute;right:-1%;bottom:2%;width:41%;z-index:3;filter:drop-shadow(0 18px 14px rgba(3,24,12,.45))}
+.hero-pump svg{width:100%;height:auto}
+.hero-chip{display:none;position:absolute;z-index:4;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;background:var(--warm);color:var(--ink);font-size:.8rem;font-weight:800;line-height:1.3;white-space:nowrap;box-shadow:0 16px 26px -14px rgba(2,18,9,.65)}
+.hero-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+.hero-chip.chip-1{right:1%;top:1%}
+.hero-chip.chip-2{left:0;bottom:5%}
+@media (max-width:767px){
+  .hero-stage{max-width:430px;perspective:none}
+  .hero-art{transform:none!important;transform-style:flat}
+  .hero-panel{transform:rotateY(-15deg) rotateX(5deg) rotateZ(-3deg);border-radius:8px}
+  .hero-pump{filter:drop-shadow(0 12px 10px rgba(3,24,12,.4))}
+}
+@media (min-width:768px){
+  .hero-art{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .4s var(--ease);will-change:transform}
+  .hero-panel-face::after{display:block;animation:sweep 9s ease-in-out 2.4s infinite}
+  .hero-sun{animation:sunGlow 6.5s ease-in-out infinite}
+  .hero-chip{display:inline-flex;transform:translateZ(70px)}
+}
+@media (min-width:900px){
+  .hero{padding-top:clamp(30px,3.4vw,52px)}
+  .hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:22px}
+  .hero-trust{gap:10px 30px}
+  .hero-visual{margin-top:0}
+}
+@media (min-width:1024px){
+  .hero-chip{display:inline-flex}
+}
+@media (min-width:1100px){
+  .hero h1{margin-top:20px}
+  .hero-lede{margin-top:18px}
+  .hero-ctas{margin-top:26px}
+  .hero-ctas .btn{flex:0 1 auto;padding:0 24px}
+}
+@keyframes sweep{0%,58%{transform:translateX(-70%)}88%,100%{transform:translateX(70%)}}
+@keyframes sunGlow{0%,100%{transform:scale(1);opacity:.96}50%{transform:scale(1.045);opacity:1}}
+/* ---------- 5. Solar pump range ---------- */
+.pumps{background:var(--warm);overflow:hidden}
+.pumps::before{content:"";position:absolute;right:-150px;top:90px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(27,127,59,.12);box-shadow:0 0 0 44px rgba(27,127,59,.035),0 0 0 88px rgba(27,127,59,.02);pointer-events:none}
+.pumps .wrap{position:relative;z-index:1}
+.pump-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.pump-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh-sm);transition:transform .3s var(--ease),box-shadow .3s ease,border-color .3s ease}
+.pump-art{position:relative;background:linear-gradient(160deg,#E7F1E8 0%,#F5F8F3 56%,#EAF2EA 100%);border-bottom:1px solid var(--line-soft);overflow:hidden}
+.pump-art>svg{width:100%;height:auto;aspect-ratio:32/21}
+.art-chip{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;border-radius:8px;background:rgba(250,251,247,.94);border:1px solid var(--line);color:var(--forest);font-size:.72rem;font-weight:800;line-height:1;letter-spacing:.04em}
+.art-demo{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 8px;border-radius:8px;background:rgba(250,251,247,.94);border:1px solid var(--line);color:var(--muted);font-size:.68rem;font-weight:800;line-height:1;white-space:nowrap}
+.art-demo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+.fit-badge{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:8px;background:var(--sun);color:var(--ink);font-size:.72rem;font-weight:800;line-height:1.25;box-shadow:0 8px 16px -9px rgba(120,84,0,.7);opacity:0;visibility:hidden;transform:translateY(5px);transition:opacity .25s ease,transform .25s var(--ease),visibility 0s linear .25s;pointer-events:none}
+.fit-badge svg{width:13px;height:13px;flex:none}
+.pump-body{display:flex;flex-direction:column;flex:1;padding:16px 16px 16px;min-width:0}
+.pump-body h3{font-size:1.27rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+html[lang="gu"] .pump-body h3{letter-spacing:0}
+.pump-benefit{margin-top:6px;color:var(--muted);font-size:.93rem;line-height:1.65;min-height:3.1em}
+html[lang="gu"] .pump-benefit{line-height:1.75}
+.specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 16px;padding:10px 11px;border-radius:12px;background:var(--soft)}
+.specs dt{color:var(--muted);font-size:.72rem;font-weight:700;line-height:1.4}
+.specs dd{margin-top:2px;color:var(--ink);font-size:.97rem;font-weight:800;line-height:1.4}
+.pump-wa{margin-top:auto;width:100%;min-height:50px;padding:0 10px;gap:7px;background:var(--green);color:#fff;font-size:.94rem;border-radius:11px;box-shadow:0 12px 20px -14px rgba(16,76,43,.8)}
+.pump-wa svg{width:19px;height:19px}
+.pump-wa:hover{background:var(--forest);transform:translateY(-2px)}
+.pump-card.is-match{border-color:var(--green);box-shadow:0 0 0 2px var(--green),var(--sh-md)}
+.pump-card.is-match .fit-badge{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s var(--ease),visibility 0s}
+.pump-card.is-match .pump-art{background:linear-gradient(160deg,#DDEFDF 0%,#F1F7EF 56%,#E0F0E2 100%)}
+@keyframes badgePop{0%{transform:scale(.86)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.pump-card.is-match .fit-badge{animation:badgePop .4s var(--ease)}
+.catalog-note{display:flex;align-items:flex-start;gap:9px;margin-top:24px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--muted);font-size:.86rem;line-height:1.65;max-width:820px}
+.catalog-note svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--green)}
+@media (min-width:600px){
+  .pump-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .pump-body{padding:18px 18px 18px}
+}
+@media (min-width:1200px){
+  .pump-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .pump-body{padding:16px 16px 17px}
+  .pump-body h3{font-size:1.22rem}
+  .pump-benefit{font-size:.9rem}
+  .pump-wa{font-size:.9rem;padding:0 8px}
+}
+/* ---------- 6. Smart pump finder ---------- */
+.finder{background:var(--soft)}
+.finder-board{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:clamp(22px,4.4vw,52px);background:radial-gradient(60% 80% at 90% 0%,rgba(245,180,0,.18),rgba(245,180,0,0) 62%),linear-gradient(140deg,#12532F 0%,#104C2B 46%,#0C3D21 100%);color:#fff;box-shadow:var(--sh-lg)}
+.finder-board::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(70% 80% at 100% 0%,#000,transparent 78%);mask-image:radial-gradient(70% 80% at 100% 0%,#000,transparent 78%);pointer-events:none}
+.finder-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.finder-intro h2{margin-top:12px;max-width:17ch}
+html[lang="en"] .finder-intro h2{max-width:19ch}
+.finder-intro .lede{color:rgba(255,255,255,.82)}
+.finder-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:20px}
+.finder-steps li{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;color:#E3F1E7}
+.finder-steps li span.n{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;border:1px solid rgba(255,255,255,.28);font-size:.66rem;font-weight:800;color:var(--sun);font-family:var(--font-en)}
+.finder-steps li+li::before{content:"";width:16px;height:1px;background:rgba(255,255,255,.3);margin-right:2px}
+.finder-disclaimer{display:flex;gap:9px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.74);font-size:.86rem;line-height:1.7;max-width:52ch}
+.finder-disclaimer svg{width:17px;height:17px;flex:none;margin-top:4px;color:var(--sun)}
+.finder-panel{background:#fff;color:var(--ink);border-radius:19px;padding:clamp(16px,2.6vw,24px);box-shadow:0 26px 50px -24px rgba(2,20,10,.6)}
+.finder-form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.finder-form .field label{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:800;margin-bottom:7px;line-height:1.4}
+.finder-form .field label .step{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:6px;background:var(--soft);color:var(--green);font-family:var(--font-en);font-size:.67rem;font-weight:800;flex:none}
+.finder-result{margin-top:16px;padding:16px;border-radius:15px;background:#F3F7F2;border:1px solid rgba(27,127,59,.16);transition:border-color .25s ease,background-color .25s ease}
+.finder-result.has-result{background:#ECF6EE;border-color:rgba(27,127,59,.4)}
+.result-top{display:flex;align-items:center;gap:8px;color:var(--green);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+html[lang="gu"] .result-top{letter-spacing:.02em;font-size:.8rem}
+.result-top::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun);flex:none}
+.finder-result h3{margin-top:7px;font-size:1.16rem;font-weight:800;line-height:1.5}
+.result-text{margin-top:4px;color:var(--muted);font-size:.9rem;line-height:1.65}
+.result-specs{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin-top:10px;padding:7px 10px;border-radius:9px;background:#fff;border:1px solid var(--line-soft);font-size:.82rem;font-weight:700;line-height:1.5;color:var(--forest)}
+.result-specs::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+.result-crop{margin-top:8px;color:var(--muted);font-size:.82rem;line-height:1.6}
+.finder-result .btn{width:100%;margin-top:14px}
+.result-reset{display:block;margin:8px auto 0}
+@media (min-width:560px){.finder-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}}
+@media (min-width:980px){
+  .finder-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:44px;align-items:center}
+  .finder-intro h2{font-size:clamp(2rem,2.6vw + .6rem,2.75rem)}
+}
+/* ---------- 7. Photo strip ---------- */
+.strip{background:var(--warm)}
+.strip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-items:start}
+.photo-card{min-width:0}
+.photo-frame{position:relative;overflow:hidden;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.photo-frame>svg{width:100%;height:100%}
+.photo-a .photo-frame{aspect-ratio:4/5}
+.photo-b .photo-frame{aspect-ratio:1/1}
+.photo-c .photo-frame{aspect-ratio:3/4}
+.photo-d .photo-frame{aspect-ratio:4/5}
+.photo-b,.photo-d{margin-top:20px}
+.photo-tag{position:absolute;top:9px;left:9px;display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:4px 8px;border-radius:7px;background:rgba(250,251,247,.95);border:1px solid var(--line);color:var(--ink);font-size:.66rem;font-weight:800;line-height:1.25;letter-spacing:.01em;box-shadow:0 4px 10px -6px rgba(16,76,43,.35)}
+.photo-tag svg{width:12px;height:12px;flex:none;color:var(--green)}
+.photo-card figcaption{margin-top:8px;padding:0 2px;font-size:.84rem;font-weight:700;line-height:1.5;color:var(--ink)}
+@media (min-width:900px){
+  .strip-grid{grid-template-columns:1.12fr .86fr 1.1fr .92fr;gap:18px}
+  .photo-b{margin-top:32px}
+  .photo-d{margin-top:56px}
+  .photo-tag{top:12px;left:12px;font-size:.72rem;min-height:29px;padding:5px 10px}
+  .photo-card figcaption{font-size:.9rem;margin-top:10px}
+}
+/* ---------- 8. Trust ---------- */
+.trust{background:var(--soft)}
+.trust-line{margin-top:14px;padding-left:12px;border-left:3px solid var(--sun);font-size:1.04rem;font-weight:700;line-height:1.65;color:var(--ink)}
+.trust-points{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+.trust-point{display:flex;align-items:flex-start;gap:14px;padding:15px 16px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.trust-ico{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:13px;background:var(--forest);color:var(--sun)}
+.trust-ico svg{width:24px;height:24px}
+.trust-point h3{font-size:1.02rem;font-weight:800;line-height:1.45}
+.trust-point p{margin-top:3px;color:var(--muted);font-size:.9rem;line-height:1.65}
+.trust-visual{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;margin-top:26px;padding:16px;border-radius:24px;background:var(--forest);box-shadow:var(--sh-lg)}
+.trust-landscape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.trust-sun{position:absolute;top:26px;right:38px;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 40% 36%,#FFD75E 0%,#F5B400 58%,#E9A900 100%);box-shadow:0 0 0 20px rgba(245,180,0,.11),0 0 0 44px rgba(245,180,0,.055)}
+.trust-plate{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:13px 15px;border-radius:14px;background:var(--warm);color:var(--ink);box-shadow:0 16px 30px -18px rgba(0,0,0,.6)}
+.trust-plate .k{display:block;color:var(--muted);font-size:.72rem;font-weight:700;line-height:1.45}
+.trust-plate .v{display:block;font-size:.98rem;font-weight:800;line-height:1.5}
+.plate-note{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;background:rgba(245,180,0,.18);font-size:.7rem;font-weight:700;line-height:1.4;color:var(--ink)}
+.plate-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sun);flex:none}
+@media (min-width:700px){.trust-points{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:980px){
+  .trust-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:52px;align-items:center}
+  .trust-visual{min-height:500px;margin-top:0;padding:18px}
+  .trust-sun{top:38px;right:52px;width:110px;height:110px}
+  .trust-points{grid-template-columns:minmax(0,1fr);margin-top:26px}
+}
+/* ---------- 9. Other solar products ---------- */
+.products{background:var(--warm)}
+.product-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.product-card{display:grid;grid-template-columns:112px minmax(0,1fr);min-width:0;background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s ease,border-color .3s ease}
+.product-art{display:flex;align-items:center;justify-content:center;min-height:136px;padding:8px;background:linear-gradient(160deg,#F2F6F1 0%,#E7F0E8 100%);border-right:1px solid var(--line-soft)}
+.product-art svg{width:100%;height:auto}
+.product-body{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:14px 13px 6px 14px}
+.product-body h3{font-size:1.03rem;font-weight:800;line-height:1.45}
+.product-body p{margin-top:4px;color:var(--muted);font-size:.86rem;line-height:1.62}
+.product-cta{margin-top:auto;padding-top:10px;font-size:.9rem}
+@media (min-width:600px){
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .product-card{display:flex;flex-direction:column}
+  .product-art{flex:none;aspect-ratio:22/15;min-height:0;padding:10px 22px 6px;border-right:0;border-bottom:1px solid var(--line-soft)}
+  .product-art svg{width:100%;height:100%}
+  .product-body{flex:1;padding:16px 18px 10px}
+  .product-body h3{font-size:1.08rem}
+  .product-body p{font-size:.9rem}
+}
+@media (min-width:1020px){
+  .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .product-body{padding:18px 18px 12px}
+}
+/* ---------- 10. Service request ---------- */
+.service{background:radial-gradient(52% 70% at 88% 18%,rgba(245,180,0,.16),rgba(245,180,0,0) 68%),linear-gradient(150deg,#12532F 0%,#104C2B 48%,#0B3B20 100%);color:#fff;overflow:hidden}
+.service::before{content:"";position:absolute;right:-160px;bottom:-240px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,transparent 0 56%,rgba(255,255,255,.06) 56.3% 56.8%,transparent 57.1% 71%,rgba(255,255,255,.045) 71.3% 71.8%,transparent 72.1%);pointer-events:none}
+.service-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+.service h2{margin-top:12px;max-width:17ch}
+html[lang="en"] .service h2{max-width:18ch}
+.service-text{margin-top:13px;max-width:54ch;color:rgba(255,255,255,.84);font-size:clamp(.98rem,.25vw + .93rem,1.08rem);line-height:1.75}
+html[lang="en"] .service-text{line-height:1.62}
+.service-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.service-note{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.68);font-size:.82rem;font-weight:600;line-height:1.5}
+.service-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun);flex:none}
+.service-art{display:none;width:100%;max-width:430px;margin:0 auto}
+.service-art svg{width:100%;height:auto}
+@media (min-width:880px){
+  .service-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px}
+  .service-art{display:block}
+}
+/* ---------- 11. Forms ---------- */
+.enquiry{background:var(--warm)}
+.enquiry-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+.contact-list{display:grid;gap:0;margin-top:22px}
+.contact-item{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.contact-item:last-child{border-bottom:1px solid var(--line)}
+.contact-ico{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--green)}
+.contact-ico svg{width:20px;height:20px}
+.contact-item .k{display:block;color:var(--muted);font-size:.76rem;font-weight:700;line-height:1.5;letter-spacing:.03em}
+.contact-item .v{display:block;margin-top:1px;font-size:.97rem;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+.contact-item .v a{text-decoration:none;border-bottom:1px solid rgba(27,127,59,.35)}
+.enquiry-side-note{margin-top:16px;color:var(--muted);font-size:.84rem;line-height:1.65;max-width:46ch}
+.form-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,3vw,32px);box-shadow:var(--sh-md)}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.field{min-width:0}
+.field label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.9rem;font-weight:700;line-height:1.5;color:var(--ink)}
+.field .opt{color:var(--muted);font-size:.76rem;font-weight:600;flex:none}
+.field .req{color:var(--green);font-weight:800}
+.control{display:block;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #D2DAD3;border-radius:12px;background:var(--warm);color:var(--ink);font-size:1rem;line-height:1.5;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;-webkit-appearance:none;appearance:none}
+textarea.control{min-height:112px;resize:vertical}
+.control::placeholder{color:#87938a;opacity:1}
+.control:hover{border-color:#B4C1B6}
+.control:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(27,127,59,.18)}
+.control[aria-invalid="true"]{border-color:var(--ink);background:#FFFCF3;box-shadow:0 0 0 1px var(--ink)}
+.control[aria-invalid="true"]:focus{box-shadow:0 0 0 1px var(--ink),0 0 0 4px rgba(245,180,0,.4)}
+.select-wrap{position:relative}
+.select-wrap select{padding-right:44px;cursor:pointer}
+.select-wrap::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-72%) rotate(45deg);pointer-events:none}
+.field-hint{margin-top:6px;color:var(--muted);font-size:.8rem;line-height:1.55}
+.field-error{display:flex;align-items:flex-start;gap:6px;margin-top:7px;padding:6px 9px;border-left:3px solid var(--sun);border-radius:6px;background:rgba(245,180,0,.17);color:var(--ink);font-size:.83rem;font-weight:700;line-height:1.5}
+.field-error::before{content:"!";display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--sun);color:var(--ink);font-family:var(--font-en);font-size:.68rem;font-weight:900;line-height:1}
+.form-submit{margin-top:18px}
+.form-submit .btn{width:100%;min-height:54px}
+.form-note{margin-top:10px;color:var(--muted);font-size:.8rem;line-height:1.6;text-align:center}
+.form-success{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:10px 2px 4px}
+.success-icon{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--sun);color:var(--forest);box-shadow:0 0 0 8px rgba(245,180,0,.18);flex:none}
+.success-icon svg{width:30px;height:30px}
+.form-success h3{font-size:1.18rem;font-weight:800;line-height:1.55;max-width:36ch}
+.form-success h3:focus{outline:none}
+.form-success p{color:var(--muted);font-size:.93rem;line-height:1.68;max-width:48ch}
+.success-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px;width:100%}
+.success-actions .btn{flex:1 1 180px}
+@media (min-width:560px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px}.field--full{grid-column:1/-1}}
+@media (min-width:960px){
+  .enquiry-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:52px}
+  .enquiry-side{position:sticky;top:92px}
+}
+/* ---------- 12. Service modal ---------- */
+dialog.modal{width:min(600px,calc(100vw - 24px));max-width:none;max-height:min(92vh,880px);margin:auto;padding:0;border:0;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 36px 90px -24px rgba(3,22,11,.65);overflow:hidden}
+dialog.modal::backdrop{background:rgba(7,28,16,.72)}
+dialog.modal[open]{animation:modalIn .28s var(--ease)}
+.modal-inner{display:flex;flex-direction:column;max-height:inherit}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 16px 14px 20px;background:var(--warm);border-bottom:1px solid var(--line)}
+.modal-head h2{font-size:1.32rem;line-height:1.4;font-weight:800}
+.modal-head p{margin-top:4px;color:var(--muted);font-size:.86rem;line-height:1.6}
+.modal-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .2s ease,background-color .2s ease}
+.modal-close:hover{border-color:var(--green);background:var(--soft)}
+.modal-close svg{width:20px;height:20px}
+.modal-body{padding:17px 20px 22px;overflow-y:auto;overscroll-behavior:contain}
+.modal-body .form-grid{gap:13px}
+.modal-body .form-submit{margin-top:15px}
+.modal-actions{display:flex;flex-direction:column-reverse;gap:9px;margin-top:15px}
+.modal-actions .btn{width:100%}
+body.modal-open{overflow:hidden}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@media (min-width:480px){.modal-body .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.modal-actions{flex-direction:row-reverse;justify-content:flex-end}.modal-actions .btn{width:auto;flex:0 1 auto}}
+/* ---------- 13. Footer ---------- */
+.site-footer{position:relative;background:linear-gradient(180deg,#104C2B 0%,#0C3C21 100%);color:#fff;padding:clamp(42px,6vw,70px) 0 22px;overflow:hidden}
+.site-footer::before{content:"";position:absolute;top:0;left:0;width:96px;height:3px;background:var(--sun)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.footer-brand .brand{margin-right:0;color:#fff}
+.footer-brand .brand-tag{display:block;color:rgba(255,255,255,.6);margin-top:3px}
+.footer-brand .brand-name{font-size:1.16rem}
+.footer-desc{margin-top:13px;max-width:42ch;color:rgba(255,255,255,.78);font-size:.92rem;line-height:1.72}
+.foot-title{margin-bottom:8px;color:var(--sun);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
+html[lang="gu"] .foot-title{letter-spacing:.03em;font-size:.82rem}
+.foot-links{display:grid;gap:1px}
+.foot-links a{display:inline-flex;align-items:center;min-height:38px;width:fit-content;color:rgba(255,255,255,.86);font-size:.92rem;font-weight:600;line-height:1.5;text-decoration:none}
+.foot-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot-contact p{color:rgba(255,255,255,.82);font-size:.92rem;line-height:1.7;max-width:36ch}
+.foot-contact p a{font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.foot-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.btn-footer{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#fff}
+.btn-footer:hover{border-color:#fff;background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.map-note{margin-top:10px;max-width:40ch;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);font-size:.82rem;line-height:1.6}
+.foot-disclaimer{display:grid;gap:6px;margin-top:32px;padding:15px 17px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(0,0,0,.14)}
+.foot-disclaimer strong{color:var(--sun);font-size:.76rem;font-weight:800;letter-spacing:.08em;line-height:1.5}
+.foot-disclaimer p{color:rgba(255,255,255,.84);font-size:.85rem;line-height:1.65}
+.foot-disclaimer .gu{font-family:var(--font-gu)}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin-top:18px;color:rgba(255,255,255,.62);font-size:.8rem;line-height:1.6}
+.foot-bottom a{display:inline-flex;align-items:center;min-height:38px;color:rgba(255,255,255,.9);font-weight:700;text-decoration:none}
+.foot-bottom a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (min-width:860px){.footer-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.62fr) minmax(0,1fr);gap:46px}}
+/* ---------- 14. Motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes artIn{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes trustDrift{from{transform:translateY(-22px)}to{transform:translateY(26px)}}
+.hero-eyebrow{animation:rise .5s var(--ease) both .04s}
+.hero h1{animation:rise .6s var(--ease) both .11s}
+.hero-lede{animation:rise .6s var(--ease) both .22s}
+.hero-ctas{animation:rise .6s var(--ease) both .3s}
+.hero-demo{animation:rise .55s var(--ease) both .37s}
+.hero-stage{animation:artIn .8s var(--ease) both .26s}
+.hero-trust{animation:rise .6s var(--ease) both .44s}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.reveal--left{transform:translateX(-20px)}
+.js .reveal.reveal--left.in{transform:none}
+@media (hover:hover) and (pointer:fine){
+  .js .pump-card.reveal.in:hover{transform:translateY(-5px);box-shadow:var(--sh-md);border-color:rgba(27,127,59,.32)}
+  .js .product-card.reveal.in:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:rgba(27,127,59,.3)}
+}
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .trust-sun{animation:trustDrift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  }
+}
+.low-power .hero-sun,.low-power .hero-panel-face::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .reveal,.js .reveal.reveal--left{opacity:1!important;transform:none!important}
+  .trust-sun{animation:none!important}
+  .hero-panel-face::after{display:none!important}
+  .hero-art{transition:none!important}
+  .hero-pump{filter:drop-shadow(0 12px 10px rgba(3,24,12,.4))}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">મુખ્ય વિષય પર જાઓ</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="VMD Solar Energy">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false"><rect width="40" height="40" rx="11" fill="#104C2B"/><circle cx="20" cy="17" r="6.5" fill="#F5B400"/><g stroke="#F5B400" stroke-width="2" stroke-linecap="round" fill="none"><path d="M20 4.5v2.6"/><path d="M9.6 9.6l1.8 1.8"/><path d="M30.4 9.6l-1.8 1.8"/></g><path d="M7 27c5-3.2 9.5-3.2 13 0s8 3.2 13 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M9 32.5c4-2.2 7.6-2.2 11 0s7 2.2 11 0" stroke="#8fd0a4" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">VMD Solar Energy</span>
+        <span class="brand-tag" data-i18n="brand.tagline">સૂર્યશક્તિ, ખેડૂતના સાથે</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="મુખ્ય મેનુ" data-i18n-aria="nav.aria">
+      <a href="#pumps" data-i18n="nav.pumps">સોલર પંપ</a>
+      <a href="#finder" data-i18n="nav.finder">યોગ્ય પંપ</a>
+      <a href="#products" data-i18n="nav.products">સોલ્યુશન્સ</a>
+      <a href="#service" data-i18n="nav.service">સર્વિસ</a>
+      <a href="#enquiry" data-i18n="nav.contact">સંપર્ક</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="ભાષા પસંદ કરો" data-i18n-aria="lang.aria">
+        <button type="button" class="lang-btn" data-lang="gu" lang="gu" aria-pressed="true" aria-label="ગુજરાતી"><span class="lang-full">ગુજરાતી</span><span class="lang-short">ગુ</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <a class="icon-btn icon-call" href="tel:+910000000000" aria-label="ફોન કરો (ડેમો નંબર)" data-i18n-aria="nav.call.aria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5h3l1.6 4-2 1.4a12.5 12.5 0 0 0 6.5 6.5l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+        <span class="nav-extra">XXXXX XXXXX</span>
+      </a>
+      <a class="icon-btn icon-wa" data-wa="general" href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp પર પૂછો (ડેમો)" data-i18n-aria="nav.wa.aria">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.2A9.8 9.8 0 0 0 3.5 17L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.4-1.6-1.5-1.9-.1-.3 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+        <span class="nav-extra">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ 01 HERO ============ -->
+<section class="hero on-dark" id="top" aria-labelledby="heroTitle">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-eyebrow" data-i18n="hero.eyebrow">સોલર પંપ અને ખેતી માટે સોલર ઉકેલ</p>
+      <h1 id="heroTitle">
+        <span class="line" data-i18n="hero.title1">ખેડૂતના ખેતરમાં હવે</span>
+        <span class="line hl" data-i18n="hero.title2">સૂર્યશક્તિનો સાથ</span>
+        <span class="line" data-i18n="hero.title3"></span>
+      </h1>
+      <p class="hero-lede" data-i18n="hero.lede">સોલર પંપ એ ખેતી માટેનો સોલર ઉકેલ છે. આ સાઇટ હલકી છે અને કોઈ એપની જરૂર નથી.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" data-wa="general" href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp પર પૂછો (ડેમો)" data-i18n-aria="nav.wa.aria">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.2A9.8 9.8 0 0 0 3.5 17L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.4-1.6-1.5-1.9-.1-.3 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+          <span data-i18n="hero.cta.wa">WhatsApp પર પૂછો</span>
+        </a>
+        <a class="btn btn-outline-light" href="#pumps">
+          <span data-i18n="hero.cta.pumps">અમારા સોલર પંપ જુઓ</span>
+          <svg class="arr arr-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+      <p class="hero-demo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>
+        <span data-i18n="hero.demoNote">ડેમો નંબર: XXXXX XXXXX • WhatsApp બટન ફક્ત નમૂના માટે છે</span>
+      </p>
+    </div>
+    <div class="hero-visual" role="img" aria-label="સોલર પેનલ, પંપ અને ખેતરનું ચિત્ર" data-i18n-aria="hero.visual.aria">
+      <div class="hero-stage">
+        <div class="hero-art" id="heroArt">
+          <div class="hero-sun" aria-hidden="true"></div>
+          <svg class="hero-fields" viewBox="0 0 560 470" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="hHillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E6C3C"/><stop offset="1" stop-color="#0E4124"/></linearGradient>
+              <linearGradient id="hHillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#268648"/><stop offset="1" stop-color="#12522C"/></linearGradient>
+              <linearGradient id="hRows" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B400" stop-opacity=".04"/><stop offset="1" stop-color="#F5B400" stop-opacity=".42"/></linearGradient>
+            </defs>
+            <path d="M0 322 C84 288 168 294 250 302 C350 311 432 282 560 296 L560 470 L0 470Z" fill="url(#hHillA)"/>
+            <path d="M0 374 C120 342 222 358 322 352 C422 346 492 332 560 344 L560 470 L0 470Z" fill="url(#hHillB)"/>
+            <g fill="none" stroke="url(#hRows)" stroke-width="2.6" stroke-linecap="round">
+              <path d="M284 318 C218 360 128 420 38 470"/>
+              <path d="M294 320 C258 362 198 420 138 470"/>
+              <path d="M304 322 C298 366 278 420 250 470"/>
+              <path d="M316 322 C340 366 380 420 422 470"/>
+              <path d="M326 320 C380 362 460 422 540 470"/>
+              <path d="M118 352 C88 392 58 432 26 470" opacity=".55"/>
+              <path d="M462 346 C484 386 516 430 552 470" opacity=".55"/>
+            </g>
+            <g fill="none" stroke="#63BD7F" stroke-opacity=".3" stroke-width="1.5">
+              <path d="M0 322 C84 288 168 294 250 302 C350 311 432 282 560 296"/>
+              <path d="M0 374 C120 342 222 358 322 352 C422 346 492 332 560 344"/>
+            </g>
+            <g fill="#F5B400" opacity=".8"><circle cx="72" cy="386" r="2.2"/><circle cx="128" cy="356" r="2"/><circle cx="456" cy="378" r="2"/><circle cx="508" cy="396" r="2.2"/><circle cx="392" cy="354" r="1.8"/></g>
+          </svg>
+
+          <div class="hero-panel" aria-hidden="true">
+            <div class="hero-panel-face">
+              <svg viewBox="0 0 420 300" preserveAspectRatio="none" focusable="false">
+                <defs>
+                  <linearGradient id="hCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#215548"/><stop offset=".5" stop-color="#143F36"/><stop offset="1" stop-color="#0A2722"/></linearGradient>
+                  <pattern id="hPv" width="68" height="42" patternUnits="userSpaceOnUse">
+                    <rect width="64.5" height="38.5" rx="1.4" fill="url(#hCell)"/>
+                    <g stroke="#A5CCBD" stroke-opacity=".44" stroke-width=".8"><path d="M21.5 0V38.5M43 0V38.5"/><path d="M0 7H64.5M0 14.5H64.5M0 22H64.5M0 29.5H64.5" stroke-opacity=".2"/></g>
+                  </pattern>
+                  <linearGradient id="hSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#F5B400" stop-opacity=".1"/></linearGradient>
+                </defs>
+                <rect width="420" height="300" rx="4" fill="#061916"/>
+                <rect x="8" y="8" width="404" height="284" rx="2" fill="url(#hPv)"/>
+                <rect x="8" y="8" width="404" height="284" rx="2" fill="url(#hSheen)"/>
+                <rect x="8" y="8" width="404" height="284" rx="2" fill="none" stroke="#8EA79A" stroke-width="2" stroke-opacity=".65"/>
+                <g fill="#DCE6DF"><path d="M-2 36h12v22H-2zM-2 122h12v24H-2zM-2 214h12v22H-2zM410 30h12v22h-12zM410 120h12v24h-12zM410 212h12v22h-12z"/></g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-pump" aria-hidden="true">
+            <svg viewBox="0 0 230 280" focusable="false">
+              <defs>
+                <linearGradient id="hpSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E9085"/><stop offset=".24" stop-color="#F8FAF8"/><stop offset=".55" stop-color="#C2CEC6"/><stop offset=".85" stop-color="#EEF3EE"/><stop offset="1" stop-color="#76887D"/></linearGradient>
+                <linearGradient id="hpBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D8E1D9"/></linearGradient>
+                <linearGradient id="hpScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#133E2D"/><stop offset="1" stop-color="#061A14"/></linearGradient>
+                <linearGradient id="hpGreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1B7F3B"/><stop offset=".5" stop-color="#3AA85B"/><stop offset="1" stop-color="#146230"/></linearGradient>
+              </defs>
+              <ellipse cx="118" cy="262" rx="102" ry="11" fill="#03150C" opacity=".55"/>
+              <g fill="none" stroke="url(#hpSteel)" stroke-width="7" stroke-linecap="round"><path d="M50 240 64 150M86 240 80 150M168 240 160 150M198 240 184 150"/></g>
+              <path d="M54 196H86M168 196H198" stroke="#8FA096" stroke-width="5" stroke-linecap="round"/>
+              <rect x="42" y="238" width="52" height="9" rx="4.5" fill="#CBD6CE"/><rect x="158" y="238" width="52" height="9" rx="4.5" fill="#CBD6CE"/>
+              <g>
+                <rect x="20" y="56" width="112" height="128" rx="12" fill="url(#hpBox)" stroke="#A9B7AC" stroke-width="1.5"/>
+                <rect x="20" y="56" width="112" height="11" rx="5.5" fill="#EDF2ED"/>
+                <rect x="32" y="72" width="88" height="54" rx="6" fill="url(#hpScreen)"/>
+                <path d="M40 108 C50 92 56 112 66 98 S82 88 94 98 S106 96 112 90" stroke="#F5B400" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <g fill="#8FD0A4"><rect x="40" y="80" width="20" height="4" rx="2"/><rect x="64" y="80" width="10" height="4" rx="2" opacity=".5"/></g>
+                <circle cx="104" cy="143" r="8" fill="#F5B400" stroke="#C28F00" stroke-width="2"/>
+                <circle cx="48" cy="143" r="4" fill="#1B7F3B"/>
+                <rect x="60" y="140" width="24" height="6" rx="3" fill="#C6D1C8"/>
+                <g stroke="#B4C0B7" stroke-width="2.6" stroke-linecap="round"><path d="M38 162h76M38 170h58"/></g>
+              </g>
+              <path d="M126 176 C146 186 152 206 172 192 C182 186 186 176 186 166" stroke="#F5B400" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M126 176 C146 186 152 206 172 192 C182 186 186 176 186 166" stroke="#8A6200" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".45"/>
+              <g>
+                <rect x="170" y="206" width="38" height="34" rx="9" fill="url(#hpGreen)" stroke="#0F4A28" stroke-width="1.5"/>
+                <g stroke="#B9E2C6" stroke-opacity=".5" stroke-width="1.5"><path d="M177 215h24M177 222h24M177 229h24"/></g>
+                <rect x="167" y="112" width="44" height="98" rx="14" fill="url(#hpSteel)" stroke="#7E9085" stroke-width="1.2"/>
+                <g stroke="#6F8177" stroke-opacity=".55" stroke-width="1.4"><path d="M168 134h42M168 146h42M168 188h42M168 198h42"/></g>
+                <rect x="163" y="106" width="52" height="16" rx="7" fill="#104C2B"/>
+                <rect x="176" y="88" width="26" height="24" rx="5" fill="url(#hpSteel)" stroke="#7E9085" stroke-width="1.2"/>
+                <path d="M189 92V72Q189 62 199 62H222" fill="none" stroke="url(#hpSteel)" stroke-width="13" stroke-linecap="round"/>
+                <path d="M189 92V72Q189 62 199 62H222" fill="none" stroke="#7E9085" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+                <circle cx="228" cy="62" r="9" fill="#104C2B"/><circle cx="228" cy="62" r="4" fill="#0A2A18"/>
+                <circle cx="189" cy="108" r="10" fill="none" stroke="#F5B400" stroke-width="4"/><path d="M181 108h16M189 100v16" stroke="#F5B400" stroke-width="2.4" stroke-linecap="round"/>
+                <g fill="none" stroke="#C4E9D6" stroke-linecap="round" opacity=".9">
+                  <path d="M228 74C228 86 225 94 227 108" stroke-width="3.2" stroke-dasharray="2 9"/>
+                  <path d="M234 76C236 88 234 96 236 108" stroke-width="2.4" stroke-dasharray="2 8" opacity=".7"/>
+                  <path d="M221 78C219 86 221 94 219 102" stroke-width="2.2" stroke-dasharray="2 8" opacity=".55"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <span class="hero-chip chip-1" aria-hidden="true"><span data-i18n="hero.chip1">પેનલ: XX W</span></span>
+          <span class="hero-chip chip-2" aria-hidden="true"><span data-i18n="hero.chip2">સોલર પંપ સેટ</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-trust-wrap">
+    <ul class="hero-trust" aria-label="વિશ્વાસની વિગતો (placeholder)" data-i18n-aria="hero.trust.aria">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span data-i18n="hero.trust.1">[અનુભવ placeholder]</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span data-i18n="hero.trust.2">[ઇન્સ્ટોલેશન placeholder]</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span data-i18n="hero.trust.3">[સર્વિસ વિસ્તાર placeholder]</span></li>
+    </ul>
+  </div>
+</section>
+<!-- ============ 03 SOLAR PUMP RANGE ============ -->
+<section class="section pumps" id="pumps" aria-labelledby="pumpsTitle">
+  <div class="wrap">
+    <header class="sec-head sec-head--split reveal">
+      <div>
+        <span class="eyebrow" data-i18n="pumps.eyebrow">સોલર પંપ રેન્જ</span>
+        <h2 id="pumpsTitle" data-i18n="pumps.title">તમારા ખેતર માટે સોલર પંપ</h2>
+      </div>
+      <p class="lede" data-i18n="pumps.lede">ચાર નમૂના પંપ. તમારી જમીન પ્રમાણે જુઓ અને ભાવ WhatsApp પર પૂછો.</p>
+    </header>
+    <div class="pump-grid" id="pumpGrid"><!-- Pump cards are rendered from the PUMPS data array --></div>
+    <p class="catalog-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5.2M12 16.4v.1"/></svg>
+      <span data-i18n="pumps.note">બધા મોડેલ, ક્ષમતા અને ભાવ ફક્ત ઉદાહરણ છે. ભાવ WhatsApp પર જણાવવામાં આવશે. WhatsApp બટન ડેમો નંબર પર જાય છે.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 04 SMART PUMP FINDER ============ -->
+<section class="section finder" id="finder" aria-labelledby="finderHeading">
+  <div class="wrap">
+    <div class="finder-board reveal">
+      <div class="finder-grid">
+        <div class="finder-intro">
+          <span class="eyebrow" data-i18n="finder.eyebrow">સ્માર્ટ પંપ ફાઇન્ડર</span>
+          <h2 id="finderHeading" data-i18n="finder.title">તમારા ખેતર માટે યોગ્ય પંપ શોધો</h2>
+          <p class="lede" data-i18n="finder.lede">બે વિગતો પસંદ કરો. અમે નમૂના પંપમાંથી એક સૂચવીશું.</p>
+          <ol class="finder-steps" aria-hidden="true">
+            <li><span class="n">01</span><span data-i18n="finder.step1">જમીન</span></li>
+            <li><span class="n">02</span><span data-i18n="finder.step2">પાક</span></li>
+            <li><span class="n">03</span><span data-i18n="finder.step3">સૂચન</span></li>
+          </ol>
+          <p class="finder-disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5.2M12 16.4v.1"/></svg>
+            <span data-i18n="finder.disclaimer">આ ફક્ત ઉદાહરણરૂપ સૂચન છે. અંતિમ પંપ પાણીની ઊંડાણ, પાણીની જરૂરિયાત, બોરવેલની સ્થિતિ અને ટેકનિકલ તપાસ પર આધાર રાખે છે.</span>
+          </p>
+        </div>
+        <div class="finder-panel">
+          <div class="finder-form">
+            <div class="field">
+              <label for="landSize"><span class="step" aria-hidden="true">1</span><span data-i18n="finder.landLabel">જમીનનું માપ</span></label>
+              <div class="select-wrap">
+                <select class="control" id="landSize" autocomplete="off">
+                  <option value="" data-i18n="finder.landPlaceholder">જમીન પસંદ કરો</option>
+                  <option value="1-2" data-i18n="finder.land1">1 થી 2 એકર</option>
+                  <option value="2-5" data-i18n="finder.land2">2 થી 5 એકર</option>
+                  <option value="5-10" data-i18n="finder.land3">5 થી 10 એકર</option>
+                  <option value="10+" data-i18n="finder.land4">10 એકરથી વધુ</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cropType"><span class="step" aria-hidden="true">2</span><span data-i18n="finder.cropLabel">પાકનો પ્રકાર</span></label>
+              <div class="select-wrap">
+                <select class="control" id="cropType" aria-describedby="cropHint" autocomplete="off">
+                  <option value="" data-i18n="finder.cropPlaceholder">પાક પસંદ કરો</option>
+                  <option value="cotton" data-i18n="finder.crop.cotton">કપાસ</option>
+                  <option value="groundnut" data-i18n="finder.crop.groundnut">મગફળી</option>
+                  <option value="wheat" data-i18n="finder.crop.wheat">ઘઉં</option>
+                  <option value="cumin" data-i18n="finder.crop.cumin">જીરું</option>
+                  <option value="other" data-i18n="finder.crop.other">અન્ય</option>
+                </select>
+              </div>
+              <p class="field-hint" id="cropHint" data-i18n="finder.cropHint">પાક ફક્ત માહિતી માટે છે. તેનાથી પંપ નક્કી થતો નથી.</p>
+            </div>
+          </div>
+          <div class="finder-result" id="finderResult" aria-live="polite">
+            <p class="result-top" data-i18n="finder.resultLabel">સૂચન</p>
+            <h3 id="finderResultTitle" data-i18n="finder.emptyTitle">જમીનનું માપ પસંદ કરો.</h3>
+            <p class="result-text" id="finderResultText" data-i18n="finder.emptyText">નમૂના પંપમાંથી યોગ્ય વિકલ્પ અહીં દેખાશે.</p>
+            <p class="result-specs" id="finderSpecs" hidden></p>
+            <p class="result-crop" id="finderCrop" hidden></p>
+            <a class="btn btn-green" id="finderCta" href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.2A9.8 9.8 0 0 0 3.5 17L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.4-1.6-1.5-1.9-.1-.3 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+              <span id="finderCtaLabel"></span>
+            </a>
+            <button type="button" class="text-link result-reset" id="finderReset" hidden data-i18n="finder.reset">ફરી પસંદ કરો</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 05 PHOTO STRIP (illustrated placeholders) ============ -->
+<section class="section strip" id="gallery" aria-labelledby="stripTitle">
+  <div class="wrap">
+    <header class="sec-head sec-head--split reveal">
+      <div>
+        <span class="eyebrow" data-i18n="strip.eyebrow">ઝલક</span>
+        <h2 id="stripTitle" data-i18n="strip.title">ખેતરથી ઘર સુધી, સૂર્યશક્તિ</h2>
+      </div>
+      <p class="lede" data-i18n="strip.note">નીચેના ચિત્રો ફક્ત ફોટો માટેની જગ્યા છે. સાચા ફોટો ક્લાયન્ટ મંજૂરી પછી ઉમેરાશે.</p>
+    </header>
+    <div class="strip-grid">
+
+      <figure class="photo-card photo-a reveal" style="--d:0ms">
+        <div class="photo-frame">
+          <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="ph1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F8E8"/><stop offset=".55" stop-color="#E2EFDB"/><stop offset="1" stop-color="#CDE3C6"/></linearGradient>
+              <linearGradient id="ph1field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C8A4B"/><stop offset="1" stop-color="#12512B"/></linearGradient>
+              <linearGradient id="ph1cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#215A4C"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+            </defs>
+            <rect width="320" height="400" fill="url(#ph1sky)"/>
+            <circle cx="248" cy="92" r="48" fill="#F5B400" opacity=".2"/><circle cx="248" cy="92" r="29" fill="#F5B400"/>
+            <path d="M0 198C60 178 112 186 170 180 232 174 270 160 320 172V400H0Z" fill="#B5D5B2" opacity=".75"/>
+            <path d="M0 230C70 210 140 218 210 214 260 211 290 202 320 208V400H0Z" fill="url(#ph1field)"/>
+            <g fill="none" stroke="#F5B400" stroke-opacity=".3" stroke-width="2.4" stroke-linecap="round">
+              <path d="M170 238C120 282 50 342 0 400"/><path d="M176 240C150 292 110 352 70 400"/><path d="M184 240C186 292 180 352 170 400"/><path d="M192 240C224 292 260 352 290 400"/><path d="M198 238C240 282 290 332 330 382"/>
+            </g>
+            <g transform="translate(28 120)">
+              <polygon points="0,34 128,0 162,58 28,96" fill="#0B2A24"/>
+              <polygon points="6,36 125,5 153,56 33,88" fill="url(#ph1cell)"/>
+              <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M46,26 72,80M86,16 113,70M64,30 110,22M84,50 132,42"/></g>
+              <polygon points="0,34 128,0 162,58 28,96" fill="none" stroke="#D2DDD4" stroke-width="3"/>
+              <path d="M92 90 98 144M134 80 150 138" stroke="#D5DFD6" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(206 216)">
+              <ellipse cx="26" cy="130" rx="46" ry="8" fill="#0B2A18" opacity=".3"/>
+              <rect x="10" y="18" width="32" height="78" rx="12" fill="#E9EFE9" stroke="#8FA096" stroke-width="2"/>
+              <g stroke="#8FA096" stroke-opacity=".55" stroke-width="1.4"><path d="M11 38H41M11 50H41M11 74H41M11 86H41"/></g>
+              <rect x="8" y="6" width="36" height="16" rx="7" fill="#104C2B"/>
+              <rect x="4" y="94" width="44" height="34" rx="9" fill="#1B7F3B"/>
+              <path d="M26 6V-12Q26-24 38-24H60" fill="none" stroke="#E8EEE8" stroke-width="11" stroke-linecap="round"/>
+              <path d="M26 6V-12Q26-24 38-24H60" fill="none" stroke="#8FA096" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+              <g fill="none" stroke="#DDF1E6" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 8" opacity=".9"><path d="M64-14V28M75-16V22"/></g>
+            </g>
+            <g fill="#fff" opacity=".9"><circle cx="34" cy="354" r="5"/><circle cx="62" cy="374" r="4"/><circle cx="94" cy="338" r="4"/><circle cx="124" cy="370" r="4.5"/><circle cx="154" cy="348" r="3.5"/></g>
+            <g fill="#1B7F3B"><circle cx="34" cy="360" r="2"/><circle cx="94" cy="344" r="2"/><circle cx="154" cy="354" r="2"/></g>
+          </svg>
+          <span class="photo-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><circle cx="9" cy="12" r="1.8"/><path d="M4 17.5l4.5-4 3.5 3 3-2.5 4.5 4"/></svg><span data-i18n="photo.tag">ફોટો placeholder</span></span>
+        </div>
+        <figcaption data-i18n="photo.1">ખેતરમાં સોલર પંપ</figcaption>
+      </figure>
+
+      <figure class="photo-card photo-b reveal" style="--d:70ms">
+        <div class="photo-frame">
+          <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="ph2sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F9EE"/><stop offset=".6" stop-color="#E7F0DF"/><stop offset="1" stop-color="#D2E5CC"/></linearGradient>
+              <linearGradient id="ph2cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#215A4C"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+            </defs>
+            <rect width="320" height="400" fill="url(#ph2sky)"/>
+            <circle cx="70" cy="82" r="54" fill="#F5B400" opacity=".17"/><circle cx="70" cy="82" r="32" fill="#F5B400"/>
+            <path d="M0 246C70 222 140 234 210 236 260 238 292 224 320 228V400H0Z" fill="#BEDCBB"/>
+            <path d="M0 346C90 332 220 338 320 326V400H0Z" fill="#1B7F3B"/>
+            <path d="M0 372C100 360 220 366 320 354V400H0Z" fill="#104C2B"/>
+            <g fill="#12512B"><circle cx="42" cy="296" r="30"/><circle cx="66" cy="310" r="22"/><rect x="38" y="310" width="8" height="48" rx="3"/></g>
+            <g fill="#2C8A4B" opacity=".8"><circle cx="32" cy="286" r="14"/><circle cx="56" cy="298" r="10"/></g>
+            <rect x="86" y="214" width="172" height="128" rx="4" fill="#fff" stroke="#D3DDD4" stroke-width="2"/>
+            <rect x="84" y="334" width="176" height="10" rx="3" fill="#D3DDD4"/>
+            <polygon points="62,218 172,128 282,218" fill="#104C2B"/>
+            <polygon points="72,214 172,134 272,214" fill="none" stroke="#2C8A4B" stroke-width="3"/>
+            <rect x="128" y="272" width="46" height="70" rx="3" fill="#1B7F3B"/>
+            <circle cx="164" cy="308" r="2.6" fill="#F5B400"/>
+            <rect x="194" y="262" width="42" height="40" rx="3" fill="#DCE9DD" stroke="#104C2B" stroke-width="3"/>
+            <path d="M215 262V302M194 282H236" stroke="#104C2B" stroke-width="2.6"/>
+            <g>
+              <polygon points="112,196 162,152 238,152 192,196" fill="#0B2A24"/>
+              <polygon points="118,193 164,156 231,156 190,193" fill="url(#ph2cell)"/>
+              <g stroke="#A5CCBD" stroke-opacity=".6" stroke-width="1"><path d="M140,193 181,156M160,193 199,156M171,174 219,174M155,184 205,165"/></g>
+              <polygon points="112,196 162,152 238,152 192,196" fill="none" stroke="#D2DDD4" stroke-width="3.5"/>
+            </g>
+            <g fill="none" stroke="#F5B400" stroke-width="2.4" stroke-linecap="round" opacity=".7"><path d="M252 96q9-9 18 0M252 108q9-9 18 0"/></g>
+          </svg>
+          <span class="photo-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><circle cx="9" cy="12" r="1.8"/><path d="M4 17.5l4.5-4 3.5 3 3-2.5 4.5 4"/></svg><span data-i18n="photo.tag">ફોટો placeholder</span></span>
+        </div>
+        <figcaption data-i18n="photo.2">ઘરની છત પર સોલર</figcaption>
+      </figure>
+
+      <figure class="photo-card photo-c reveal" style="--d:140ms">
+        <div class="photo-frame">
+          <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="ph3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0F7EA"/><stop offset="1" stop-color="#D6E7D0"/></linearGradient>
+              <linearGradient id="ph3tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDE5DE"/><stop offset=".3" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#C5D1C8"/><stop offset="1" stop-color="#8C9D92"/></linearGradient>
+              <linearGradient id="ph3tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8F61"/><stop offset=".5" stop-color="#1F5B3E"/><stop offset="1" stop-color="#0C2F20"/></linearGradient>
+            </defs>
+            <rect width="320" height="400" fill="url(#ph3sky)"/>
+            <circle cx="250" cy="78" r="64" fill="#F5B400" opacity=".16"/><circle cx="250" cy="78" r="38" fill="#F5B400"/>
+            <path d="M0 300L320 222V400H0Z" fill="#F1F3EF"/>
+            <path d="M0 300L320 222" fill="none" stroke="#104C2B" stroke-width="9" stroke-linecap="round"/>
+            <g stroke="#C7D2C9" stroke-width="2.4" fill="none"><path d="M0 330L320 252M0 360L320 284M0 390L320 316"/></g>
+            <g fill="none" stroke="#68736B" stroke-width="7" stroke-linecap="round"><path d="M92 164V260M214 164V230"/><path d="M92 260 100 272M214 230 222 242" stroke-width="6"/></g>
+            <g stroke-linecap="round">
+              <path d="M110 176 54 272M134 176 90 264M158 176 126 258M182 176 162 251M206 176 198 244M230 176 234 237" stroke="#0E3527" stroke-width="15"/>
+              <path d="M110 176 54 272M134 176 90 264M158 176 126 258M182 176 162 251M206 176 198 244M230 176 234 237" stroke="url(#ph3tube)" stroke-width="8"/>
+            </g>
+            <rect x="60" y="164" width="200" height="14" rx="7" fill="#DCE4DD" stroke="#8FA096" stroke-width="1.5"/>
+            <rect x="58" y="90" width="190" height="76" rx="38" fill="url(#ph3tank)" stroke="#8FA096" stroke-width="2"/>
+            <rect x="88" y="90" width="17" height="76" fill="#1B7F3B"/>
+            <rect x="202" y="90" width="17" height="76" fill="#1B7F3B"/>
+            <rect x="238" y="114" width="32" height="22" rx="8" fill="#104C2B"/>
+            <path d="M112 104H200" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+            <g fill="#F5B400"><circle cx="58" cy="120" r="3"/><circle cx="58" cy="136" r="3"/></g>
+          </svg>
+          <span class="photo-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><circle cx="9" cy="12" r="1.8"/><path d="M4 17.5l4.5-4 3.5 3 3-2.5 4.5 4"/></svg><span data-i18n="photo.tag">ફોટો placeholder</span></span>
+        </div>
+        <figcaption data-i18n="photo.3">સોલર વોટર હીટર</figcaption>
+      </figure>
+
+      <figure class="photo-card photo-d reveal" style="--d:210ms">
+        <div class="photo-frame">
+          <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="ph4sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3420"/><stop offset=".5" stop-color="#15552F"/><stop offset="1" stop-color="#3D7A3E"/></linearGradient>
+              <linearGradient id="ph4beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B400" stop-opacity=".55"/><stop offset="1" stop-color="#F5B400" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="320" height="400" fill="url(#ph4sky)"/>
+            <circle cx="238" cy="310" r="72" fill="#F5B400" opacity=".16"/><circle cx="238" cy="310" r="44" fill="#F5B400" opacity=".8"/>
+            <g fill="#fff" opacity=".5"><circle cx="44" cy="64" r="1.8"/><circle cx="112" cy="42" r="1.4"/><circle cx="212" cy="58" r="1.6"/><circle cx="280" cy="104" r="1.4"/><circle cx="56" cy="128" r="1.3"/></g>
+            <path d="M0 306C80 290 160 296 240 294 282 293 302 286 320 290V400H0Z" fill="#0B301B"/>
+            <path d="M0 350C90 332 200 340 320 330V400H0Z" fill="#104C2B"/>
+            <path d="M122 400C150 364 160 346 168 334H198C212 348 234 370 288 400Z" fill="#68736B"/>
+            <path d="M170 400C176 374 180 354 184 340" fill="none" stroke="#F5B400" stroke-width="3" stroke-dasharray="10 11"/>
+            <polygon points="158,96 184,96 252,336 92,336" fill="url(#ph4beam)"/>
+            <g>
+              <rect x="88" y="108" width="9" height="228" rx="4.5" fill="#CBD6CE"/>
+              <rect x="80" y="332" width="26" height="8" rx="4" fill="#8FA096"/>
+              <path d="M92 114Q96 82 140 84H166" fill="none" stroke="#CBD6CE" stroke-width="8" stroke-linecap="round"/>
+              <rect x="158" y="76" width="44" height="16" rx="7" fill="#104C2B"/>
+              <ellipse cx="180" cy="94" rx="13" ry="5" fill="#F5B400"/>
+              <polygon points="56,152 104,136 113,158 64,176" fill="#0B2A24" stroke="#CBD6CE" stroke-width="2.5"/>
+              <path d="M61,160 107,144M78,145 85,169M91,141 99,163" fill="none" stroke="#A5CCBD" stroke-opacity=".6" stroke-width="1.2"/>
+              <rect x="86" y="182" width="13" height="20" rx="3" fill="#1B7F3B"/>
+            </g>
+            <g fill="#0B301B"><path d="M0 400V372l22-26 22 26v28ZM250 400V378l20-24 20 24v22ZM292 400V384l16-20 12 16v20Z"/></g>
+            <g fill="#F5B400" opacity=".9"><rect x="17" y="372" width="10" height="10" rx="1.5"/><rect x="267" y="378" width="8" height="8" rx="1.5"/><rect x="306" y="384" width="7" height="7" rx="1.5"/></g>
+          </svg>
+          <span class="photo-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><circle cx="9" cy="12" r="1.8"/><path d="M4 17.5l4.5-4 3.5 3 3-2.5 4.5 4"/></svg><span data-i18n="photo.tag">ફોટો placeholder</span></span>
+        </div>
+        <figcaption data-i18n="photo.4">શેરીની વાટે સોલર સ્ટ્રીટ લાઇટ</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+<!-- ============ 06 TRUST AND INTRODUCTION ============ -->
+<section class="section trust" id="about" aria-labelledby="trustTitle">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-copy">
+        <header class="sec-head reveal" style="margin-bottom:0">
+          <span class="eyebrow" data-i18n="trust.eyebrow">અમારા વિશે</span>
+          <h2 id="trustTitle" data-i18n="trust.title">વિશ્વાસ અને સૂર્યશક્તિનો સાથ</h2>
+          <p class="trust-line" data-i18n="trust.line">વર્ષ [Year] થી [District] ના ખેડૂતોની સાથે.</p>
+          <p class="lede" data-i18n="trust.lede">અમે ખેતી અને ઘર માટે સોલર ઉકેલ સરળ ભાષામાં સમજાવીએ છીએ. યોગ્ય પ્રોડક્ટ પસંદ કરવામાં અને સર્વિસમાં મદદ કરીએ છીએ.</p>
+        </header>
+        <div class="trust-points">
+          <div class="trust-point reveal" style="--d:0ms">
+            <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="14" cy="4.6" r="1.8" fill="currentColor" stroke="none"/><path d="M14 25v-8"/><path d="M14 17C8.6 17 5.6 14 5.6 8.4 11 8.4 14 11.4 14 17Z"/><path d="M14 17c5.4 0 8.4-3 8.4-8.6C17 8.4 14 11.4 14 17Z"/><path d="M7 25h14"/></svg></span>
+            <div>
+              <h3 data-i18n="trust.p1.title">ખેતી માટે સોલર સોલ્યુશન્સ</h3>
+              <p data-i18n="trust.p1.text">સોલર પંપ અને ખેતીને લગતા સોલર ઉકેલ, સરળ ભાષામાં.</p>
+            </div>
+          </div>
+          <div class="trust-point reveal" style="--d:80ms">
+            <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 11.4l2.7 2.8 5.3-5.8"/></svg></span>
+            <div>
+              <h3 data-i18n="trust.p2.title">પ્રોડક્ટ ગાઇડન્સ અને સપોર્ટ</h3>
+              <p data-i18n="trust.p2.text">તમારી જમીન અને જરૂરિયાત પ્રમાણે યોગ્ય પ્રોડક્ટ પસંદ કરવામાં મદદ.</p>
+            </div>
+          </div>
+          <div class="trust-point reveal" style="--d:160ms">
+            <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span>
+            <div>
+              <h3 data-i18n="trust.p3.title">સર્વિસ સહાય</h3>
+              <p data-i18n="trust.p3.text">પંપમાં સમસ્યા હોય તો સર્વિસ વિનંતી મોકલો. અમારી ટીમ તમારો સંપર્ક કરશે.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-visual reveal" style="--d:120ms" role="img" aria-label="ખેતર, સોલર પેનલ અને સૂર્યનું ચિત્ર" data-i18n-aria="trust.visual.aria">
+        <div class="trust-sun" aria-hidden="true"></div>
+        <svg class="trust-landscape" viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="tvCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#215A4C"/><stop offset="1" stop-color="#09241F"/></linearGradient>
+            <linearGradient id="tvFieldA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A6238"/><stop offset="1" stop-color="#0E4124"/></linearGradient>
+            <linearGradient id="tvFieldB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#278449"/><stop offset="1" stop-color="#12512B"/></linearGradient>
+            <pattern id="tvPv" width="30" height="24" patternUnits="userSpaceOnUse">
+              <rect width="27.4" height="21.4" rx="1" fill="url(#tvCell)"/>
+              <g stroke="#A5CCBD" stroke-opacity=".5" stroke-width=".7"><path d="M9 0V21.4M18 0V21.4"/></g>
+            </pattern>
+          </defs>
+          <path d="M0 262C90 232 170 240 250 246 340 252 420 222 520 236V440H0Z" fill="url(#tvFieldA)"/>
+          <path d="M0 330C120 300 240 312 340 308 420 304 470 288 520 296V440H0Z" fill="url(#tvFieldB)"/>
+          <g fill="none" stroke="#F5B400" stroke-opacity=".32" stroke-width="2.6" stroke-linecap="round">
+            <path d="M252 262C170 312 80 372 0 440"/><path d="M272 264C252 322 222 382 192 440"/><path d="M292 264C312 322 342 382 372 440"/><path d="M302 262C362 312 452 372 520 422"/>
+          </g>
+          <g>
+            <polygon points="64,201 234,155 288,225 108,279" fill="#082019"/>
+            <polygon points="72,203 232,161 278,221 116,267" fill="url(#tvPv)"/>
+            <polygon points="64,201 234,155 288,225 108,279" fill="none" stroke="#D2DDD4" stroke-width="3.5"/>
+            <path d="M126 259 134 318M238 233 266 296" fill="none" stroke="#BFCBC2" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <path d="M104 300C160 292 204 312 262 304" fill="none" stroke="#5FB97A" stroke-opacity=".35" stroke-width="1.5"/>
+        </svg>
+        <div class="trust-plate">
+          <div>
+            <span class="k" data-i18n="trust.badge.location">[District], ગુજરાત, ભારત</span>
+            <span class="v" data-i18n="trust.badge.since">વર્ષ [Year] થી</span>
+          </div>
+          <span class="plate-note" data-i18n="trust.badge.note">વિગતો placeholder છે</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 OTHER SOLAR PRODUCTS ============ -->
+<section class="section products" id="products" aria-labelledby="productsTitle">
+  <div class="wrap">
+    <header class="sec-head sec-head--split reveal">
+      <div>
+        <span class="eyebrow" data-i18n="products.eyebrow">અન્ય સોલર સોલ્યુશન્સ</span>
+        <h2 id="productsTitle" data-i18n="products.title">અમારા અન્ય સોલર સોલ્યુશન્સ</h2>
+      </div>
+      <p class="lede" data-i18n="products.lede">ઘર, દુકાન અને ખેતી માટે વધુ સોલર વિકલ્પો. પૂછપરછ કરવા બટન દબાવો.</p>
+    </header>
+    <div class="product-grid" id="productGrid"><!-- Product cards are rendered from the PRODUCTS data array --></div>
+  </div>
+</section>
+
+<!-- ============ 08 SERVICE REQUEST ============ -->
+<section class="section service on-dark" id="service" aria-labelledby="serviceTitle">
+  <div class="wrap service-grid">
+    <div class="service-copy">
+      <span class="eyebrow" data-i18n="service.eyebrow">સર્વિસ સપોર્ટ</span>
+      <h2 id="serviceTitle" data-i18n="service.title">તમારો સોલર પંપ કામ નથી કરતો?</h2>
+      <p class="service-text" data-i18n="service.text">અમને તમારી સમસ્યા જણાવો. અમારી ટીમને સર્વિસ વિનંતી મોકલવા માટે વિગતો ભરો.</p>
+      <div class="service-actions">
+        <button type="button" class="btn btn-primary js-open-service" aria-haspopup="dialog" aria-controls="serviceDialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+          <span data-i18n="service.cta">સર્વિસ વિનંતી મોકલો</span>
+        </button>
+        <span class="service-note" data-i18n="service.demo">ડેમો ફોર્મ • કોઈ વિનંતી મોકલવામાં આવતી નથી.</span>
+      </div>
+    </div>
+    <div class="service-art" aria-hidden="true">
+      <svg viewBox="0 0 360 280" focusable="false">
+        <defs>
+          <linearGradient id="svcMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E9085"/><stop offset=".25" stop-color="#F8FAF8"/><stop offset=".58" stop-color="#C2CEC6"/><stop offset=".85" stop-color="#EEF3EE"/><stop offset="1" stop-color="#76887D"/></linearGradient>
+        </defs>
+        <circle cx="186" cy="140" r="114" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-dasharray="4 9"/>
+        <circle cx="186" cy="140" r="86" fill="#F5B400" opacity=".1"/>
+        <ellipse cx="176" cy="252" rx="118" ry="12" fill="#03150C" opacity=".45"/>
+        <g transform="translate(58 26)">
+          <rect x="104" y="146" width="86" height="92" rx="20" fill="url(#svcMetal)" stroke="#7E9085" stroke-width="2"/>
+          <g stroke="#6F8177" stroke-opacity=".5" stroke-width="2"><path d="M106 170h82M106 184h82M106 212h82M106 224h82"/></g>
+          <rect x="98" y="132" width="98" height="20" rx="9" fill="#1B7F3B"/>
+          <rect x="124" y="110" width="46" height="24" rx="8" fill="url(#svcMetal)" stroke="#7E9085" stroke-width="1.5"/>
+          <path d="M147 112V62Q147 46 163 46H226" fill="none" stroke="url(#svcMetal)" stroke-width="20" stroke-linecap="round"/>
+          <path d="M147 112V62Q147 46 163 46H226" fill="none" stroke="#7E9085" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+          <circle cx="228" cy="46" r="14" fill="#F5B400"/><circle cx="228" cy="46" r="6" fill="#0B2A18"/>
+          <circle cx="147" cy="142" r="13" fill="none" stroke="#F5B400" stroke-width="5"/><path d="M138 142h18M147 133v18" stroke="#F5B400" stroke-width="3" stroke-linecap="round"/>
+          <rect x="0" y="146" width="84" height="92" rx="14" fill="#F7FAF7" stroke="#B6C2B9" stroke-width="2"/>
+          <rect x="12" y="160" width="60" height="38" rx="6" fill="#0F3326"/>
+          <path d="M20 184l10-10 9 8 12-14 13 10" fill="none" stroke="#F5B400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="64" cy="220" r="7" fill="#F5B400"/><circle cx="26" cy="220" r="4" fill="#1B7F3B"/>
+          <path d="M84 208C112 212 122 228 150 218" fill="none" stroke="#F5B400" stroke-width="4" stroke-linecap="round"/>
+          <rect x="96" y="236" width="102" height="22" rx="10" fill="#1B7F3B"/>
+        </g>
+        <g transform="translate(276 70) rotate(38)">
+          <circle r="38" fill="#F5B400" stroke="#0B2C19" stroke-width="5"/>
+          <path d="M-17 17 4-4" fill="none" stroke="#104C2B" stroke-width="10" stroke-linecap="round"/>
+          <path d="M6-6a13 13 0 1 0-7-17l7 6-2 8-7 3Z" fill="#104C2B"/>
+        </g>
+        <g fill="#F5B400"><circle cx="62" cy="58" r="4"/><circle cx="318" cy="196" r="3.5"/><circle cx="296" cy="232" r="2.5" opacity=".7"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+<!-- ============ 09 GENERAL ENQUIRY ============ -->
+<section class="section enquiry" id="enquiry" aria-labelledby="enquiryTitle">
+  <div class="wrap enquiry-grid">
+    <div class="enquiry-side">
+      <header class="sec-head reveal" style="margin-bottom:0">
+        <span class="eyebrow" data-i18n="enquiry.eyebrow">સંપર્ક</span>
+        <h2 id="enquiryTitle" data-i18n="enquiry.title">તમારી પૂછપરછ મોકલો</h2>
+        <p class="lede" data-i18n="enquiry.lede">પ્રોડક્ટ કે સર્વિસ વિશે તમારી વિગતો ભરો. આ ફક્ત ડેમો ફોર્મ છે.</p>
+      </header>
+      <div class="contact-list reveal" style="--d:80ms">
+        <div class="contact-item">
+          <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.2A9.8 9.8 0 0 0 3.5 17L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm4.5 11.9c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1-.4-.2-.9-.3-1.5-.6-2.7-1.1-4.5-3.8-4.6-4-.2-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.1 0 .3-.1.5.4l.8 1.8c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.2.2-.1.5.1.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.8-1c.1-.2.3-.2.5-.1.3.1 1.5.7 1.7.8.2.1.4.1.5.3 0 .1 0 .6-.2 1.2Z"/></svg></span>
+          <div>
+            <span class="k" data-i18n="enquiry.wa.k">WhatsApp પર ઝડપી પૂછપરછ</span>
+            <span class="v"><a data-wa="general" href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" data-i18n="enquiry.wa.v">ડેમો નંબર XXXXX XXXXX પર WhatsApp કરો</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5.5 3.5h3l1.6 4-2 1.4a12.5 12.5 0 0 0 6.5 6.5l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2Z"/></svg></span>
+          <div>
+            <span class="k" data-i18n="enquiry.call.k">ફોન કરો</span>
+            <span class="v"><a href="tel:+910000000000">XXXXX XXXXX</a> <span data-i18n="enquiry.call.demo">(ડેમો નંબર)</span></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21s7-5.6 7-11.5A7 7 0 0 0 5 9.5C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span>
+          <div>
+            <span class="k" data-i18n="enquiry.loc.k">સ્થળ</span>
+            <span class="v" data-i18n="enquiry.loc.v">[District], ગુજરાત, ભારત</span>
+          </div>
+        </div>
+      </div>
+      <p class="enquiry-side-note reveal" data-i18n="enquiry.sideNote">WhatsApp બટન ડેમો નંબર સાથે WhatsApp ખોલે છે. ફોર્મ કંઈ પણ મોકલતું નથી અને કંઈ સાચવતું નથી.</p>
+    </div>
+
+    <div class="form-card reveal" style="--d:100ms">
+      <form id="enquiryForm" novalidate autocomplete="on">
+        <div class="form-grid">
+          <div class="field">
+            <label for="enqName"><span data-i18n="form.name">પૂરું નામ</span><span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="enqName" name="name" type="text" autocomplete="name" data-rule="required" required aria-required="true" aria-describedby="enqNameErr" data-i18n-placeholder="form.namePh" placeholder="તમારું પૂરું નામ">
+            <p class="field-error" id="enqNameErr" hidden></p>
+          </div>
+          <div class="field">
+            <label for="enqVillage"><span data-i18n="form.village">ગામ</span><span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="enqVillage" name="village" type="text" autocomplete="address-level2" data-rule="required" required aria-required="true" aria-describedby="enqVillageErr" data-i18n-placeholder="form.villagePh" placeholder="તમારું ગામ">
+            <p class="field-error" id="enqVillageErr" hidden></p>
+          </div>
+          <div class="field">
+            <label for="enqPhone"><span data-i18n="form.phone">ફોન નંબર</span><span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="enqPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" data-rule="phone" required aria-required="true" aria-describedby="enqPhoneErr enqPhoneHint" data-i18n-placeholder="form.phonePh" placeholder="10 આંકડાનો મોબાઇલ નંબર">
+            <p class="field-error" id="enqPhoneErr" hidden></p>
+          </div>
+          <div class="field">
+            <label for="enqProduct"><span data-i18n="form.product">રસનો વિષય</span><span class="req" aria-hidden="true">*</span></label>
+            <div class="select-wrap">
+              <select class="control" id="enqProduct" name="product" data-rule="select" required aria-required="true" aria-describedby="enqProductErr">
+                <option value="" data-i18n="form.productPh">પ્રોડક્ટ પસંદ કરો</option>
+                <option value="Solar Pump" data-i18n="opt.solarPump">સોલર પંપ</option>
+                <option value="Solar PV Modules" data-i18n="opt.pv">સોલર PV મોડ્યુલ</option>
+                <option value="Solar Water Heater" data-i18n="opt.heater">સોલર વોટર હીટર</option>
+                <option value="Rooftop Solar" data-i18n="opt.rooftop">રૂફટોપ સોલર</option>
+                <option value="Solar Street Light" data-i18n="opt.street">સોલર સ્ટ્રીટ લાઇટ</option>
+                <option value="Other" data-i18n="opt.other">અન્ય</option>
+              </select>
+            </div>
+            <p class="field-error" id="enqProductErr" hidden></p>
+          </div>
+          <div class="field field--full">
+            <label for="enqMessage"><span data-i18n="form.message">તમારો સંદેશ</span><span class="opt" data-i18n="form.optional">વૈકલ્પિક</span></label>
+            <textarea class="control" id="enqMessage" name="message" rows="4" maxlength="600" aria-describedby="enqMessageErr" data-i18n-placeholder="form.messagePh" placeholder="તમારી જરૂરિયાત ટૂંકમાં લખો"></textarea>
+            <p class="field-error" id="enqMessageErr" hidden></p>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-green">
+            <span data-i18n="form.submit">પૂછપરછ મોકલો (ડેમો)</span>
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="form-note" data-i18n="form.note">ડેમો ફોર્મ: કંઈ પણ મોકલવામાં આવતું નથી અને કંઈ સાચવવામાં આવતું નથી.</p>
+      </form>
+      <div class="form-success" id="enquirySuccess" role="status" aria-live="polite" hidden>
+        <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.6l4.8 4.8L19.5 6.8"/></svg></span>
+        <h3 id="enquirySuccessTitle" tabindex="-1" data-i18n="enquiry.successTitle">આભાર! તમારી માહિતી સફળતાપૂર્વક ડેમો ફોર્મમાં દાખલ થઈ છે.</h3>
+        <p data-i18n="enquiry.successText">This is a preview. Your enquiry has not been sent to VMD Solar Energy.</p>
+        <p data-i18n="enquiry.successExtra">કોઈ માહિતી સર્વર પર મોકલવામાં કે સાચવવામાં આવી નથી.</p>
+        <div class="success-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="enquiryAgain" data-i18n="enquiry.again">નવી પૂછપરછ ભરો</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ SERVICE REQUEST MODAL ============ -->
+<dialog class="modal" id="serviceDialog" aria-labelledby="serviceDialogTitle" aria-describedby="serviceDialogSub">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div>
+        <h2 id="serviceDialogTitle" data-i18n="modal.title">સર્વિસ વિનંતી</h2>
+        <p id="serviceDialogSub" data-i18n="modal.sub">નીચેની વિગતો ભરો. આ ફક્ત ડેમો ફોર્મ છે.</p>
+      </div>
+      <button type="button" class="modal-close" data-dialog-close aria-label="બંધ કરો" data-i18n-aria="modal.closeAria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="serviceForm" novalidate autocomplete="on">
+        <div class="form-grid">
+          <div class="field">
+            <label for="svcName"><span data-i18n="form.name">પૂરું નામ</span><span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="svcName" name="name" type="text" autocomplete="name" data-rule="required" required aria-required="true" aria-describedby="svcNameErr" data-i18n-placeholder="form.namePh" placeholder="તમારું પૂરું નામ">
+            <p class="field-error" id="svcNameErr" hidden></p>
+          </div>
+          <div class="field">
+            <label for="svcVillage"><span data-i18n="form.village">ગામ</span><span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="svcVillage" name="village" type="text" autocomplete="address-level2" data-rule="required" required aria-required="true" aria-describedby="svcVillageErr" data-i18n-placeholder="form.villagePh" placeholder="તમારું ગામ">
+            <p class="field-error" id="svcVillageErr" hidden></p>
+          </div>
+          <div class="field">
+            <label for="svcPhone"><span data-i18n="form.phone">ફોન નંબર</span><span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="svcPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" data-rule="phone" required aria-required="true" aria-describedby="svcPhoneErr svcPhoneHint" data-i18n-placeholder="form.phonePh" placeholder="10 આંકડાનો મોબાઇલ નંબર">
+            <p class="field-error" id="svcPhoneErr" hidden></p>
+            <p class="field-hint" id="svcPhoneHint" data-i18n="form.phoneHint">10 આંકડાનો મોબાઇલ નંબર લખો.</p>
+          </div>
+          <div class="field">
+            <label for="svcPump"><span data-i18n="form.pumpModel">પંપ મોડેલ</span><span class="req" aria-hidden="true">*</span></label>
+            <input class="control" id="svcPump" name="pumpModel" type="text" data-rule="required" required aria-required="true" aria-describedby="svcPumpErr" data-i18n-placeholder="form.pumpModelPh" placeholder="દા.ત. Sample Pump A">
+            <p class="field-error" id="svcPumpErr" hidden></p>
+          </div>
+          <div class="field field--full">
+            <label for="svcProblem"><span data-i18n="form.problem">સમસ્યાનું વર્ણન</span><span class="req" aria-hidden="true">*</span></label>
+            <textarea class="control" id="svcProblem" name="problem" rows="3" maxlength="600" data-rule="min10" required aria-required="true" aria-describedby="svcProblemErr" data-i18n-placeholder="form.problemPh" placeholder="પંપમાં શું સમસ્યા છે તે લખો"></textarea>
+            <p class="field-error" id="svcProblemErr" hidden></p>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-green" style="width:100%">
+            <span data-i18n="modal.submit">વિનંતી મોકલો (ડેમો)</span>
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-dialog-close data-i18n="modal.cancel">રદ કરો</button>
+        </div>
+        <p class="form-note" data-i18n="form.note">ડેમો ફોર્મ: કંઈ પણ મોકલવામાં આવતું નથી અને કંઈ સાચવવામાં આવતું નથી.</p>
+      </form>
+      <div class="form-success" id="serviceSuccess" role="status" aria-live="polite" hidden>
+        <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.6l4.8 4.8L19.5 6.8"/></svg></span>
+        <h3 id="serviceSuccessTitle" tabindex="-1" data-i18n="modal.successTitle">સર્વિસ વિનંતી ડેમો ફોર્મમાં દાખલ થઈ છે.</h3>
+        <p data-i18n="modal.successText">આ ફક્ત પ્રિવ્યૂ છે. કોઈ વાસ્તવિક વિનંતી મોકલવામાં આવી નથી અને કોઈ માહિતી સાચવવામાં આવતી નથી.</p>
+        <div class="success-actions">
+          <button type="button" class="btn btn-green btn-sm" id="serviceAgain" data-i18n="modal.again">બીજી વિનંતી ભરો</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-dialog-close data-i18n="modal.close">બંધ કરો</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<!-- ============ 10 FOOTER ============ -->
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="VMD Solar Energy">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false"><rect width="40" height="40" rx="11" fill="#F5B400"/><circle cx="20" cy="17" r="6.5" fill="#104C2B"/><g stroke="#104C2B" stroke-width="2" stroke-linecap="round" fill="none"><path d="M20 4.5v2.6"/><path d="M9.6 9.6l1.8 1.8"/><path d="M30.4 9.6l-1.8 1.8"/></g><path d="M7 27c5-3.2 9.5-3.2 13 0s8 3.2 13 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M9 32.5c4-2.2 7.6-2.2 11 0s7 2.2 11 0" stroke="#104C2B" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">VMD Solar Energy</span>
+            <span class="brand-tag" data-i18n="brand.tagline">સૂર્યશક્તિ, ખેડૂતના સાથે</span>
+          </span>
+        </a>
+        <p class="footer-desc" data-i18n="footer.desc">VMD Solar Energy ખેડૂતો, ઘરો અને નાના વ્યવસાયો માટે સોલર ઉકેલ આપે છે: સોલર પંપ, રૂફટોપ સોલર, વોટર હીટર અને સ્ટ્રીટ લાઇટ.</p>
+      </div>
+      <div>
+        <p class="foot-title" data-i18n="footer.products">પ્રોડક્ટ્સ</p>
+        <nav class="foot-links" aria-label="ફૂટર લિંક્સ" data-i18n-aria="footer.linksAria">
+          <a href="#pumps" data-i18n="footer.link.pumps">સોલર પંપ રેન્જ</a>
+          <a href="#finder" data-i18n="footer.link.finder">યોગ્ય પંપ શોધો</a>
+          <a href="#products" data-i18n="footer.link.products">અન્ય સોલર સોલ્યુશન્સ</a>
+          <a href="#service" data-i18n="footer.link.service">સર્વિસ વિનંતી</a>
+          <a href="#enquiry" data-i18n="footer.link.enquiry">પૂછપરછ ફોર્મ</a>
+        </nav>
+      </div>
+      <div class="foot-contact">
+        <p class="foot-title" data-i18n="footer.contact">સંપર્ક</p>
+        <p data-i18n="footer.address">[સરનામું placeholder], [District], ગુજરાત, ભારત</p>
+        <p><a href="tel:+910000000000">XXXXX XXXXX</a> <span data-i18n="footer.phoneNote">(ડેમો નંબર)</span></p>
+        <div class="foot-actions">
+          <a class="btn btn-primary btn-sm" data-wa="general" href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.2A9.8 9.8 0 0 0 3.5 17L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.4-1.6-1.5-1.9-.1-.3 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+            <span data-i18n="footer.waCta">WhatsApp પર પૂછો (ડેમો)</span>
+          </a>
+          <button type="button" class="btn btn-footer btn-sm" id="mapBtn" aria-expanded="false" aria-controls="mapNote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.6 7-11.5A7 7 0 0 0 5 9.5C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
+            <span data-i18n="footer.mapBtn">નકશો જુઓ (placeholder)</span>
+          </button>
+        </div>
+        <p class="map-note" id="mapNote" hidden data-i18n="footer.mapNote">નકશો ટૂંક સમયમાં ઉમેરાશે. હાલમાં આ કોઈ વાસ્તવિક સરનામું નથી.</p>
+      </div>
+    </div>
+
+    <div class="foot-disclaimer">
+      <strong>Disclaimer / ડિસ્ક્લેમર</strong>
+      <p lang="en">Sketch for approval. All numbers, models and business details are examples.</p>
+      <p class="gu" lang="gu">મંજૂરી માટેનો સ્કેચ. બધા નંબર, મોડેલ અને વ્યવસાયની વિગતો ફક્ત ઉદાહરણ છે.</p>
+    </div>
+
+    <div class="foot-bottom">
+      <span data-i18n="footer.copy">© 2026 VMD Solar Energy • મંજૂરી માટેનો પ્રોટોટાઇપ</span>
+      <span data-i18n="footer.demo">બધા ફોન, WhatsApp, નકશા અને ફોર્મ ડેમો છે.</span>
+      <a href="#top" data-i18n="footer.top">ઉપર જાઓ ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+/* =========================================================
+   VMD Solar Energy — prototype behaviour
+   1) dictionary  2) data + illustrations  3) helpers
+   4) render  5) language  6) finder  7) forms
+   8) modal  9) motion  10) init
+   No network calls. No storage. Demo only.
+   ========================================================= */
+
+/* ---------- 1. Language dictionary (Gujarati is default) ---------- */
+var WA_NUMBER = '910000000000'; // demo number only — never a real phone number
+var I18N = {
+  gu: {
+    skip: "મુખ્ય વિષય પર જાઓ",
+    "meta.title": "VMD સોલર એનર્જી | ખેડૂત માટે સોલર પંપ, [District], ગુજરાત",
+    "meta.desc": "VMD Solar Energy — [District], ગુજરાતમાં ખેડૂતો અને ઘરો માટે સોલર પંપ, રૂફટોપ સોલર, વોટર હીટર અને સ્ટ્રીટ લાઇટ. મંજૂરી માટેનો ડેમો પ્રોટોટાઇપ.",
+    "brand.tagline": "સૂર્યશક્તિ, ખેડૂતના સાથે",
+    "lang.aria": "ભાષા પસંદ કરો",
+    "nav.aria": "મુખ્ય મેનુ",
+    "nav.pumps": "સોલર પંપ", "nav.finder": "યોગ્ય પંપ", "nav.products": "સોલ્યુશન્સ", "nav.service": "સર્વિસ", "nav.contact": "સંપર્ક",
+    "nav.call.aria": "ફોન કરો (ડેમો નંબર)", "nav.wa.aria": "WhatsApp પર પૂછો (ડેમો)",
+    "wa.general": "નમસ્તે, મને VMD Solar Energy ના સોલર સોલ્યુશન્સ વિશે માહિતી જોઈએ છે. કૃપા કરીને વિગતો આપો.",
+    "hero.eyebrow": "સોલર પંપ અને ખેતી માટે સોલર ઉકેલ",
+    "hero.title1": "ખેડૂતના ખેતરમાં હવે", "hero.title2": "સૂર્યશક્તિનો સાથ", "hero.title3": "",
+    "hero.lede": "સોલર પંપ એ ખેતી માટેનો સોલર ઉકેલ છે. આ સાઇટ હલકી છે અને કોઈ એપની જરૂર નથી.",
+    "hero.cta.wa": "WhatsApp પર પૂછો", "hero.cta.pumps": "અમારા સોલર પંપ જુઓ",
+    "hero.demoNote": "ડેમો નંબર: XXXXX XXXXX • WhatsApp બટન ફક્ત નમૂના માટે છે",
+    "hero.visual.aria": "સોલર પેનલ, પંપ અને ખેતરનું ચિત્ર",
+    "hero.chip1": "પેનલ: XX W", "hero.chip2": "સોલર પંપ સેટ",
+    "hero.trust.aria": "વિશ્વાસની વિગતો (placeholder)",
+    "hero.trust.1": "[અનુભવ placeholder]", "hero.trust.2": "[ઇન્સ્ટોલેશન placeholder]", "hero.trust.3": "[સર્વિસ વિસ્તાર placeholder]",
+    "pumps.eyebrow": "સોલર પંપ રેન્જ", "pumps.title": "તમારા ખેતર માટે સોલર પંપ",
+    "pumps.lede": "ચાર નમૂના પંપ. તમારી જમીન પ્રમાણે જુઓ અને ભાવ WhatsApp પર પૂછો.",
+    "pumps.note": "બધા મોડેલ, ક્ષમતા અને ભાવ ફક્ત ઉદાહરણ છે. ભાવ WhatsApp પર જણાવવામાં આવશે. WhatsApp બટન ડેમો નંબર પર જાય છે.",
+    "pumps.panelLabel": "પેનલ ક્ષમતા", "pumps.landLabel": "યોગ્ય જમીન",
+    "pumps.priceCta": "ભાવ WhatsApp પર જાણો", "pumps.fit": "સૂચવેલો વિકલ્પ", "pumps.demoTag": "WhatsApp ડેમો",
+    "pumps.waAria": "{pump} નો ભાવ WhatsApp પર પૂછો (ડેમો)",
+    "pump.A.benefit": "નાના ખેતર માટે હલકો અને સરળ સેટઅપ.", "pump.A.land": "1 થી 2 એકર",
+    "pump.B.benefit": "મધ્યમ ખેતર માટે સંતુલિત પંપ સેટ.", "pump.B.land": "2 થી 5 એકર",
+    "pump.C.benefit": "મોટા ખેતર માટે વધુ પાણીની ક્ષમતા.", "pump.C.land": "5 થી 10 એકર",
+    "pump.D.benefit": "ખૂબ મોટા ખેતર માટે ભારે કામનો સાથી.", "pump.D.land": "10+ એકર",
+    "finder.eyebrow": "સ્માર્ટ પંપ ફાઇન્ડર", "finder.title": "તમારા ખેતર માટે યોગ્ય પંપ શોધો",
+    "finder.lede": "બે વિગતો પસંદ કરો. અમે નમૂના પંપમાંથી એક સૂચવીશું.",
+    "finder.step1": "જમીન", "finder.step2": "પાક", "finder.step3": "સૂચન",
+    "finder.disclaimer": "આ ફક્ત ઉદાહરણરૂપ સૂચન છે. અંતિમ પંપ પાણીની ઊંડાણ, પાણીની જરૂરિયાત, બોરવેલની સ્થિતિ અને ટેકનિકલ તપાસ પર આધાર રાખે છે.",
+    "finder.landLabel": "જમીનનું માપ", "finder.landPlaceholder": "જમીન પસંદ કરો",
+    "finder.land1": "1 થી 2 એકર", "finder.land2": "2 થી 5 એકર", "finder.land3": "5 થી 10 એકર", "finder.land4": "10 એકરથી વધુ",
+    "finder.cropLabel": "પાકનો પ્રકાર", "finder.cropPlaceholder": "પાક પસંદ કરો",
+    "finder.crop.cotton": "કપાસ", "finder.crop.groundnut": "મગફળી", "finder.crop.wheat": "ઘઉં", "finder.crop.cumin": "જીરું", "finder.crop.other": "અન્ય",
+    "finder.cropHint": "પાક ફક્ત માહિતી માટે છે. તેનાથી પંપ નક્કી થતો નથી.",
+    "finder.resultLabel": "સૂચન", "finder.emptyTitle": "જમીનનું માપ પસંદ કરો.", "finder.emptyText": "નમૂના પંપમાંથી યોગ્ય વિકલ્પ અહીં દેખાશે.",
+    "finder.line": "આ જમીન માટે {pump} તપાસવા યોગ્ય વિકલ્પ છે.",
+    "finder.cropLine": "તમારો પાક: {crop}. પંપ જમીનના માપ પ્રમાણે સૂચવેલો છે.",
+    "finder.specs": "પેનલ {watts} • યોગ્ય જમીન: {land}",
+    "finder.cta": "આ પંપનો ભાવ WhatsApp પર પૂછો", "finder.reset": "ફરી પસંદ કરો",
+    "strip.eyebrow": "ઝલક", "strip.title": "ખેતરથી ઘર સુધી, સૂર્યશક્તિ",
+    "strip.note": "નીચેના ચિત્રો ફક્ત ફોટો માટેની જગ્યા છે. સાચા ફોટો ક્લાયન્ટ મંજૂરી પછી ઉમેરાશે.",
+    "photo.tag": "ફોટો placeholder",
+    "photo.1": "ખેતરમાં સોલર પંપ", "photo.2": "ઘરની છત પર સોલર", "photo.3": "સોલર વોટર હીટર", "photo.4": "શેરીની વાટે સોલર સ્ટ્રીટ લાઇટ",
+    "trust.eyebrow": "અમારા વિશે", "trust.title": "વિશ્વાસ અને સૂર્યશક્તિનો સાથ",
+    "trust.line": "વર્ષ [Year] થી [District] ના ખેડૂતોની સાથે.",
+    "trust.lede": "અમે ખેતી અને ઘર માટે સોલર ઉકેલ સરળ ભાષામાં સમજાવીએ છીએ. યોગ્ય પ્રોડક્ટ પસંદ કરવામાં અને સર્વિસમાં મદદ કરીએ છીએ.",
+    "trust.p1.title": "ખેતી માટે સોલર સોલ્યુશન્સ", "trust.p1.text": "સોલર પંપ અને ખેતીને લગતા સોલર ઉકેલ, સરળ ભાષામાં.",
+    "trust.p2.title": "પ્રોડક્ટ ગાઇડન્સ અને સપોર્ટ", "trust.p2.text": "તમારી જમીન અને જરૂરિયાત પ્રમાણે યોગ્ય પ્રોડક્ટ પસંદ કરવામાં મદદ.",
+    "trust.p3.title": "સર્વિસ સહાય", "trust.p3.text": "પંપમાં સમસ્યા હોય તો સર્વિસ વિનંતી મોકલો. અમારી ટીમ તમારો સંપર્ક કરશે.",
+    "trust.visual.aria": "ખેતર, સોલર પેનલ અને સૂર્યનું ચિત્ર",
+    "trust.badge.location": "[District], ગુજરાત, ભારત", "trust.badge.since": "વર્ષ [Year] થી", "trust.badge.note": "વિગતો placeholder છે",
+    "products.eyebrow": "અન્ય સોલર સોલ્યુશન્સ", "products.title": "અમારા અન્ય સોલર સોલ્યુશન્સ",
+    "products.lede": "ઘર, દુકાન અને ખેતી માટે વધુ સોલર વિકલ્પો. પૂછપરછ કરવા બટન દબાવો.",
+    "prod.pv.title": "સોલર PV મોડ્યુલ", "prod.pv.line": "છત અને પ્રોજેક્ટ માટે સોલર પેનલ.",
+    "prod.heater.title": "સોલર વોટર હીટર", "prod.heater.line": "ઘર માટે ગરમ પાણી, સૂર્યની ઊર્જાથી.",
+    "prod.rooftop.title": "રૂફટોપ સોલર સિસ્ટમ", "prod.rooftop.line": "ઘરની છત પર સોલર સિસ્ટમનું આયોજન.",
+    "prod.street.title": "સોલર સ્ટ્રીટ લાઇટ", "prod.street.line": "શેરી અને રસ્તા માટે સોલર લાઇટ.",
+    "prod.enquire": "પૂછપરછ કરો", "prod.ctaAria": "{product} વિશે પૂછપરછ કરો",
+    "service.eyebrow": "સર્વિસ સપોર્ટ", "service.title": "તમારો સોલર પંપ કામ નથી કરતો?",
+    "service.text": "અમને તમારી સમસ્યા જણાવો. અમારી ટીમને સર્વિસ વિનંતી મોકલવા માટે વિગતો ભરો.",
+    "service.cta": "સર્વિસ વિનંતી મોકલો", "service.demo": "ડેમો ફોર્મ • કોઈ વિનંતી મોકલવામાં આવતી નથી.",
+    "enquiry.eyebrow": "સંપર્ક", "enquiry.title": "તમારી પૂછપરછ મોકલો",
+    "enquiry.lede": "પ્રોડક્ટ કે સર્વિસ વિશે તમારી વિગતો ભરો. આ ફક્ત ડેમો ફોર્મ છે.",
+    "enquiry.wa.k": "WhatsApp પર ઝડપી પૂછપરછ", "enquiry.wa.v": "ડેમો નંબર XXXXX XXXXX પર WhatsApp કરો",
+    "enquiry.call.k": "ફોન કરો", "enquiry.call.demo": "(ડેમો નંબર)",
+    "enquiry.loc.k": "સ્થળ", "enquiry.loc.v": "[District], ગુજરાત, ભારત",
+    "enquiry.sideNote": "WhatsApp બટન ડેમો નંબર સાથે WhatsApp ખોલે છે. ફોર્મ કંઈ પણ મોકલતું નથી અને કંઈ સાચવતું નથી.",
+    "enquiry.successTitle": "આભાર! તમારી માહિતી સફળતાપૂર્વક ડેમો ફોર્મમાં દાખલ થઈ છે.",
+    "enquiry.successText": "This is a preview. Your enquiry has not been sent to VMD Solar Energy.",
+    "enquiry.successExtra": "કોઈ માહિતી સર્વર પર મોકલવામાં કે સાચવવામાં આવી નથી.",
+    "enquiry.again": "નવી પૂછપરછ ભરો",
+    "form.name": "પૂરું નામ", "form.namePh": "તમારું પૂરું નામ",
+    "form.village": "ગામ", "form.villagePh": "તમારું ગામ",
+    "form.phone": "ફોન નંબર", "form.phonePh": "10 આંકડાનો મોબાઇલ નંબર", "form.phoneHint": "10 આંકડાનો મોબાઇલ નંબર લખો.",
+    "form.product": "રસનો વિષય", "form.productPh": "પ્રોડક્ટ પસંદ કરો",
+    "form.message": "તમારો સંદેશ", "form.optional": "વૈકલ્પિક", "form.messagePh": "તમારી જરૂરિયાત ટૂંકમાં લખો",
+    "form.pumpModel": "પંપ મોડેલ", "form.pumpModelPh": "દા.ત. Sample Pump A",
+    "form.problem": "સમસ્યાનું વર્ણન", "form.problemPh": "પંપમાં શું સમસ્યા છે તે લખો",
+    "form.submit": "પૂછપરછ મોકલો (ડેમો)", "form.note": "ડેમો ફોર્મ: કંઈ પણ મોકલવામાં આવતું નથી અને કંઈ સાચવવામાં આવતું નથી.",
+    "opt.solarPump": "સોલર પંપ", "opt.pv": "સોલર PV મોડ્યુલ", "opt.heater": "સોલર વોટર હીટર", "opt.rooftop": "રૂફટોપ સોલર", "opt.street": "સોલર સ્ટ્રીટ લાઇટ", "opt.other": "અન્ય",
+    "modal.title": "સર્વિસ વિનંતી", "modal.sub": "નીચેની વિગતો ભરો. આ ફક્ત ડેમો ફોર્મ છે.",
+    "modal.closeAria": "બંધ કરો", "modal.submit": "વિનંતી મોકલો (ડેમો)", "modal.cancel": "રદ કરો",
+    "modal.successTitle": "સર્વિસ વિનંતી ડેમો ફોર્મમાં દાખલ થઈ છે.",
+    "modal.successText": "આ ફક્ત પ્રિવ્યૂ છે. કોઈ વાસ્તવિક વિનંતી મોકલવામાં આવી નથી અને કોઈ માહિતી સાચવવામાં આવતી નથી.",
+    "modal.again": "બીજી વિનંતી ભરો", "modal.close": "બંધ કરો",
+    "errors.required": "આ વિગત ભરવી જરૂરી છે.", "errors.select": "એક વિકલ્પ પસંદ કરો.",
+    "errors.phone": "10 આંકડાનો સાચો મોબાઇલ નંબર લખો.", "errors.min10": "થોડા શબ્દોમાં વધુ વિગત લખો.",
+    "footer.desc": "VMD Solar Energy ખેડૂતો, ઘરો અને નાના વ્યવસાયો માટે સોલર ઉકેલ આપે છે: સોલર પંપ, રૂફટોપ સોલર, વોટર હીટર અને સ્ટ્રીટ લાઇટ.",
+    "footer.products": "પ્રોડક્ટ્સ", "footer.linksAria": "ફૂટર લિંક્સ",
+    "footer.link.pumps": "સોલર પંપ રેન્જ", "footer.link.finder": "યોગ્ય પંપ શોધો", "footer.link.products": "અન્ય સોલર સોલ્યુશન્સ", "footer.link.service": "સર્વિસ વિનંતી", "footer.link.enquiry": "પૂછપરછ ફોર્મ",
+    "footer.contact": "સંપર્ક", "footer.address": "[સરનામું placeholder], [District], ગુજરાત, ભારત", "footer.phoneNote": "(ડેમો નંબર)",
+    "footer.waCta": "WhatsApp પર પૂછો (ડેમો)", "footer.mapBtn": "નકશો જુઓ (placeholder)", "footer.mapNote": "નકશો ટૂંક સમયમાં ઉમેરાશે. હાલમાં આ કોઈ વાસ્તવિક સરનામું નથી.",
+    "footer.copy": "© 2026 VMD Solar Energy • મંજૂરી માટેનો પ્રોટોટાઇપ", "footer.demo": "બધા ફોન, WhatsApp, નકશા અને ફોર્મ ડેમો છે.", "footer.top": "ઉપર જાઓ ↑",
+  },
+  en: {
+    skip: "Skip to main content",
+    "meta.title": "VMD Solar Energy | Solar pumps for farmers, [District], Gujarat",
+    "meta.desc": "VMD Solar Energy — solar pumps, rooftop solar, water heaters and street lights for farmers and homes in [District], Gujarat. Demo prototype for approval.",
+    "brand.tagline": "Solar power, with farmers",
+    "lang.aria": "Choose language",
+    "nav.aria": "Main menu",
+    "nav.pumps": "Pumps", "nav.finder": "Pump finder", "nav.products": "Solutions", "nav.service": "Service", "nav.contact": "Contact",
+    "nav.call.aria": "Call (demo number)", "nav.wa.aria": "Ask on WhatsApp (demo)",
+    "wa.general": "Hello, I am interested in VMD Solar Energy solar solutions. Please share more details.",
+    "hero.eyebrow": "Solar pumps and farm solar solutions",
+    "hero.title1": "Bring the", "hero.title2": "power of the sun", "hero.title3": "to your fields.",
+    "hero.lede": "A solar pump is a solar solution for farming. This site is light and needs no app.",
+    "hero.cta.wa": "Enquire on WhatsApp", "hero.cta.pumps": "Explore Solar Pumps",
+    "hero.demoNote": "Demo number: XXXXX XXXXX • WhatsApp buttons are only samples",
+    "hero.visual.aria": "Illustration of a solar panel, pump and field",
+    "hero.chip1": "Panel: XX W", "hero.chip2": "Solar pump set",
+    "hero.trust.aria": "Trust details (placeholders)",
+    "hero.trust.1": "[Experience placeholder]", "hero.trust.2": "[Installations placeholder]", "hero.trust.3": "[Service area placeholder]",
+    "pumps.eyebrow": "Solar pump range", "pumps.title": "Solar pumps for your agricultural needs",
+    "pumps.lede": "Four sample pumps. Pick one for your land and ask the price on WhatsApp.",
+    "pumps.note": "All models, capacities and prices are examples. Price is shared on WhatsApp. The WhatsApp buttons use a demo number.",
+    "pumps.panelLabel": "Panel capacity", "pumps.landLabel": "Land suitability",
+    "pumps.priceCta": "Price on WhatsApp", "pumps.fit": "Suggested option", "pumps.demoTag": "WhatsApp demo",
+    "pumps.waAria": "Ask the price of {pump} on WhatsApp (demo)",
+    "pump.A.benefit": "Light and simple setup for small farms.", "pump.A.land": "1 to 2 acres",
+    "pump.B.benefit": "A balanced pump set for medium farms.", "pump.B.land": "2 to 5 acres",
+    "pump.C.benefit": "More water capacity for larger farms.", "pump.C.land": "5 to 10 acres",
+    "pump.D.benefit": "A heavy-duty partner for very large farms.", "pump.D.land": "10+ acres",
+    "finder.eyebrow": "Smart pump finder", "finder.title": "Find the right solar pump for your farm",
+    "finder.lede": "Choose two details. We will suggest one sample pump.",
+    "finder.step1": "Land", "finder.step2": "Crop", "finder.step3": "Suggestion",
+    "finder.disclaimer": "This is an illustrative suggestion only. The final pump depends on water depth, water need, borewell condition and a technical assessment.",
+    "finder.landLabel": "Land size", "finder.landPlaceholder": "Select land size",
+    "finder.land1": "1 to 2 acres", "finder.land2": "2 to 5 acres", "finder.land3": "5 to 10 acres", "finder.land4": "More than 10 acres",
+    "finder.cropLabel": "Crop type", "finder.cropPlaceholder": "Select crop",
+    "finder.crop.cotton": "Cotton", "finder.crop.groundnut": "Groundnut", "finder.crop.wheat": "Wheat", "finder.crop.cumin": "Cumin", "finder.crop.other": "Other",
+    "finder.cropHint": "Crop is for information only. It does not decide the pump.",
+    "finder.resultLabel": "Suggestion", "finder.emptyTitle": "Select a land size.", "finder.emptyText": "A suitable sample pump will appear here.",
+    "finder.line": "For this land, {pump} is a suitable option to check.",
+    "finder.cropLine": "Your crop: {crop}. The pump is suggested by land size.",
+    "finder.specs": "Panel {watts} • Land suitability: {land}",
+    "finder.cta": "Ask the price of this pump on WhatsApp", "finder.reset": "Reset",
+    "strip.eyebrow": "A quick look", "strip.title": "Solar power, from field to home",
+    "strip.note": "These visuals are placeholders for photos. Real photos will be added after client approval.",
+    "photo.tag": "Photo placeholder",
+    "photo.1": "Solar pump in the field", "photo.2": "Rooftop solar at home", "photo.3": "Solar water heater", "photo.4": "Solar street light on a village road",
+    "trust.eyebrow": "About us", "trust.title": "Built around trust and solar energy",
+    "trust.line": "Serving farmers in [District] since [Year].",
+    "trust.lede": "We explain solar solutions for farms and homes in simple words. We help you choose the right product and get service support.",
+    "trust.p1.title": "Agricultural solar solutions", "trust.p1.text": "Solar pumps and farm solar solutions, explained simply.",
+    "trust.p2.title": "Product guidance and support", "trust.p2.text": "Help to choose the right product for your land and need.",
+    "trust.p3.title": "Service assistance", "trust.p3.text": "Send a service request if your pump has a problem. Our team will get in touch with you.",
+    "trust.visual.aria": "Illustration of a field, solar panels and the sun",
+    "trust.badge.location": "[District], Gujarat, India", "trust.badge.since": "Serving farmers since [Year]", "trust.badge.note": "Details are placeholders",
+    "products.eyebrow": "More solar solutions", "products.title": "Our other solar solutions",
+    "products.lede": "More solar options for homes, shops and farms. Tap a button to enquire.",
+    "prod.pv.title": "Solar PV Modules", "prod.pv.line": "Solar panels for roofs and projects.",
+    "prod.heater.title": "Solar Water Heaters", "prod.heater.line": "Hot water for your home, powered by the sun.",
+    "prod.rooftop.title": "Rooftop Solar Systems", "prod.rooftop.line": "Plan a solar system for your rooftop.",
+    "prod.street.title": "Solar Street Lights", "prod.street.line": "Solar lights for lanes and village roads.",
+    "prod.enquire": "Enquire", "prod.ctaAria": "Enquire about {product}",
+    "service.eyebrow": "Service support", "service.title": "Is your solar pump not working?",
+    "service.text": "Tell us your problem. Fill in the details to send a service request to our team.",
+    "service.cta": "Send a service request", "service.demo": "Demo form • No request is actually sent.",
+    "enquiry.eyebrow": "Contact", "enquiry.title": "Send your enquiry",
+    "enquiry.lede": "Fill in your details about a product or service. This is a demo form only.",
+    "enquiry.wa.k": "Quick question on WhatsApp", "enquiry.wa.v": "Message demo number XXXXX XXXXX on WhatsApp",
+    "enquiry.call.k": "Call us", "enquiry.call.demo": "(demo number)",
+    "enquiry.loc.k": "Location", "enquiry.loc.v": "[District], Gujarat, India",
+    "enquiry.sideNote": "The WhatsApp button opens WhatsApp with the demo number. The form sends nothing and stores nothing.",
+    "enquiry.successTitle": "Thank you! Your details were entered successfully in the demo form.",
+    "enquiry.successText": "This is a preview. Your enquiry has not been sent to VMD Solar Energy.",
+    "enquiry.successExtra": "No data was sent to a server or stored.",
+    "enquiry.again": "Fill a new enquiry",
+    "form.name": "Full name", "form.namePh": "Your full name",
+    "form.village": "Village", "form.villagePh": "Your village",
+    "form.phone": "Phone number", "form.phonePh": "10-digit mobile number", "form.phoneHint": "Enter a 10-digit mobile number.",
+    "form.product": "Product of interest", "form.productPh": "Select a product",
+    "form.message": "Your message", "form.optional": "Optional", "form.messagePh": "Tell us what you need in a few words",
+    "form.pumpModel": "Pump model", "form.pumpModelPh": "e.g. Sample Pump A",
+    "form.problem": "Problem description", "form.problemPh": "Describe the problem with your pump",
+    "form.submit": "Send enquiry (demo)", "form.note": "Demo form: nothing is sent and nothing is stored.",
+    "opt.solarPump": "Solar Pump", "opt.pv": "Solar PV Modules", "opt.heater": "Solar Water Heater", "opt.rooftop": "Rooftop Solar", "opt.street": "Solar Street Light", "opt.other": "Other",
+    "modal.title": "Service request", "modal.sub": "Fill in the details below. This is a demo form only.",
+    "modal.closeAria": "Close", "modal.submit": "Send request (demo)", "modal.cancel": "Cancel",
+    "modal.successTitle": "Your service request was entered in the demo form.",
+    "modal.successText": "This is a preview. No real request was sent and no data was stored.",
+    "modal.again": "Fill another request", "modal.close": "Close",
+    "errors.required": "This field is required.", "errors.select": "Choose an option.",
+    "errors.phone": "Enter a valid 10-digit mobile number.", "errors.min10": "Add a few more words of detail.",
+    "footer.desc": "VMD Solar Energy offers solar solutions for farmers, homes and small businesses: solar pumps, rooftop solar, water heaters and street lights.",
+    "footer.products": "Products", "footer.linksAria": "Footer links",
+    "footer.link.pumps": "Solar pump range", "footer.link.finder": "Find the right pump", "footer.link.products": "Other solar solutions", "footer.link.service": "Service request", "footer.link.enquiry": "Enquiry form",
+    "footer.contact": "Contact", "footer.address": "[Address placeholder], [District], Gujarat, India", "footer.phoneNote": "(demo number)",
+    "footer.waCta": "Ask on WhatsApp (demo)", "footer.mapBtn": "View map (placeholder)", "footer.mapNote": "Map will be added soon. This is not a real address yet.",
+    "footer.copy": "© 2026 VMD Solar Energy • Prototype for approval", "footer.demo": "All phone, WhatsApp, map and form features are demos.", "footer.top": "Back to top ↑",
+  }
+};
+/* ---------- 2. Pump data + dedicated illustrations ---------- */
+/* Swap these sample records for real client data after approval. */
+var PUMPS = [
+  { id: "A", name: "Sample Pump A", watts: "XX W", land: "1-2", landKey: "pump.A.land", benefitKey: "pump.A.benefit" },
+  { id: "B", name: "Sample Pump B", watts: "XX W", land: "2-5", landKey: "pump.B.land", benefitKey: "pump.B.benefit" },
+  { id: "C", name: "Sample Pump C", watts: "XX W", land: "5-10", landKey: "pump.C.land", benefitKey: "pump.C.benefit" },
+  { id: "D", name: "Sample Pump D", watts: "XX W", land: "10+", landKey: "pump.D.land", benefitKey: "pump.D.benefit" }
+];
+/* Only land size decides the suggestion. Crop type never changes the pump. */
+var LAND_TO_PUMP = { "1-2": "A", "2-5": "B", "5-10": "C", "10+": "D" };
+
+var PUMP_ART = {
+  A: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="paField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE3CB"/><stop offset="1" stop-color="#E9F2E7"/></linearGradient>
+      <linearGradient id="paSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F9187"/><stop offset=".3" stop-color="#F7FAF7"/><stop offset=".62" stop-color="#C2CEC5"/><stop offset="1" stop-color="#8A9B91"/></linearGradient>
+      <linearGradient id="paCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+    </defs>
+    <path d="M0 150C70 132 130 142 190 138 250 134 286 122 320 130V210H0Z" fill="url(#paField)"/>
+    <g fill="none" stroke="#1B7F3B" stroke-opacity=".2" stroke-width="2"><path d="M0 172C80 154 180 164 320 150"/><path d="M0 190C100 172 200 182 320 168"/></g>
+    <circle cx="42" cy="40" r="38" fill="#F5B400" opacity=".16"/><circle cx="42" cy="40" r="22" fill="#F5B400"/>
+    <g transform="translate(172 28)">
+      <polygon points="0,24 84,4 112,46 26,70" fill="#0B2A24"/>
+      <polygon points="5,25 82,8 106,44 28,64" fill="url(#paCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M32,18 50,56M58,13 78,50M38,26 74,18M50,42 92,32"/></g>
+      <polygon points="0,24 84,4 112,46 26,70" fill="none" stroke="#D2DDD4" stroke-width="3"/>
+      <path d="M52 63 58 92M88 53 102 88" fill="none" stroke="#7E9085" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(104 26)">
+      <ellipse cx="30" cy="150" rx="46" ry="8" fill="#104C2B" opacity=".18"/>
+      <path d="M30 128V150M46 128V150" stroke="#68736B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 38C60 42 64 70 42 80 30 86 32 100 38 110" fill="none" stroke="#F5B400" stroke-width="3" stroke-linecap="round"/>
+      <rect x="14" y="26" width="38" height="72" rx="14" fill="url(#paSteel)" stroke="#7E9085" stroke-width="1.5"/>
+      <g stroke="#6F8177" stroke-opacity=".5" stroke-width="1.4"><path d="M15 46h36M15 58h36M15 74h36M15 86h36"/></g>
+      <rect x="10" y="18" width="46" height="14" rx="6" fill="#104C2B"/>
+      <rect x="20" y="8" width="26" height="12" rx="5" fill="url(#paSteel)" stroke="#7E9085" stroke-width="1.2"/>
+      <path d="M33 9V-2Q33-10 42-10H60" fill="none" stroke="url(#paSteel)" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="33" cy="20" r="5.5" fill="#F5B400" stroke="#8A6200" stroke-width="1.5"/>
+      <rect x="10" y="98" width="46" height="32" rx="8" fill="#1B7F3B"/>
+      <g fill="none" stroke="#CDE8D4" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"><path d="M18 108h30M18 116h30M18 124h18"/></g>
+      <g fill="none" stroke="#1B7F3B" stroke-opacity=".35" stroke-width="2"><path d="M-6 146C6 140 18 152 30 146S54 140 66 146"/><path d="M-18 155C0 148 18 160 36 154S60 148 78 154" opacity=".6"/></g>
+    </g>
+  </svg>`,
+
+  B: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pbField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE5CE"/><stop offset="1" stop-color="#EAF3E8"/></linearGradient>
+      <linearGradient id="pbSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAF8"/><stop offset=".45" stop-color="#D5DFD7"/><stop offset="1" stop-color="#8C9D93"/></linearGradient>
+      <linearGradient id="pbCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+      <linearGradient id="pbGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E9A50"/><stop offset="1" stop-color="#146230"/></linearGradient>
+    </defs>
+    <path d="M0 148C76 130 150 140 216 136 262 133 292 122 320 130V210H0Z" fill="url(#pbField)"/>
+    <circle cx="284" cy="36" r="36" fill="#F5B400" opacity=".16"/><circle cx="284" cy="36" r="21" fill="#F5B400"/>
+    <g transform="translate(16 24)">
+      <polygon points="0,22 64,6 86,36 22,54" fill="#0B2A24"/><polygon points="5,23 62,9 81,34 24,49" fill="url(#pbCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M24,17 38,44M44,13 59,39M28,25 56,18M37,38 68,30"/></g>
+      <polygon points="0,22 64,6 86,36 22,54" fill="none" stroke="#D2DDD4" stroke-width="2.6"/>
+      <polygon points="14,58 78,42 102,72 38,90" fill="#0B2A24"/><polygon points="19,58 76,45 97,70 40,85" fill="url(#pbCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M38,53 52,80M58,49 73,75M42,61 70,54M51,74 84,66"/></g>
+      <polygon points="14,58 78,42 102,72 38,90" fill="none" stroke="#D2DDD4" stroke-width="2.6"/>
+      <path d="M24 54 34 94M84 40 100 84M52 86 58 98" fill="none" stroke="#7E9085" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(96 70)">
+      <ellipse cx="78" cy="106" rx="90" ry="9" fill="#104C2B" opacity=".2"/>
+      <rect x="-8" y="88" width="172" height="15" rx="6" fill="#104C2B"/>
+      <rect x="8" y="38" width="92" height="52" rx="24" fill="url(#pbSteel)" stroke="#7E9085" stroke-width="1.6"/>
+      <g stroke="#7E9085" stroke-opacity=".55" stroke-width="1.6"><path d="M26 44V84M38 42V86M50 42V86M62 42V86M74 43V86"/></g>
+      <rect x="8" y="76" width="24" height="12" rx="4" fill="#68736B"/>
+      <circle cx="126" cy="64" r="36" fill="url(#pbGreen)" stroke="#0C3B21" stroke-width="2"/>
+      <circle cx="126" cy="64" r="19" fill="url(#pbSteel)" stroke="#0C3B21" stroke-width="1.6"/><circle cx="126" cy="64" r="6" fill="#104C2B"/>
+      <g fill="#F5B400"><circle cx="126" cy="37" r="2.6"/><circle cx="126" cy="91" r="2.6"/><circle cx="99" cy="64" r="2.6"/><circle cx="153" cy="64" r="2.6"/></g>
+      <path d="M126 30V8H106" fill="none" stroke="url(#pbSteel)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M126 30V8H106" fill="none" stroke="#7E9085" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+      <rect x="96" y="0" width="10" height="19" rx="3" fill="#CBD6CE" stroke="#7E9085" stroke-width="1.3"/>
+      <path d="M158 64H198" fill="none" stroke="url(#pbSteel)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M158 64H198" fill="none" stroke="#7E9085" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+      <rect x="195" y="52" width="10" height="24" rx="3" fill="#CBD6CE" stroke="#7E9085" stroke-width="1.3"/>
+      <g fill="none" stroke="#1B7F3B" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"><path d="M208 78C214 84 216 92 214 100"/><path d="M216 82C222 88 224 94 222 100" opacity=".6"/></g>
+    </g>
+    <g fill="#fff" opacity=".85"><circle cx="44" cy="172" r="4"/><circle cx="70" cy="188" r="3.2"/><circle cx="96" cy="166" r="3.5"/></g>
+  </svg>`,
+
+  C: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pcField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE3CC"/><stop offset="1" stop-color="#E9F2E8"/></linearGradient>
+      <linearGradient id="pcSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F9187"/><stop offset=".3" stop-color="#F7FAF7"/><stop offset=".62" stop-color="#C2CEC5"/><stop offset="1" stop-color="#8A9B91"/></linearGradient>
+      <linearGradient id="pcCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+      <linearGradient id="pcTank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9A50"/><stop offset=".55" stop-color="#1B7F3B"/><stop offset="1" stop-color="#0F5628"/></linearGradient>
+    </defs>
+    <path d="M0 156C76 138 152 146 220 142 262 139 292 128 320 136V210H0Z" fill="url(#pcField)"/>
+    <circle cx="274" cy="36" r="36" fill="#F5B400" opacity=".15"/><circle cx="274" cy="36" r="21" fill="#F5B400"/>
+    <g transform="translate(18 26)">
+      <polygon points="0,20 68,4 94,32 26,50" fill="#0B2A24"/><polygon points="5,21 66,7 89,30 28,45" fill="url(#pcCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M27,15 40,40M46,11 60,36M32,23 60,16M42,34 72,27"/></g>
+      <polygon points="0,20 68,4 94,32 26,50" fill="none" stroke="#D2DDD4" stroke-width="2.6"/>
+      <polygon points="4,54 72,38 98,66 30,84" fill="#0B2A24"/><polygon points="9,54 70,41 93,64 32,79" fill="url(#pcCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M31,49 44,74M50,45 64,70M36,57 64,50M46,68 76,61"/></g>
+      <polygon points="4,54 72,38 98,66 30,84" fill="none" stroke="#D2DDD4" stroke-width="2.6"/>
+      <path d="M22 48 30 86M76 36 94 78" fill="none" stroke="#7E9085" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(222 26)">
+      <path d="M12 42V128M64 42V122M12 92H64" fill="none" stroke="#9DACA1" stroke-width="5" stroke-linecap="round"/>
+      <rect x="0" y="0" width="76" height="46" rx="13" fill="url(#pcTank)" stroke="#0B3A20" stroke-width="2"/>
+      <rect x="9" y="8" width="58" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+      <g stroke="#0B3A20" stroke-opacity=".3" stroke-width="1.5"><path d="M22 2V44M38 2V44M54 2V44"/></g>
+      <rect x="28" y="44" width="20" height="10" rx="3" fill="#0B3A20"/>
+    </g>
+    <g transform="translate(132 42)">
+      <ellipse cx="34" cy="136" rx="44" ry="8" fill="#104C2B" opacity=".2"/>
+      <rect x="14" y="46" width="40" height="86" rx="14" fill="url(#pcSteel)" stroke="#7E9085" stroke-width="1.5"/>
+      <g stroke="#6F8177" stroke-opacity=".5" stroke-width="1.4"><path d="M15 66h38M15 78h38M15 104h38M15 116h38"/></g>
+      <rect x="10" y="38" width="48" height="15" rx="6" fill="#104C2B"/>
+      <rect x="12" y="132" width="44" height="30" rx="9" fill="#1B7F3B"/>
+      <g fill="none" stroke="#CDE8D4" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"><path d="M21 142h26M21 150h26M21 158h16"/></g>
+      <path d="M34 40V22Q34 10 48 10H98" fill="none" stroke="url(#pcSteel)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M34 40V22Q34 10 48 10H98" fill="none" stroke="#7E9085" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <g transform="translate(40 106)">
+      <rect x="0" y="0" width="72" height="74" rx="11" fill="#FFFFFF" stroke="#AAB8AD" stroke-width="2"/>
+      <rect x="10" y="10" width="52" height="30" rx="5" fill="#0F3326"/>
+      <path d="M17 31l8-8 7 7 9-12 10 9" fill="none" stroke="#F5B400" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="51" cy="55" r="6" fill="#F5B400"/><circle cx="19" cy="55" r="3.5" fill="#1B7F3B"/>
+      <path d="M72 50C94 54 104 66 124 58" fill="none" stroke="#F5B400" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g fill="none" stroke="#1B7F3B" stroke-opacity=".35" stroke-width="2"><path d="M0 178C40 170 80 184 122 176"/><path d="M30 192C70 184 110 196 156 188" opacity=".6"/></g>
+  </svg>`,
+
+  D: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pdField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8E1C9"/><stop offset="1" stop-color="#E8F2E6"/></linearGradient>
+      <linearGradient id="pdSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F9187"/><stop offset=".3" stop-color="#F7FAF7"/><stop offset=".62" stop-color="#C2CEC5"/><stop offset="1" stop-color="#8A9B91"/></linearGradient>
+      <linearGradient id="pdCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+      <linearGradient id="pdWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6D2" stop-opacity=".85"/><stop offset="1" stop-color="#7FC29C" stop-opacity=".9"/></linearGradient>
+    </defs>
+    <path d="M0 150C72 132 142 142 208 136 256 132 290 122 320 130V210H0Z" fill="url(#pdField)"/>
+    <g fill="none" stroke="#1B7F3B" stroke-opacity=".22" stroke-width="2"><path d="M0 168C80 150 180 160 320 144"/><path d="M0 186C100 168 200 178 320 162"/></g>
+    <circle cx="288" cy="30" r="36" fill="#F5B400" opacity=".16"/><circle cx="288" cy="30" r="21" fill="#F5B400"/>
+    <g transform="translate(16 14)">
+      <polygon points="0,20 150,0 186,36 36,60" fill="#0B2A24"/><polygon points="6,21 147,4 180,35 40,55" fill="url(#pdCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M34,15 56,48M62,11 86,44M90,7 116,39M118,3 146,35M54,31 94,25M84,42 126,36M112,24 154,18"/></g>
+      <polygon points="0,20 150,0 186,36 36,60" fill="none" stroke="#D2DDD4" stroke-width="3"/>
+      <polygon points="10,66 160,46 198,82 48,108" fill="#0B2A24"/><polygon points="16,67 157,50 192,81 52,103" fill="url(#pdCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".55" stroke-width="1"><path d="M46,61 68,94M74,57 98,90M102,53 128,85M130,49 158,81M64,78 106,72M94,88 138,82M122,70 166,64"/></g>
+      <polygon points="10,66 160,46 198,82 48,108" fill="none" stroke="#D2DDD4" stroke-width="3"/>
+      <path d="M44 104 54 150M156 84 174 138" fill="none" stroke="#7E9085" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(212 74)">
+      <ellipse cx="32" cy="140" rx="48" ry="8" fill="#104C2B" opacity=".2"/>
+      <rect x="10" y="46" width="46" height="88" rx="15" fill="url(#pdSteel)" stroke="#7E9085" stroke-width="1.6"/>
+      <g stroke="#6F8177" stroke-opacity=".5" stroke-width="1.5"><path d="M11 68h44M11 82h44M11 108h44M11 120h44"/></g>
+      <rect x="6" y="38" width="54" height="16" rx="7" fill="#104C2B"/>
+      <rect x="8" y="134" width="50" height="32" rx="9" fill="#1B7F3B"/>
+      <g fill="none" stroke="#CDE8D4" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round"><path d="M17 144h32M17 153h32M17 162h20"/></g>
+      <path d="M33 40V20Q33 8 47 8H-8" fill="none" stroke="url(#pdSteel)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M33 40V20Q33 8 47 8H-8" fill="none" stroke="#7E9085" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+      <rect x="-20" y="-2" width="11" height="20" rx="3" fill="#CBD6CE" stroke="#7E9085" stroke-width="1.3"/>
+      <circle cx="33" cy="46" r="8" fill="none" stroke="#F5B400" stroke-width="3.6"/><path d="M27 46h12M33 40v12" stroke="#F5B400" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g fill="none" stroke="#BFE6D2" stroke-linecap="round" opacity=".9">
+      <path d="M194 86C192 110 196 134 192 170" stroke-width="4" stroke-dasharray="3 10"/>
+      <path d="M203 84C203 108 200 132 203 166" stroke-width="3" stroke-dasharray="3 9" opacity=".7"/>
+      <path d="M186 88C182 108 186 128 183 154" stroke-width="3" stroke-dasharray="2.5 9" opacity=".55"/>
+    </g>
+    <path d="M0 180C54 170 118 174 184 182 218 186 206 210 176 210H0Z" fill="url(#pdWater)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"><path d="M22 192C42 188 62 196 84 192"/><path d="M104 200C124 196 144 202 164 198"/><path d="M56 184C70 181 84 186 98 183"/></g>
+  </svg>`
+};
+/* ---------- 2b. Other product data + dedicated illustrations ---------- */
+var PRODUCTS = [
+  { id: "pv", target: "Solar PV Modules", titleKey: "prod.pv.title", lineKey: "prod.pv.line" },
+  { id: "heater", target: "Solar Water Heater", titleKey: "prod.heater.title", lineKey: "prod.heater.line" },
+  { id: "rooftop", target: "Rooftop Solar", titleKey: "prod.rooftop.title", lineKey: "prod.rooftop.line" },
+  { id: "street", target: "Solar Street Light", titleKey: "prod.street.title", lineKey: "prod.street.line" }
+];
+
+var PRODUCT_ART = {
+  pv: `<svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="opvCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient></defs>
+    <circle cx="184" cy="32" r="31" fill="#F5B400" opacity=".18"/><circle cx="184" cy="32" r="17" fill="#F5B400"/>
+    <ellipse cx="106" cy="128" rx="82" ry="10" fill="#104C2B" opacity=".13"/>
+    <g transform="translate(36 24)">
+      <polygon points="0,42 98,10 128,70 26,104" fill="#0B2A24"/>
+      <polygon points="6,43 96,15 121,67 32,96" fill="url(#opvCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".58" stroke-width="1.2" fill="none"><path d="M34,33 56,86M64,24 87,77M94,15 118,67M48,38 86,26M64,68 108,55"/></g>
+      <polygon points="0,42 98,10 128,70 26,104" fill="none" stroke="#D2DDD4" stroke-width="3.5"/>
+      <path d="M66 94 68 120M102 82 112 114" fill="none" stroke="#8FA096" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+    <g fill="none" stroke="#1B7F3B" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"><path d="M14 132h40M30 140h32"/></g>
+  </svg>`,
+
+  heater: `<svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ohtTank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDE5DE"/><stop offset=".3" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#C5D1C8"/><stop offset="1" stop-color="#8C9D92"/></linearGradient>
+      <linearGradient id="ohtTube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8F61"/><stop offset=".5" stop-color="#1F5B3E"/><stop offset="1" stop-color="#0C2F20"/></linearGradient>
+    </defs>
+    <circle cx="184" cy="30" r="31" fill="#F5B400" opacity=".17"/><circle cx="184" cy="30" r="17" fill="#F5B400"/>
+    <ellipse cx="110" cy="138" rx="86" ry="8" fill="#104C2B" opacity=".12"/>
+    <path d="M14 130H206" fill="none" stroke="#104C2B" stroke-width="6" stroke-linecap="round"/>
+    <g fill="none" stroke="#68736B" stroke-width="5" stroke-linecap="round"><path d="M62 86V124M158 86V124"/></g>
+    <g fill="none" stroke-linecap="round"><path d="M82 94 62 128M100 94 86 130M118 94 112 130M136 94 142 130M154 94 166 128" stroke="#0E3527" stroke-width="11"/><path d="M82 94 62 128M100 94 86 130M118 94 112 130M136 94 142 130M154 94 166 128" stroke="url(#ohtTube)" stroke-width="5.5"/></g>
+    <rect x="46" y="82" width="128" height="11" rx="5.5" fill="#DCE4DD" stroke="#8FA096" stroke-width="1.5"/>
+    <rect x="42" y="34" width="136" height="52" rx="26" fill="url(#ohtTank)" stroke="#8FA096" stroke-width="2"/>
+    <rect x="64" y="34" width="12" height="52" fill="#1B7F3B"/><rect x="144" y="34" width="12" height="52" fill="#1B7F3B"/>
+    <rect x="176" y="50" width="20" height="17" rx="6" fill="#104C2B"/>
+    <path d="M84 44H136" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+
+  rooftop: `<svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ortCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21584B"/><stop offset="1" stop-color="#0B2A24"/></linearGradient>
+      <linearGradient id="ortHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5E8D1"/><stop offset="1" stop-color="#C3DFC0"/></linearGradient>
+    </defs>
+    <circle cx="186" cy="30" r="31" fill="#F5B400" opacity=".17"/><circle cx="186" cy="30" r="17" fill="#F5B400"/>
+    <path d="M0 126C40 114 80 120 120 118S190 112 220 116V150H0Z" fill="url(#ortHill)"/>
+    <path d="M0 138H220" fill="none" stroke="#104C2B" stroke-width="6"/>
+    <rect x="46" y="84" width="128" height="54" rx="3" fill="#fff" stroke="#D3DDD4" stroke-width="2"/>
+    <rect x="44" y="134" width="132" height="6" rx="2" fill="#D3DDD4"/>
+    <polygon points="30,88 110,34 190,88" fill="#104C2B"/>
+    <polygon points="38,85 110,38 182,85" fill="none" stroke="#2C8A4B" stroke-width="2.5"/>
+    <rect x="96" y="102" width="28" height="36" rx="2" fill="#1B7F3B"/><circle cx="119" cy="121" r="2" fill="#F5B400"/>
+    <rect x="136" y="100" width="24" height="20" rx="2" fill="#DCE9DD" stroke="#104C2B" stroke-width="2"/>
+    <g>
+      <polygon points="66,72 104,44 160,44 124,72" fill="#0B2A24"/><polygon points="71,70 106,47 154,47 123,70" fill="url(#ortCell)"/>
+      <g stroke="#A5CCBD" stroke-opacity=".6" stroke-width="1" fill="none"><path d="M86,70 118,47M104,70 136,47M98,58 142,58M110,68 148,58"/></g>
+      <polygon points="66,72 104,44 160,44 124,72" fill="none" stroke="#D2DDD4" stroke-width="2.8"/>
+    </g>
+  </svg>`,
+
+  street: `<svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="ostBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B400" stop-opacity=".5"/><stop offset="1" stop-color="#F5B400" stop-opacity="0"/></linearGradient></defs>
+    <circle cx="146" cy="36" r="38" fill="#F5B400" opacity=".16"/>
+    <polygon points="134,40 158,40 178,128 96,128" fill="url(#ostBeam)"/>
+    <ellipse cx="128" cy="133" rx="82" ry="7" fill="#104C2B" opacity=".16"/>
+    <path d="M134 126C142 110 150 100 154 88" fill="none" stroke="#F5B400" stroke-opacity=".4" stroke-width="8" stroke-linecap="round"/>
+    <g>
+      <rect x="84" y="44" width="8" height="86" rx="4" fill="#104C2B"/>
+      <rect x="70" y="126" width="36" height="8" rx="4" fill="#104C2B"/>
+      <path d="M88 48Q90 30 116 30H134" fill="none" stroke="#104C2B" stroke-width="5" stroke-linecap="round"/>
+      <rect x="126" y="22" width="36" height="11" rx="5.5" fill="#202820"/>
+      <ellipse cx="144" cy="35" rx="11" ry="3.5" fill="#F5B400"/>
+      <polygon points="52,64 84,52 91,68 59,80" fill="#0B2A24" stroke="#104C2B" stroke-width="2.5"/>
+      <path d="M57,67 85,57M72,56 77,72M82,54 87,68" fill="none" stroke="#A5CCBD" stroke-opacity=".65" stroke-width="1.1"/>
+      <rect x="82" y="88" width="12" height="18" rx="3" fill="#1B7F3B"/>
+    </g>
+    <g fill="#104C2B" opacity=".28"><path d="M22 130V120l14-14 14 14v10ZM166 132V124l12-12 12 12v8Z"/></g>
+    <g fill="#F5B400"><rect x="30" y="118" width="5" height="5" rx="1"/><rect x="173" y="122" width="5" height="5" rx="1"/></g>
+  </svg>`
+};
+/* ---------- 3. Small helpers ---------- */
+var $ = function (sel, root) { return (root || document).querySelector(sel); };
+var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+function esc(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.gu[key] !== undefined ? I18N.gu[key] : key);
+}
+function fill(template, vars) {
+  return String(template).replace(/\{(\w+)\}/g, function (match, key) { return vars[key] !== undefined ? vars[key] : ''; });
+}
+/* One reusable WhatsApp helper. Demo number only. */
+function waLink(message) {
+  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+}
+function pumpMessage(name) {
+  return 'Hello, I am interested in ' + name + '. Please share more details.';
+}
+function getPump(id) {
+  for (var i = 0; i < PUMPS.length; i++) { if (PUMPS[i].id === id) return PUMPS[i]; }
+  return null;
+}
+function isValidPhone(value) {
+  var digits = String(value).replace(/\D/g, '');
+  if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+  return /^[6-9]\d{9}$/.test(digits);
+}
+
+var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.2A9.8 9.8 0 0 0 3.5 17L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.4-1.6-1.5-1.9-.1-.3 0-.4.1-.5l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>';
+var ARROW_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* ---------- 4. Render pump + product cards from data ---------- */
+function renderPumps() {
+  var grid = $('#pumpGrid');
+  if (!grid) return;
+  grid.innerHTML = PUMPS.map(function (p, i) {
+    var aria = esc(fill(t('pumps.waAria'), { pump: p.name }));
+    return '<article class="pump-card reveal" id="pump-' + p.id + '" data-pump="' + p.id + '" style="--d:' + (i * 70) + 'ms" aria-labelledby="pump-' + p.id + '-title">' +
+      '<div class="pump-art">' + PUMP_ART[p.id] +
+        '<span class="art-chip" aria-hidden="true">0' + (i + 1) + '</span>' +
+        '<span class="art-demo" data-i18n="pumps.demoTag">' + esc(t('pumps.demoTag')) + '</span>' +
+        '<span class="fit-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.6l4.8 4.8L19.5 6.8"/></svg><span data-i18n="pumps.fit">' + esc(t('pumps.fit')) + '</span></span>' +
+      '</div>' +
+      '<div class="pump-body">' +
+        '<h3 id="pump-' + p.id + '-title">' + esc(p.name) + '</h3>' +
+        '<p class="pump-benefit" data-i18n="' + p.benefitKey + '">' + esc(t(p.benefitKey)) + '</p>' +
+        '<dl class="specs">' +
+          '<div><dt data-i18n="pumps.panelLabel">' + esc(t('pumps.panelLabel')) + '</dt><dd>' + esc(p.watts) + '</dd></div>' +
+          '<div><dt data-i18n="pumps.landLabel">' + esc(t('pumps.landLabel')) + '</dt><dd data-i18n="' + p.landKey + '">' + esc(t(p.landKey)) + '</dd></div>' +
+        '</dl>' +
+        '<a class="btn pump-wa" data-pump-wa="' + p.id + '" href="' + esc(waLink(pumpMessage(p.name))) + '" target="_blank" rel="noopener noreferrer" aria-label="' + aria + '">' +
+          WA_ICON + '<span data-i18n="pumps.priceCta">' + esc(t('pumps.priceCta')) + '</span>' +
+        '</a>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+function renderProducts() {
+  var grid = $('#productGrid');
+  if (!grid) return;
+  grid.innerHTML = PRODUCTS.map(function (p, i) {
+    var title = t(p.titleKey);
+    var aria = esc(fill(t('prod.ctaAria'), { product: title }));
+    return '<article class="product-card reveal" id="product-' + p.id + '" style="--d:' + (i * 70) + 'ms">' +
+      '<div class="product-art" aria-hidden="true">' + PRODUCT_ART[p.id] + '</div>' +
+      '<div class="product-body">' +
+        '<h3 data-i18n="' + p.titleKey + '">' + esc(title) + '</h3>' +
+        '<p data-i18n="' + p.lineKey + '">' + esc(t(p.lineKey)) + '</p>' +
+        '<button type="button" class="text-link product-cta" data-product="' + esc(p.target) + '" aria-label="' + aria + '"><span data-i18n="prod.enquire">' + esc(t('prod.enquire')) + '</span>' + ARROW_ICON + '</button>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+/* ---------- 5. Language system ---------- */
+var currentLang = 'gu';
+
+function applyStaticLanguage() {
+  $$('[data-i18n]').forEach(function (el) {
+    var key = el.getAttribute('data-i18n');
+    var value = t(key);
+    if (value !== undefined) el.textContent = value;
+  });
+  $$('[data-i18n-placeholder]').forEach(function (el) {
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+  });
+  $$('[data-i18n-aria]').forEach(function (el) {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+}
+
+/* Text that is built in JS or depends on data needs a manual refresh. */
+function updateDynamicLanguage() {
+  document.title = t('meta.title');
+  var meta = $('meta[name="description"]');
+  if (meta) meta.setAttribute('content', t('meta.desc'));
+
+  $$('[data-wa="general"]').forEach(function (a) { a.setAttribute('href', waLink(t('wa.general'))); });
+
+  $$('[data-pump-wa]').forEach(function (a) {
+    var p = getPump(a.getAttribute('data-pump-wa'));
+    if (p) a.setAttribute('aria-label', fill(t('pumps.waAria'), { pump: p.name }));
+  });
+
+  $$('.product-cta').forEach(function (btn) {
+    var target = btn.getAttribute('data-product');
+    var title = target;
+    PRODUCTS.forEach(function (p) { if (p.target === target) title = t(p.titleKey); });
+    btn.setAttribute('aria-label', fill(t('prod.ctaAria'), { product: title }));
+  });
+
+  applyFinder();
+}
+
+function refreshVisibleErrors() {
+  [$('#enquiryForm'), $('#serviceForm')].forEach(function (form) {
+    if (!form) return;
+    $$('[data-rule]', form).forEach(function (field) {
+      if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+    });
+  });
+}
+
+function setLang(lang) {
+  if (!I18N[lang]) lang = 'gu';
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  applyStaticLanguage();
+  $$('.lang-btn').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
+  });
+  updateDynamicLanguage();
+  refreshVisibleErrors();
+}
+
+function bindLanguage() {
+  $$('.lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+  });
+}
+
+/* ---------- 6. Smart pump finder ---------- */
+function applyFinder() {
+  var landSel = $('#landSize'), cropSel = $('#cropType');
+  if (!landSel || !cropSel) return;
+  var land = landSel.value, crop = cropSel.value;
+  var pump = getPump(LAND_TO_PUMP[land] || '');
+  var title = $('#finderResultTitle'), text = $('#finderResultText'), specs = $('#finderSpecs');
+  var cropEl = $('#finderCrop'), cta = $('#finderCta'), ctaLabel = $('#finderCtaLabel'), reset = $('#finderReset');
+  var result = $('#finderResult');
+  if (!title || !result) return;
+
+  /* Highlight exactly the matching pump card. Crop never affects this. */
+  $$('.pump-card').forEach(function (card) {
+    card.classList.toggle('is-match', !!pump && card.getAttribute('data-pump') === pump.id);
+  });
+  result.classList.toggle('has-result', !!pump);
+
+  if (!pump) {
+    title.textContent = t('finder.emptyTitle');
+    text.textContent = t('finder.emptyText'); text.hidden = false;
+    specs.hidden = true; cropEl.hidden = true; cta.hidden = true; reset.hidden = true;
+    return;
+  }
+  title.textContent = fill(t('finder.line'), { pump: pump.name });
+  text.textContent = ''; text.hidden = true;
+  specs.textContent = fill(t('finder.specs'), { watts: pump.watts, land: t(pump.landKey) });
+  specs.hidden = false;
+  if (crop) {
+    cropEl.textContent = fill(t('finder.cropLine'), { crop: t('finder.crop.' + crop) });
+    cropEl.hidden = false;
+  } else {
+    cropEl.hidden = true;
+  }
+  cta.setAttribute('href', waLink(pumpMessage(pump.name)));
+  cta.setAttribute('aria-label', fill(t('pumps.waAria'), { pump: pump.name }));
+  ctaLabel.textContent = t('finder.cta');
+  cta.hidden = false;
+  reset.hidden = false;
+}
+
+function bindFinder() {
+  var landSel = $('#landSize'), cropSel = $('#cropType'), reset = $('#finderReset');
+  if (!landSel || !cropSel) return;
+  landSel.addEventListener('change', applyFinder);
+  cropSel.addEventListener('change', applyFinder);
+  if (reset) reset.addEventListener('click', function () {
+    landSel.value = ''; cropSel.value = '';
+    applyFinder();
+    landSel.focus();
+  });
+}
+/* ---------- 7. Accessible form validation (demo only) ---------- */
+function clearFieldError(field) {
+  field.removeAttribute('aria-invalid');
+  var err = document.getElementById(field.id + 'Err');
+  if (err) { err.hidden = true; err.textContent = ''; }
+}
+
+function validateField(field) {
+  var rule = field.getAttribute('data-rule');
+  if (!rule) return true;
+  var value = (field.value || '').trim();
+  var ok = true, key = '';
+  if (rule === 'required') { ok = value.length > 0; key = 'errors.required'; }
+  else if (rule === 'select') { ok = value !== ''; key = 'errors.select'; }
+  else if (rule === 'phone') { ok = isValidPhone(value); key = value.length === 0 ? 'errors.required' : 'errors.phone'; }
+  else if (rule === 'min10') { ok = value.length >= 10; key = value.length === 0 ? 'errors.required' : 'errors.min10'; }
+  if (ok) {
+    clearFieldError(field);
+  } else {
+    field.setAttribute('aria-invalid', 'true');
+    var err = document.getElementById(field.id + 'Err');
+    if (err) { err.textContent = t(key); err.hidden = false; }
+  }
+  return ok;
+}
+
+/* Validates every [data-rule] field. Calls onValid only when all pass. */
+function bindForm(form, onValid) {
+  if (!form) return;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var firstBad = null;
+    $$('[data-rule]', form).forEach(function (field) {
+      var ok = validateField(field);
+      if (!ok && !firstBad) firstBad = field;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+    onValid();
+  });
+  $$('[data-rule]', form).forEach(function (field) {
+    var evt = field.tagName === 'SELECT' ? 'change' : 'input';
+    field.addEventListener(evt, function () {
+      if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+    });
+    field.addEventListener('blur', function () {
+      if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+    });
+  });
+}
+
+function bindForms() {
+  var enquiryForm = $('#enquiryForm'), enquirySuccess = $('#enquirySuccess'), enquiryAgain = $('#enquiryAgain');
+
+  /* General enquiry: nothing is sent, nothing is stored. */
+  bindForm(enquiryForm, function () {
+    $$('[data-rule]', enquiryForm).forEach(clearFieldError);
+    enquiryForm.reset();
+    enquiryForm.hidden = true;
+    if (enquirySuccess) enquirySuccess.hidden = false;
+    var heading = $('#enquirySuccessTitle');
+    if (heading) heading.focus();
+  });
+  if (enquiryAgain) enquiryAgain.addEventListener('click', function () {
+    if (enquirySuccess) enquirySuccess.hidden = true;
+    if (enquiryForm) enquiryForm.hidden = false;
+    var first = $('#enqName');
+    if (first) first.focus();
+  });
+
+  /* Service request modal: same demo-only behaviour. */
+  var dialog = $('#serviceDialog'), serviceForm = $('#serviceForm'), serviceSuccess = $('#serviceSuccess');
+
+  function resetServiceDialog() {
+    if (serviceForm) {
+      serviceForm.reset();
+      serviceForm.hidden = false;
+      $$('[data-rule]', serviceForm).forEach(clearFieldError);
+    }
+    if (serviceSuccess) serviceSuccess.hidden = true;
+  }
+  function openService() {
+    if (!dialog) return;
+    resetServiceDialog();
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    document.body.classList.add('modal-open');
+    var first = $('#svcName');
+    if (first) window.setTimeout(function () { first.focus(); }, 40);
+  }
+  function closeService() {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function' && dialog.hasAttribute('open')) {
+      dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+      document.body.classList.remove('modal-open');
+      resetServiceDialog();
+    }
+  }
+
+  if (dialog) {
+    bindForm(serviceForm, function () {
+      serviceForm.hidden = true;
+      if (serviceSuccess) serviceSuccess.hidden = false;
+      var heading = $('#serviceSuccessTitle');
+      if (heading) heading.focus();
+    });
+    $$('.js-open-service').forEach(function (btn) { btn.addEventListener('click', openService); });
+    $$('[data-dialog-close]', dialog).forEach(function (btn) { btn.addEventListener('click', closeService); });
+    dialog.addEventListener('close', function () {
+      document.body.classList.remove('modal-open');
+      resetServiceDialog();
+    });
+    /* Click on the backdrop (outside the card) closes the dialog. */
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) closeService(); });
+    var serviceAgain = $('#serviceAgain');
+    if (serviceAgain) serviceAgain.addEventListener('click', function () {
+      resetServiceDialog();
+      var first = $('#svcName');
+      if (first) first.focus();
+    });
+  }
+
+  var enquiry = $('#enquiry');
+  /* Product cards pre-select the product and bring the visitor to the form. */
+  document.addEventListener('click', function (event) {
+    var btn = event.target && event.target.closest ? event.target.closest('[data-product]') : null;
+    if (!btn) return;
+    var target = btn.getAttribute('data-product');
+    var select = $('#enqProduct');
+    if (select) { select.value = target; clearFieldError(select); }
+    if (enquiryForm && enquiryForm.hidden) {
+      enquiryForm.hidden = false;
+      if (enquirySuccess) enquirySuccess.hidden = true;
+    }
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (enquiry) enquiry.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    var name = $('#enqName');
+    if (name) window.setTimeout(function () { try { name.focus({ preventScroll: true }); } catch (e) { name.focus(); } }, reduce ? 0 : 520);
+  });
+}
+
+/* ---------- 8. Footer map placeholder toggle ---------- */
+function bindMap() {
+  var btn = $('#mapBtn'), note = $('#mapNote');
+  if (!btn || !note) return;
+  btn.addEventListener('click', function () {
+    var open = note.hidden;
+    note.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+}
+
+/* ---------- 9. Motion: reveal, tilt, header state ---------- */
+function initReveal() {
+  var items = $$('.reveal');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  items.forEach(function (el) { observer.observe(el); });
+}
+
+/* Subtle pointer tilt on the hero. Desktop-only; skipped for touch, reduced motion and low-power devices. */
+function initTilt() {
+  var visual = $('.hero-visual'), art = $('#heroArt');
+  if (!visual || !art) return;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var desktop = window.matchMedia('(min-width: 768px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var frame = null;
+  function enabled() {
+    return desktop.matches && fine.matches && !reduce.matches && !document.documentElement.classList.contains('low-power');
+  }
+  function reset() {
+    art.style.setProperty('--tilt-x', '0deg');
+    art.style.setProperty('--tilt-y', '0deg');
+  }
+  visual.addEventListener('pointermove', function (event) {
+    if (!enabled()) return;
+    var rect = visual.getBoundingClientRect();
+    var px = (event.clientX - rect.left) / rect.width - 0.5;
+    var py = (event.clientY - rect.top) / rect.height - 0.5;
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(function () {
+      art.style.setProperty('--tilt-y', (px * 9).toFixed(2) + 'deg');
+      art.style.setProperty('--tilt-x', (-py * 7).toFixed(2) + 'deg');
+    });
+  });
+  visual.addEventListener('pointerleave', reset);
+  visual.addEventListener('pointercancel', reset);
+  [fine, desktop, reduce].forEach(function (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (!enabled()) reset(); });
+  });
+}
+
+/* A 1px sentinel: IntersectionObserver adds the sticky shadow. No scroll listeners. */
+function initHeaderState() {
+  var header = $('#siteHeader');
+  if (!header || !('IntersectionObserver' in window)) return;
+  var sentinel = document.createElement('div');
+  sentinel.setAttribute('aria-hidden', 'true');
+  sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none';
+  document.body.insertBefore(sentinel, document.body.firstChild);
+  var observer = new IntersectionObserver(function (entries) {
+    header.classList.toggle('is-stuck', !entries[0].isIntersecting);
+  }, { threshold: 0 });
+  observer.observe(sentinel);
+}
+
+/* ---------- 10. Init ---------- */
+function init() {
+  /* Low-power devices get fewer continuous effects. */
+  var memory = navigator.deviceMemory || 8;
+  var cores = navigator.hardwareConcurrency || 8;
+  var slowNetwork = navigator.connection && navigator.connection.saveData;
+  if (memory <= 2 || cores <= 2 || slowNetwork) document.documentElement.classList.add('low-power');
+
+  renderPumps();
+  renderProducts();
+  bindLanguage();
+  bindFinder();
+  bindForms();
+  bindMap();
+  setLang('gu');
+  initHeaderState();
+  initTilt();
+  initReveal();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
