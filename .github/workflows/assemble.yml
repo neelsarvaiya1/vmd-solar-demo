@@ -1,0 +1,33 @@
+name: Assemble sketch
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts into index.html
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          parts=(.build/part-*)
+          echo "parts found: ${#parts[@]}"
+          if [ "${#parts[@]}" -ne 12 ]; then
+            echo "Waiting for all 12 parts."
+            exit 0
+          fi
+          cat "${parts[@]}" > index.html
+          echo "973e75dea1301ea958297985cb33349b0e206b8573510aa6cd001088414b73aa  index.html" | sha256sum -c -
+          git config user.name "neelsarvaiya1"
+          git config user.email "225572660+neelsarvaiya1@users.noreply.github.com"
+          git rm -r -q .build .github/workflows/assemble.yml
+          git add index.html
+          git commit -m "Add VMD Solar Energy website sketch"
+          git push
