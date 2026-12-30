@@ -263,7 +263,9 @@ export async function initShowcaseScene({ canvas, hotspotLayer, quality, initial
     const rect = canvas.parentElement.getBoundingClientRect();
     const w = Math.max(1, rect.width);
     const h = Math.max(1, rect.height);
-    camera.aspect = w / h;
+    const aspect = w / h;
+    camera.aspect = aspect;
+    camera.fov = aspect < 1.15 ? Math.min(58, 38 + (1.15 - aspect) * 34) : 38;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }

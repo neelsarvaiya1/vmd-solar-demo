@@ -25,8 +25,8 @@
   --font-en: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --wrap: 1280px;
-  --gutter: clamp(18px, 4vw, 40px);
-  --header-h: 72px;
+  --gutter: clamp(14px, 4vw, 40px);
+  --header-h: 68px;
 
   --r-sm: 10px;
   --r-md: 16px;
@@ -101,17 +101,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border: 1px solid transparent;
   font-weight: 600;
   font-size: 0.95rem;
-  line-height: 1.2;
+  line-height: 1.25;
   text-decoration: none;
+  text-align: center;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
   transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
+.btn svg { flex-shrink: 0; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
 
-.btn-sm { padding: 8px 16px; font-size: 0.85rem; }
-.btn-lg { padding: 14px 28px; font-size: 1rem; }
+.btn-sm { padding: 8px 14px; font-size: 0.84rem; white-space: nowrap; }
+.btn-lg { padding: 13px 22px; font-size: 0.96rem; }
 .btn-block { width: 100%; }
 
 .btn-green {
@@ -136,12 +139,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .chip-btn {
   appearance: none;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(16, 42, 27, 0.64);
+  background: rgba(16, 42, 27, 0.68);
   color: var(--warm);
-  padding: 7px 14px;
+  padding: 6px 12px;
   border-radius: var(--r-pill);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -177,33 +181,55 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.brand-mark svg {
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
 }
 .brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
 }
-.brand-text strong { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; }
-.brand-text small { font-size: 0.72rem; opacity: 0.78; }
+.brand-text strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-text small {
+  font-size: 0.68rem;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .site-nav {
   display: none;
   align-items: center;
-  gap: 24px;
+  gap: clamp(14px, 1.8vw, 26px);
+  flex-shrink: 0;
 }
 .site-nav a {
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 500;
+  white-space: nowrap;
   opacity: 0.86;
   position: relative;
   transition: opacity 0.2s var(--ease);
@@ -226,12 +252,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .lang-switch {
   display: inline-flex;
-  padding: 3px;
+  padding: 2px;
   border-radius: var(--r-pill);
   border: 1px solid rgba(255, 255, 255, 0.25);
   background: rgba(11, 34, 20, 0.4);
@@ -244,10 +271,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   appearance: none;
   border: 0;
   background: transparent;
-  padding: 5px 10px;
+  padding: 4px 8px;
   border-radius: var(--r-pill);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   color: inherit;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -268,8 +296,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border: 1px solid rgba(255, 255, 255, 0.3);
   background: rgba(11, 34, 20, 0.38);
   color: inherit;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   border-radius: var(--r-sm);
   display: flex;
   flex-direction: column;
@@ -614,13 +643,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .showcase-grid {
   display: grid;
-  gap: 28px;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.showcase-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .showcase-viewport {
   position: relative;
-  aspect-ratio: 4 / 3;
-  min-height: 360px;
+  width: 100%;
+  height: clamp(290px, 82vw, 440px);
   border-radius: var(--r-lg);
   overflow: hidden;
   background: radial-gradient(circle at 50% 24%, #dce7dd 0%, #bdcec1 58%, #98af9e 100%);
@@ -637,12 +671,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .viewport-top {
   position: absolute;
-  top: 14px;
-  inset-inline: 14px;
+  top: 12px;
+  inset-inline: 12px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 8px;
   pointer-events: none;
   z-index: 5;
 }
@@ -654,12 +688,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .chip-icon {
   min-width: 34px;
-  padding: 7px 10px;
+  padding: 6px 10px;
   font-size: 0.95rem;
   line-height: 1;
 }
 .drag-hint {
-  font-size: 0.76rem;
+  margin-right: auto;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--warm);
   background: rgba(16, 42, 27, 0.62);
@@ -670,12 +705,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .viewport-views {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
-  right: 14px;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   pointer-events: none;
   z-index: 5;
 }
@@ -714,10 +749,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .hotspot-popover {
   position: absolute;
-  top: 62px;
-  right: 14px;
-  width: min(300px, calc(100% - 28px));
-  padding: 16px 18px;
+  top: 56px;
+  right: 12px;
+  width: min(300px, calc(100% - 24px));
+  padding: 14px 16px;
   background: rgba(255, 255, 255, 0.97);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -726,8 +761,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .hotspot-popover[hidden] { display: none !important; }
 .hotspot-popover.is-open { display: block; }
-.hotspot-popover h3 { font-size: 0.98rem; color: var(--forest); padding-right: 24px; }
-.hotspot-popover p { font-size: 0.86rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+.hotspot-popover h3 { font-size: 0.96rem; color: var(--forest); padding-right: 24px; }
+.hotspot-popover p { font-size: 0.84rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
 .popover-close {
   position: absolute;
   top: 8px;
@@ -744,10 +779,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--white);
   border: 1px solid var(--line-soft);
   border-radius: var(--r-lg);
-  padding: clamp(22px, 3vw, 32px);
+  padding: clamp(18px, 3.2vw, 32px);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
+  min-width: 0;
+  max-width: 100%;
   align-self: stretch;
 }
 .panel-label {
@@ -760,7 +797,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .model-selector {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 .model-btn {
@@ -768,13 +805,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   background: var(--warm);
   border-radius: var(--r-md);
-  padding: 12px 14px;
+  padding: 11px 12px;
   text-align: left;
+  min-width: 0;
   cursor: pointer;
   transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
-.model-btn strong { display: block; font-size: 0.92rem; }
-.model-btn span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+.model-btn strong { display: block; font-size: 0.88rem; line-height: 1.25; }
+.model-btn span { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 .model-btn:hover { border-color: var(--green); }
 .model-btn.is-active {
   background: var(--forest);
@@ -783,46 +821,50 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .model-btn.is-active span { color: rgba(255, 255, 255, 0.78); }
 
+.selected-pump-details { min-width: 0; max-width: 100%; }
 .selected-pump-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 }
-.selected-pump-head h3 { font-size: 1.4rem; font-weight: 800; color: var(--ink-dark); }
+.selected-pump-head h3 { font-size: clamp(1.25rem, 3vw, 1.45rem); font-weight: 800; color: var(--ink-dark); }
 .spec-badge {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--forest);
   background: var(--surface);
   padding: 5px 10px;
   border-radius: var(--r-pill);
+  white-space: nowrap;
 }
-.selected-pump-benefit { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+.selected-pump-benefit { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
 
 .spec-list {
   display: grid;
   gap: 10px;
-  margin: 20px 0 22px;
-  padding: 16px 0;
+  margin: 18px 0 20px;
+  padding: 14px 0;
   border-top: 1px solid var(--line-soft);
   border-bottom: 1px solid var(--line-soft);
 }
 .spec-list > div {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 0.92rem;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.9rem;
 }
 .spec-list dt { color: var(--muted); }
-.spec-list dd { font-weight: 700; color: var(--ink-dark); }
+.spec-list dd { font-weight: 700; color: var(--ink-dark); text-align: right; }
 
 .muted-note {
   margin-top: 12px;
   font-size: 0.78rem;
   color: var(--muted);
   line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
 /* ---------- Section 3: Smart Pump Finder ---------- */
@@ -1276,22 +1318,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .compact-row { grid-template-columns: repeat(2, 1fr); }
   .gallery-rail {
     grid-auto-flow: row;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow-x: visible;
   }
+  .showcase-viewport { height: clamp(380px, 56vw, 480px); }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .gallery-rail .gallery-card:first-child { grid-column: 1 / -1; }
+  .gallery-rail .gallery-card:first-child .gallery-thumb { aspect-ratio: 16 / 9; }
 }
 
 @media (min-width: 900px) {
-  .site-nav { display: flex; }
-  .header-wa { display: inline-flex; }
-  .menu-toggle { display: none; }
   .split-head { grid-template-columns: 1.25fr 0.75fr; }
 
   .showcase-grid {
-    grid-template-columns: 1.45fr 0.85fr;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
     align-items: stretch;
   }
-  .showcase-viewport { aspect-ratio: auto; min-height: 540px; }
+  .showcase-viewport { height: auto; min-height: 540px; }
 
   .finder-result { grid-template-columns: 1fr 1.15fr; }
   .finder-preview { min-height: 320px; }
@@ -1304,7 +1349,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .product-item.is-split .product-visual,
   .product-item.is-wide .product-visual { min-height: 380px; }
 
-  .gallery-rail { grid-template-columns: repeat(3, 1fr); }
+  .gallery-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .trust-pillars { grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .service-band {
@@ -1315,14 +1360,51 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .contact-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
 }
 
+@media (min-width: 1080px) {
+  :root { --header-h: 72px; }
+  .site-nav { display: flex; }
+  .header-wa { display: inline-flex; }
+  .menu-toggle { display: none; }
+  .brand-text strong { font-size: 0.98rem; }
+  .brand-text small { font-size: 0.72rem; }
+  .lang-switch button { padding: 5px 10px; font-size: 0.76rem; }
+}
+
 @media (min-width: 1200px) {
-  .gallery-rail { grid-template-columns: repeat(5, 1fr); }
+  .gallery-rail { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 @media (max-width: 639px) {
-  .story-hud { flex-direction: column; align-items: stretch; }
+  .hero-overlay { padding: calc(var(--header-h) + 20px) 0 22px; }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .hero-bottom-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .story-hud { flex-direction: column; align-items: stretch; gap: 10px; bottom: 16px; }
+  .story-hud-card { padding: 16px 18px; }
   .story-skip { align-self: flex-start; }
   .drag-hint { display: none; }
+  .viewport-views { gap: 5px; }
+  .viewport-views .chip-btn { padding: 5px 9px; font-size: 0.72rem; }
+  .hotspot-popover {
+    top: auto;
+    bottom: 52px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .finder-result-copy .btn { align-self: stretch; }
+  .product-body .btn { align-self: stretch; }
+}
+
+@media (max-width: 390px) {
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-text strong { font-size: 0.82rem; }
+  .brand-text small { font-size: 0.62rem; }
+  .lang-switch button { padding: 4px 6px; font-size: 0.68rem; }
+  .menu-toggle { width: 34px; height: 34px; }
+  .model-selector { gap: 8px; }
+  .model-btn { padding: 9px 10px; }
+  .model-btn strong { font-size: 0.82rem; }
+  .showcase-panel { padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

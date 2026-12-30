@@ -287,7 +287,10 @@ export async function initHeroScene({ canvas, quality, onStoryStep, onProgress }
     const rect = canvas.parentElement.getBoundingClientRect();
     const w = Math.max(1, rect.width);
     const h = Math.max(1, rect.height);
-    camera.aspect = w / h;
+    const aspect = w / h;
+    camera.aspect = aspect;
+    // Widen vertical FOV on portrait mobile screens so horizontal farm vista isn't cropped
+    camera.fov = aspect < 1.0 ? Math.min(68, 42 + (1 - aspect) * 34) : 42;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
@@ -371,6 +374,14 @@ export async function initHeroScene({ canvas, quality, onStoryStep, onProgress }
 
     desiredPos.lerpVectors(CAMERA_TRACK[i0].pos, CAMERA_TRACK[i1].pos, smoothF);
     desiredTarget.lerpVectors(CAMERA_TRACK[i0].target, CAMERA_TRACK[i1].target, smoothF);
+
+    // Pull camera back & center slightly on portrait screens so array + pump + water fit cleanly
+    if (camera.aspect < 0.95) {
+      const pull = THREE.MathUtils.clamp(1.0 + (0.95 - camera.aspect) * 0.72, 1.0, 1.48);
+      desiredTarget.x = THREE.MathUtils.lerp(desiredTarget.x, 0.35, 0.65);
+      desiredPos.sub(desiredTarget).multiplyScalar(pull).add(desiredTarget);
+      desiredPos.y += (pull - 1) * 0.85;
+    }
 
     // Subtle pointer parallax or gentle auto drift on touch devices
     if (!quality.reduced) {
