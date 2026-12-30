@@ -1,0 +1,47 @@
+# VMD Solar Energy — 2-Panel Compact Ground-Mount Solar PV Array
+# Matches solar-panel.sculta styling so 2/4/6/8 configurations assemble seamlessly!
+tilt = 22
+pw = 1.08
+pl = 1.85
+gap = 0.05
+n_panels = 2
+total_w = n_panels * pw + (n_panels - 1) * gap
+pivot_z = 1.28
+
+_foot_prof = box(0.32, 0.32, 0.22) | bevel("top_rim", 0.025, 2) | mat("concrete", color=(0.68, 0.67, 0.63), metallic=0.0, roughness=0.92)
+footings = inst(_foot_prof, at=[(-0.68, -0.58, 0.11), (0.68, -0.58, 0.11), (-0.68, 0.58, 0.11), (0.68, 0.58, 0.11)], group="structure/footings")
+
+_plate = box(0.20, 0.20, 0.018) | bevel("top_rim", 0.004, 1) | mat("dark_steel", color=(0.24, 0.27, 0.29), metallic=0.85, roughness=0.42)
+base_plates = inst(_plate, at=[(-0.68, -0.58, 0.229), (0.68, -0.58, 0.229), (-0.68, 0.58, 0.229), (0.68, 0.58, 0.229)], group="structure/plates")
+
+_col_f = box(0.065, 0.065, 0.71) | bevel("vertical", 0.006, 1) | mat("galv_steel", color=(0.68, 0.72, 0.74), metallic=0.82, roughness=0.38)
+cols_front = inst(_col_f, at=[(-0.68, -0.58, 0.593), (0.68, -0.58, 0.593)], group="structure/columns")
+
+_col_b = box(0.065, 0.065, 1.18) | bevel("vertical", 0.006, 1) | mat("galv_steel", color=(0.68, 0.72, 0.74), metallic=0.82, roughness=0.38)
+cols_back = inst(_col_b, at=[(-0.68, 0.58, 0.828), (0.68, 0.58, 0.828)], group="structure/columns")
+
+_strut = tube([(0, -0.58, 0.52), (0, 0.58, 1.22)], 0.022) | mat("galv_steel", color=(0.68, 0.72, 0.74), metallic=0.82, roughness=0.38)
+struts = inst(_strut, at=[(-0.68, 0, 0), (0.68, 0, 0)], group="structure/bracing")
+
+_rafter = box(0.055, pl + 0.14, 0.075) | bevel("sharp", 0.005, 1) | rot(tilt, 0, 0) | move(0, 0, pivot_z - 0.07) | mat("galv_steel", color=(0.68, 0.72, 0.74), metallic=0.82, roughness=0.38)
+rafters = inst(_rafter, at=[(-0.68, 0, 0), (0.68, 0, 0)], group="structure/rafters")
+
+purlin_low = box(total_w + 0.12, 0.048, 0.055) | bevel("sharp", 0.004, 1) | move(0, -0.52, -0.02) | rot(tilt, 0, 0) | move(0, 0, pivot_z) | mat("galv_steel", color=(0.68, 0.72, 0.74), metallic=0.82, roughness=0.38) | group("structure/purlins")
+purlin_high = box(total_w + 0.12, 0.048, 0.055) | bevel("sharp", 0.004, 1) | move(0, 0.52, -0.02) | rot(tilt, 0, 0) | move(0, 0, pivot_z) | mat("galv_steel", color=(0.68, 0.72, 0.74), metallic=0.82, roughness=0.38) | group("structure/purlins")
+
+_frame_outer = box(pw, pl, 0.042) | bevel("top_rim", 0.006, 2) | cut(box(pw - 0.064, pl - 0.064, 0.05), at=(0, 0, 0.012)) | mat("alu_frame", color=(0.82, 0.84, 0.86), metallic=0.90, roughness=0.28)
+_glass = box(pw - 0.062, pl - 0.062, 0.016) | move(0, 0, 0.009) | mat("pv_glass", color=(0.04, 0.11, 0.24), metallic=0.35, roughness=0.12)
+_backsheet = box(pw - 0.064, pl - 0.064, 0.008) | move(0, 0, -0.008) | mat("junction_box", color=(0.90, 0.91, 0.89), metallic=0.05, roughness=0.55)
+_xs = [-(total_w / 2) + pw / 2 + i * (pw + gap) for i in range(n_panels)]
+
+_frame_t = _frame_outer | rot(tilt, 0, 0) | move(0, 0, pivot_z + 0.028)
+_glass_t = _glass | rot(tilt, 0, 0) | move(0, 0, pivot_z + 0.028)
+_back_t = _backsheet | rot(tilt, 0, 0) | move(0, 0, pivot_z + 0.028)
+frames = inst(_frame_t, at=[(x, 0, 0) for x in _xs], group="array/frames")
+pv_cells = inst(_glass_t, at=[(x, 0, 0) for x in _xs], group="array/pv_glass")
+backsheets = inst(_back_t, at=[(x, 0, 0) for x in _xs], group="array/backsheets")
+
+_grid_v = box(0.006, pl - 0.068, 0.004) | move(0, 0, 0.018) | mat("pv_busbar", color=(0.76, 0.81, 0.86), metallic=0.95, roughness=0.22)
+_grid_h = box(pw - 0.068, 0.006, 0.004) | move(0, 0, 0.018) | mat("pv_busbar", color=(0.76, 0.81, 0.86), metallic=0.95, roughness=0.22)
+_grid_merged = union([(_grid_v | move(-0.34 + i * 0.17, 0, 0)) for i in range(5)] + [(_grid_h | move(0, -0.70 + j * 0.175, 0)) for j in range(9)]) | rot(tilt, 0, 0) | move(0, 0, pivot_z + 0.028)
+cell_grids = inst(_grid_merged, at=[(x, 0, 0) for x in _xs], group="array/cell_grid")

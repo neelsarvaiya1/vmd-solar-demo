@@ -1,0 +1,20 @@
+{
+  "name": "vmd-solar-energy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Immersive 3D WebGL experience for VMD Solar Energy, Himmatnagar, Gujarat (client demo)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "models": "node scripts/build-models.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

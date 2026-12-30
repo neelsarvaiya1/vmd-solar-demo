@@ -1,0 +1,70 @@
+# VMD Solar Energy — Evacuated Tube Solar Water Heater (ETC)
+# Insulated enameled storage tank, galvanized A-frame stand, 14 vacuum collector glass tubes,
+# manifold collars, hot/cold fittings, and reflector tray.
+# Z-up, units in meters, grounded at Z = 0
+
+tilt = 28
+tank_z = 1.62
+tank_y = 0.56
+tank_len = 2.05
+
+# Concrete foot pads
+_pad = box(0.24, 0.24, 0.06) | bevel("top_rim", 0.012, 1) | mat("concrete", color=(0.66, 0.65, 0.61), metallic=0.0, roughness=0.92)
+pads = inst(_pad, at=[(-0.88, -0.78, 0.03), (0.88, -0.78, 0.03), (-0.88, 0.56, 0.03), (0.88, 0.56, 0.03)], group="heater/pads")
+
+# Rear vertical stand legs
+_leg_b = box(0.045, 0.045, 1.48) | bevel("sharp", 0.004, 1) | mat("galv_steel", color=(0.66, 0.70, 0.72), metallic=0.84, roughness=0.36)
+legs_back = inst(_leg_b, at=[(-0.88, 0.56, 0.78), (0.88, 0.56, 0.78)], group="heater/stand")
+
+# Angled front legs supporting tank cradle down to front foot pads
+_leg_f = tube([(0, -0.78, 0.06), (0, 0.56, 1.48)], 0.024) | mat("galv_steel", color=(0.66, 0.70, 0.72), metallic=0.84, roughness=0.36)
+legs_front = inst(_leg_f, at=[(-0.88, 0, 0), (0.88, 0, 0)], group="heater/stand")
+
+# Horizontal bottom tie bars & diagonal cross brace
+_tie = tube([(-0.88, -0.78, 0.16), (0.88, -0.78, 0.16)], 0.020) | mat("galv_steel", color=(0.66, 0.70, 0.72), metallic=0.84, roughness=0.36)
+front_bar = _tie | group("heater/stand")
+side_ties = inst(tube([(0, -0.78, 0.16), (0, 0.56, 0.52)], 0.018) | mat("galv_steel", color=(0.66, 0.70, 0.72), metallic=0.84, roughness=0.36), at=[(-0.88, 0, 0), (0.88, 0, 0)], group="heater/stand")
+rear_brace_a = tube([(-0.88, 0.56, 0.25), (0.88, 0.56, 1.25)], 0.016) | mat("dark_steel", color=(0.24, 0.28, 0.28), metallic=0.86, roughness=0.38) | group("heater/stand")
+rear_brace_b = tube([(0.88, 0.56, 0.25), (-0.88, 0.56, 1.25)], 0.016) | mat("dark_steel", color=(0.24, 0.28, 0.28), metallic=0.86, roughness=0.38) | group("heater/stand")
+
+# Tank cradle saddles
+_saddle = box(0.06, 0.42, 0.14) | bevel("top_rim", 0.01, 1) | mat("dark_steel", color=(0.24, 0.28, 0.28), metallic=0.86, roughness=0.38)
+saddles = inst(_saddle, at=[(-0.88, tank_y, 1.44), (0.88, tank_y, 1.44)], group="heater/stand")
+
+# Insulated cylindrical horizontal storage tank
+tank_drum = cyl(0.24, tank_len, segs=36, axis="x") | move(0, tank_y, tank_z) | mat("tank_white", color=(0.94, 0.95, 0.92), metallic=0.18, roughness=0.30) | group("heater/tank")
+
+# Dark forest-green brand stripe bands & stainless end caps
+_band = cyl(0.244, 0.055, segs=36, axis="x") | mat("brand_green", color=(0.10, 0.48, 0.23), metallic=0.32, roughness=0.34)
+tank_bands = inst(_band, at=[(-0.84, tank_y, tank_z), (0.84, tank_y, tank_z)], group="heater/tank")
+
+_cap = cyl(0.246, 0.05, segs=36, axis="x") | bevel("outer_rim", 0.015, 2) | mat("stainless", color=(0.82, 0.85, 0.87), metallic=0.92, roughness=0.22)
+end_caps = inst(_cap, at=[(-1.025, tank_y, tank_z), (1.025, tank_y, tank_z)], group="heater/tank")
+
+# Top vent / sacrificial anode stub
+vent_pipe = cyl(0.022, 0.22, segs=16) | move(-0.60, tank_y, tank_z + 0.28) | mat("brass", color=(0.82, 0.65, 0.22), metallic=0.90, roughness=0.28) | group("heater/fittings")
+vent_cap = cyl(0.032, 0.03, segs=16) | move(-0.60, tank_y, tank_z + 0.39) | mat("accent_sun", color=(0.95, 0.70, 0.02), metallic=0.30, roughness=0.34) | group("heater/fittings")
+
+# Hot & cold inlet/outlet nipples on right end cap
+hot_port = cyl(0.024, 0.14, segs=16, axis="x") | move(1.10, tank_y - 0.07, tank_z + 0.06) | mat("copper", color=(0.82, 0.46, 0.26), metallic=0.92, roughness=0.24) | group("heater/fittings")
+cold_port = cyl(0.024, 0.14, segs=16, axis="x") | move(1.10, tank_y + 0.07, tank_z - 0.06) | mat("stainless", color=(0.80, 0.84, 0.88), metallic=0.92, roughness=0.22) | group("heater/fittings")
+
+# Lower aluminum tailpiece tray holding vacuum tube bottoms
+tail_tray = box(tank_len - 0.06, 0.12, 0.065) | bevel("sharp", 0.008, 1) | rot(tilt, 0, 0) | move(0, -0.78, 0.18) | mat("alu_frame", color=(0.78, 0.81, 0.83), metallic=0.88, roughness=0.28) | group("heater/collector")
+
+# 14 Evacuated collector glass tubes with dark absorber cores & silicone collars
+_n = 14
+_spacing = 0.132
+_xs = [-(_n - 1) * _spacing / 2 + i * _spacing for i in range(_n)]
+_tube_len = 1.62
+_mid_y = (tank_y - 0.14 - 0.78) / 2
+_mid_z = (tank_z - 0.14 + 0.20) / 2
+
+# Compute exact angled direction from tail tray (y=-0.78, z=0.20) to tank underside (y=0.42, z=1.48)
+_core = tube([(0, -0.78, 0.20), (0, 0.42, 1.48)], 0.026) | mat("absorber_dark", color=(0.05, 0.08, 0.14), metallic=0.45, roughness=0.16)
+_glass_env = tube([(0, -0.78, 0.20), (0, 0.42, 1.48)], 0.034) | mat("vac_glass", color=(0.68, 0.82, 0.90), metallic=0.15, roughness=0.06, alpha=0.45, transmission=0.65)
+_collar = cyl(0.044, 0.04, segs=18) | rot(-43, 0, 0) | move(0, 0.39, 1.45) | mat("rubber", color=(0.14, 0.15, 0.15), metallic=0.0, roughness=0.78)
+
+absorber_tubes = inst(_core, at=[(x, 0, 0) for x in _xs], group="heater/absorbers")
+glass_tubes = inst(_glass_env, at=[(x, 0, 0) for x in _xs], group="heater/glass_tubes")
+collars = inst(_collar, at=[(x, 0, 0) for x in _xs], group="heater/collars")

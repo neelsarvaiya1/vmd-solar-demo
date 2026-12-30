@@ -1,0 +1,55 @@
+# VMD Solar Energy — Residential & Commercial Rooftop Solar System
+# Architectural terrace slab with parapet edge, raised ballast rails, 6 tilted PV modules (2x3),
+# inverter unit, AC/DC isolator boxes, and neatly routed conduit.
+# Z-up, units in meters, grounded at Z = 0
+
+# Modern concrete terrace slab base
+slab = box(4.8, 3.8, 0.24) | bevel("top_rim", 0.018, 2) | align_z0(0.0) | mat("terrace", color=(0.86, 0.85, 0.80), metallic=0.0, roughness=0.88) | group("rooftop/slab")
+
+# Architectural rear & side low parapet walls (cream plastered masonry)
+parapet_back = box(4.8, 0.22, 0.72) | bevel("top_rim", 0.015, 2) | move(0, 1.79, 0.60) | mat("wall_cream", color=(0.94, 0.93, 0.89), metallic=0.0, roughness=0.82) | group("rooftop/parapet")
+parapet_cap = box(4.86, 0.28, 0.055) | bevel("top_rim", 0.01, 1) | move(0, 1.79, 0.985) | mat("dark_steel", color=(0.24, 0.28, 0.26), metallic=0.65, roughness=0.42) | group("rooftop/parapet_cap")
+
+# Raised ballast mounting rails (4 rails along X for 2 rows)
+_rail = box(3.95, 0.05, 0.045) | bevel("sharp", 0.004, 1) | mat("alu_frame", color=(0.80, 0.83, 0.85), metallic=0.90, roughness=0.28)
+rails = inst(_rail, at=[(0, -1.18, 0.265), (0, -0.46, 0.265), (0, 0.22, 0.265), (0, 0.94, 0.265)], group="rooftop/rails")
+
+# Low-profile tilt legs (2 rows of 3 panels = 6 modules)
+tilt = 16
+_leg_f = box(0.05, 0.05, 0.16) | mat("galv_steel", color=(0.68, 0.72, 0.74), metallic=0.85, roughness=0.36)
+_leg_b = box(0.05, 0.05, 0.44) | mat("galv_steel", color=(0.68, 0.72, 0.74), metallic=0.85, roughness=0.36)
+
+leg_xs = [-1.52, 0.0, 1.52]
+legs_front = inst(_leg_f, at=[(x, -1.18, 0.355) for x in leg_xs] + [(x, 0.22, 0.355) for x in leg_xs], group="rooftop/legs")
+legs_back = inst(_leg_b, at=[(x, -0.46, 0.495) for x in leg_xs] + [(x, 0.94, 0.495) for x in leg_xs], group="rooftop/legs")
+
+# PV module geometry (landscape oriented for neat rooftop aesthetic)
+pw = 1.24
+pl = 1.02
+_m_frame = box(pw, pl, 0.036) | bevel("top_rim", 0.005, 1) | cut(box(pw - 0.06, pl - 0.06, 0.042), at=(0, 0, 0.01)) | mat("alu_frame", color=(0.82, 0.84, 0.86), metallic=0.90, roughness=0.26)
+_m_glass = box(pw - 0.058, pl - 0.058, 0.014) | move(0, 0, 0.008) | mat("pv_glass", color=(0.04, 0.11, 0.24), metallic=0.35, roughness=0.12)
+
+_m_frame_t = _m_frame | rot(tilt, 0, 0)
+_m_glass_t = _m_glass | rot(tilt, 0, 0)
+
+mod_positions = [(-1.30, -0.82, 0.56), (0.0, -0.82, 0.56), (1.30, -0.82, 0.56), (-1.30, 0.58, 0.56), (0.0, 0.58, 0.56), (1.30, 0.58, 0.56)]
+pv_frames = inst(_m_frame_t, at=mod_positions, group="rooftop/frames")
+pv_glasses = inst(_m_glass_t, at=mod_positions, group="rooftop/pv_glass")
+
+# Subtle cross busbars across each module
+_gv = box(0.005, pl - 0.065, 0.004) | move(0, 0, 0.016) | mat("pv_busbar", color=(0.78, 0.82, 0.87), metallic=0.95, roughness=0.22)
+_gh = box(pw - 0.065, 0.005, 0.004) | move(0, 0, 0.016) | mat("pv_busbar", color=(0.78, 0.82, 0.87), metallic=0.95, roughness=0.22)
+_g_merged = union([(_gv | move(-0.42 + i * 0.21, 0, 0)) for i in range(5)] + [(_gh | move(0, -0.32 + j * 0.16, 0)) for j in range(5)]) | rot(tilt, 0, 0)
+pv_grids = inst(_g_merged, at=mod_positions, group="rooftop/cell_grid")
+
+# Wall-mounted hybrid string inverter on front face of parapet wall
+inverter = box(0.42, 0.14, 0.52) | bevel("sharp", 0.018, 2) | move(1.58, 1.60, 0.62) | mat("ctrl_white", color=(0.95, 0.96, 0.94), metallic=0.18, roughness=0.28) | group("rooftop/inverter")
+inv_accent = box(0.422, 0.03, 0.08) | move(1.58, 1.54, 0.78) | mat("brand_green", color=(0.10, 0.50, 0.23), metallic=0.30, roughness=0.32) | group("rooftop/inverter_accent")
+inv_screen = box(0.16, 0.016, 0.08) | move(1.58, 1.525, 0.64) | mat("ctrl_screen", color=(0.06, 0.20, 0.14), metallic=0.15, roughness=0.18, emissive=(0.05, 0.42, 0.20)) | group("rooftop/inverter_screen")
+
+# DC isolator & AC distribution boxes next to inverter
+dc_box = box(0.18, 0.10, 0.24) | bevel("sharp", 0.008, 1) | move(1.16, 1.62, 0.54) | mat("dark_steel", color=(0.24, 0.28, 0.26), metallic=0.72, roughness=0.38) | group("rooftop/dc_box")
+dc_dial = cyl(0.025, 0.028, segs=14, axis="y") | move(1.16, 1.56, 0.54) | mat("accent_sun", color=(0.95, 0.70, 0.02), metallic=0.28, roughness=0.32) | group("rooftop/dc_dial")
+
+# Conduit pipe connecting back row into DC box and inverter
+conduit = tube([(1.30, 0.98, 0.30), (1.30, 1.48, 0.30), (1.16, 1.48, 0.30), (1.16, 1.60, 0.42)], 0.018) | mat("dark_steel", color=(0.22, 0.26, 0.25), metallic=0.80, roughness=0.36) | group("rooftop/conduit")

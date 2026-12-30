@@ -1,0 +1,46 @@
+# VMD Solar Energy — All-in-One Solar Street Light
+# Concrete pedestal, bolted base flange, tapered pole, cantilevered arm,
+# tilted monocrystalline top PV panel, sleek aluminum LED luminaire with warm glow strip.
+# Z-up, units in meters, grounded at Z = 0
+
+# Octagonal concrete base pedestal
+base_pedestal = cyl(0.24, 0.28, segs=8) | bevel("top_rim", 0.02, 2) | align_z0(0.0) | mat("concrete", color=(0.67, 0.66, 0.62), metallic=0.0, roughness=0.92) | group("light/pedestal")
+
+# Heavy bolted steel anchor flange
+flange = box(0.30, 0.30, 0.026) | bevel("top_rim", 0.005, 1) | move(0, 0, 0.293) | mat("dark_steel", color=(0.18, 0.21, 0.20), metallic=0.88, roughness=0.35) | group("light/flange")
+_bolt = cyl(0.014, 0.032, segs=6) | mat("stainless", color=(0.86, 0.88, 0.90), metallic=0.95, roughness=0.22)
+anchor_bolts = inst(_bolt, at=[(-0.11, -0.11, 0.32), (0.11, -0.11, 0.32), (-0.11, 0.11, 0.32), (0.11, 0.11, 0.32)], group="light/bolts")
+
+# Tapered tubular steel pole (height 4.1m)
+pole = cone(0.072, 0.042, 3.85, segs=24) | move(0, 0, 0.306 + 3.85 / 2) | mat("pole_slate", color=(0.24, 0.28, 0.27), metallic=0.84, roughness=0.36) | group("light/pole")
+
+# Subtle green collar accent band near mid-lower pole
+collar_band = cone(0.068, 0.064, 0.22, segs=24) | move(0, 0, 1.35) | mat("brand_green", color=(0.10, 0.50, 0.23), metallic=0.45, roughness=0.32) | group("light/collar")
+
+# Pole access service door plate near base
+service_door = box(0.08, 0.02, 0.28) | bevel("sharp", 0.005, 1) | move(0, -0.065, 0.85) | mat("dark_steel", color=(0.16, 0.19, 0.18), metallic=0.82, roughness=0.38) | group("light/door")
+
+# Top mounting yoke & tilted solar PV module (angled gently for sun capture)
+pv_mast = cyl(0.032, 0.36, segs=18) | move(0, 0, 4.25) | mat("dark_steel", color=(0.20, 0.24, 0.23), metallic=0.86, roughness=0.36) | group("light/pv_mast")
+pv_pivot = box(0.14, 0.12, 0.08) | bevel("sharp", 0.008, 1) | move(0, 0, 4.44) | mat("dark_steel", color=(0.20, 0.24, 0.23), metallic=0.86, roughness=0.36) | group("light/pv_pivot")
+
+_pv_frame = box(1.12, 0.68, 0.036) | bevel("top_rim", 0.005, 1) | cut(box(1.06, 0.62, 0.04), at=(0, 0, 0.012)) | mat("alu_frame", color=(0.82, 0.84, 0.86), metallic=0.90, roughness=0.26)
+_pv_glass = box(1.062, 0.622, 0.014) | move(0, 0, 0.009) | mat("pv_glass", color=(0.04, 0.11, 0.24), metallic=0.35, roughness=0.12)
+pv_frame = _pv_frame | rot(18, 0, 0) | move(0, 0.04, 4.50) | group("light/pv_panel")
+pv_glass = _pv_glass | rot(18, 0, 0) | move(0, 0.04, 4.50) | group("light/pv_glass")
+
+# Sweeping cantilevered arm extending toward -Y
+arm = tube([(0, 0, 3.65), (0, -0.34, 3.84), (0, -0.82, 3.92)], 0.030) | mat("pole_slate", color=(0.24, 0.28, 0.27), metallic=0.84, roughness=0.36) | group("light/arm")
+
+# Sleek die-cast aluminum LED luminaire head
+lum_body = box(0.28, 0.60, 0.085) | bevel("top_rim", 0.018, 2) | move(0, -1.04, 3.92) | mat("lum_alu", color=(0.30, 0.34, 0.33), metallic=0.86, roughness=0.30) | group("light/luminaire")
+
+# Subtle top cooling fin ribs on luminaire
+_fin = box(0.22, 0.36, 0.018) | bevel("top_rim", 0.004, 1) | mat("dark_steel", color=(0.22, 0.25, 0.24), metallic=0.88, roughness=0.32)
+lum_fins = inst(_fin, at=[(0, -0.96, 3.972), (0, -1.04, 3.972)], group="light/lum_fins")
+
+# Battery pack housing tucked neatly under solar panel
+bat_box = box(0.32, 0.24, 0.075) | bevel("sharp", 0.008, 1) | move(0, 0.02, 4.38) | mat("brand_sun", color=(0.95, 0.70, 0.02), metallic=0.32, roughness=0.34) | group("light/battery")
+
+# Recessed LED warm optical array facing straight down
+led_lens = box(0.20, 0.44, 0.016) | bevel("bottom_rim", 0.004, 1) | move(0, -1.04, 3.875) | mat("led_warm", color=(1.0, 0.94, 0.72), metallic=0.05, roughness=0.12, emissive=(1.0, 0.85, 0.42)) | group("light/led_lens")
