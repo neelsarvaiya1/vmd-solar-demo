@@ -157,15 +157,15 @@ function renderCatalogueShell() {
     article.dataset.productId = prod.id;
     article.innerHTML = `
       <div class="product-visual">
-        <span class="product-tag" data-i18n="${prod.tagKey}">${t(prod.tagKey)}</span>
-        <img data-studio-model="${prod.modelPath}" data-studio-id="${prod.id}" alt="${t(prod.titleKey)}" style="width:100%;height:100%;object-fit:contain;padding:12px;" />
+        <img data-studio-model="${prod.modelPath}" data-studio-id="${prod.id}" alt="${t(prod.titleKey)}" />
       </div>
       <div class="product-body">
+        <span class="product-tag" data-i18n="${prod.tagKey}">${t(prod.tagKey)}</span>
         <h3 data-i18n="${prod.titleKey}">${t(prod.titleKey)}</h3>
         <p data-i18n="${prod.lineKey}">${t(prod.lineKey)}</p>
         <div class="product-spec" data-i18n="${prod.specKey}">${t(prod.specKey)}</div>
         <a href="${buildWhatsAppUrl(t('wa.product', { product: prod.waName }))}"
-           class="btn ${prod.layout === 'featured' ? 'btn-sun' : 'btn-green'}"
+           class="btn ${prod.layout === 'featured' ? 'btn-sun' : 'btn-dark'}"
            target="_blank" rel="noopener noreferrer"
            data-wa-product="${prod.waName}"
            data-i18n="products.enquire">${t('products.enquire')}</a>
@@ -208,14 +208,13 @@ async function hydrateStudioVisuals() {
   const studio = createStudioRenderer(quality);
 
   const presetAngles = {
-    pv: { camYaw: 0.62, elev: 0.45, zoom: 1.48, floorColor: '#1d4c31' },
-    heater: { camYaw: -0.68, elev: 0.42, zoom: 1.55, floorColor: '#c8d2c6' },
-    rooftop: { camYaw: 0.56, elev: 0.58, zoom: 1.42, floorColor: '#cad3c8' },
-    street: { camYaw: 0.95, elev: 0.25, zoom: 1.45, floorColor: '#c8d2c6' },
-    submersible: { camYaw: 0.65, elev: 0.22, zoom: 1.55, floorColor: '#c8d2c6' }
+    pv: { bg: '#0D1510', camYaw: 0.62, elev: 0.42, zoom: 1.46, shadowOpacity: 0.9 },
+    heater: { camYaw: -0.68, elev: 0.38, zoom: 1.54, shadowOpacity: 0.85 },
+    rooftop: { camYaw: 0.56, elev: 0.54, zoom: 1.44, shadowOpacity: 0.85 },
+    street: { camYaw: 0.95, elev: 0.24, zoom: 1.46, shadowOpacity: 0.8 },
+    submersible: { camYaw: 0.65, elev: 0.2, zoom: 1.55, shadowOpacity: 0.75 }
   };
 
-  // Lazy hydrate catalogue cards when near viewport
   const catImgs = document.querySelectorAll('img[data-studio-model]');
   for (const img of catImgs) {
     const url = img.dataset.studioModel;
@@ -228,13 +227,12 @@ async function hydrateStudioVisuals() {
     }
   }
 
-  // Hydrate gallery concept renders from real 3D GLB assets
   const galConfig = {
-    field: { bg: '#203828', camYaw: 0.72, elev: 0.48, zoom: 1.5, floorColor: '#36543d' },
-    array: { bg: '#1e3547', camYaw: -0.65, elev: 0.44, zoom: 1.48, floorColor: '#2c4134' },
-    rooftop: { bg: '#273831', camYaw: 0.6, elev: 0.56, zoom: 1.45, floorColor: '#38463e' },
-    heater: { bg: '#243129', camYaw: 0.7, elev: 0.36, zoom: 1.52, floorColor: '#334239' },
-    street: { bg: '#19262c', camYaw: 1.05, elev: 0.22, zoom: 1.45, floorColor: '#283630' }
+    field: { bg: '#0D1510', camYaw: 0.72, elev: 0.44, zoom: 1.48 },
+    array: { bg: '#101B15', camYaw: -0.65, elev: 0.42, zoom: 1.48 },
+    rooftop: { bg: '#141D18', camYaw: 0.6, elev: 0.52, zoom: 1.44 },
+    heater: { bg: '#0F1813', camYaw: 0.7, elev: 0.34, zoom: 1.52 },
+    street: { bg: '#0C1410', camYaw: 1.05, elev: 0.2, zoom: 1.45 }
   };
 
   const galImgs = document.querySelectorAll('img[data-gallery-model]');
@@ -302,8 +300,12 @@ function wireNavigation() {
   const toggle = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
 
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
   const onScroll = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 40);
+    if (window.scrollY < 180) {
+      navLinks.forEach((a) => a.classList.remove('is-active'));
+    }
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -322,7 +324,6 @@ function wireNavigation() {
   });
 
   // Active nav indicator
-  const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
   const sections = navLinks
     .map((a) => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);
