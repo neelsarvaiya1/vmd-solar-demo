@@ -57,3 +57,30 @@ export function getQualityProfile() {
     reduced
   };
 }
+
+export function getHeroAutoLoadDecision(quality, hasWebGL) {
+  if (!hasWebGL) {
+    return { autoLoad: false, reason: 'no-webgl' };
+  }
+
+  const conn = typeof navigator !== 'undefined'
+    ? (navigator.connection || navigator.mozConnection || navigator.webkitConnection)
+    : null;
+
+  if (conn?.saveData === true) {
+    return { autoLoad: false, reason: 'save-data' };
+  }
+
+  if (conn?.effectiveType && (conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g')) {
+    return { autoLoad: false, reason: 'slow-network' };
+  }
+
+  const lowMem = typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
+  const lowCores = typeof navigator !== 'undefined' && typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+  if (lowMem || lowCores || (quality?.isMobile && quality?.tier === 'LOW' && !quality?.reduced)) {
+    return { autoLoad: false, reason: 'low-end' };
+  }
+
+  return { autoLoad: true, reason: 'ok' };
+}
+

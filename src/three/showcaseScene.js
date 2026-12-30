@@ -12,7 +12,7 @@ const VIEW_PRESETS = {
   pipe: { pos: [3.2, 1.75, 2.45], target: [1.85, 0.95, 0.35] }
 };
 
-export async function initShowcaseScene({ canvas, hotspotLayer, quality, initialPump, onHotspotSelect }) {
+export async function initShowcaseScene({ canvas, hotspotLayer, quality, initialPump, onHotspotSelect, t }) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: quality.antialias,
@@ -183,7 +183,8 @@ export async function initShowcaseScene({ canvas, hotspotLayer, quality, initial
     btn.className = 'hotspot-dot';
     btn.textContent = String(index + 1);
     btn.dataset.hotspotId = hs.id;
-    btn.setAttribute('aria-label', hs.id);
+    btn.setAttribute('data-i18n-aria', hs.titleKey);
+    btn.setAttribute('aria-label', t ? t(hs.titleKey) : hs.titleKey);
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       hotspotBtns.forEach((b) => b.btn.classList.toggle('is-active', b.btn === btn));

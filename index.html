@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0D1510" />
   <title>VMD સોલર એનર્જી | હિંમતનગર, ગુજરાત — 3D સોલર અનુભવ (ડેમો)</title>
-  <meta name="description" content="VMD Solar Energy — હિંમતનગર, ગુજરાતમાં ખેડૂતો અને ઘરો માટે આધુનિક સોલર પંપ, રૂફટોપ સોલર, વોટર હીટર અને સ્ટ્રીટ લાઇટ. ઇન્ટરેક્ટિવ 3D ક્લાયન્ટ ડેમો." />
+  <meta name="description" content="VMD સોલર એનર્જી — હિંમતનગર, ગુજરાતમાં ખેડૂતો અને ઘરો માટે આધુનિક સોલર પંપ, રૂફટોપ સોલર, વોટર હીટર અને સ્ટ્રીટ લાઇટ. ઇન્ટરેક્ટિવ 3D ક્લાયન્ટ ડેમો." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='4' fill='%230D1510'/%3E%3Ccircle cx='18' cy='15' r='5.5' fill='%23F5B400'/%3E%3Crect x='6' y='24' width='24' height='2.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,9 +34,10 @@
       <nav class="site-nav" id="site-nav" data-i18n-aria="nav.aria" aria-label="મુખ્ય નેવિગેશન">
         <a href="#story" data-i18n="nav.story">સૂર્યથી પાણી</a>
         <a href="#showcase" data-i18n="nav.showcase">3D પંપ</a>
+        <a href="#subsidy" data-i18n="nav.subsidy">સબસિડી</a>
         <a href="#finder" data-i18n="nav.finder">યોગ્ય પંપ</a>
         <a href="#products" data-i18n="nav.products">સોલ્યુશન્સ</a>
-        <a href="#gallery" data-i18n="nav.gallery">ગેલેરી</a>
+        <a href="#faq" data-i18n="nav.faq">પ્રશ્નો</a>
         <a href="#service" data-i18n="nav.service">સર્વિસ</a>
       </nav>
 
@@ -45,7 +46,7 @@
           <button type="button" data-lang-btn="gu" aria-pressed="true" class="is-active">ગુજરાતી</button>
           <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
         </div>
-        <a href="#" id="header-wa-btn" class="btn btn-sun btn-sm header-wa" target="_blank" rel="noopener noreferrer">
+        <a href="https://wa.me/910000000000" id="header-wa-btn" class="btn btn-sun btn-sm header-wa" target="_blank" rel="noopener noreferrer">
           <span data-i18n="nav.wa">WhatsApp</span>
         </a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav.menuAria" aria-label="મેનુ ખોલો">
@@ -57,56 +58,59 @@
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" hidden>
-    <nav class="mobile-nav" aria-label="Mobile menu">
+    <nav class="mobile-nav" data-i18n-aria="nav.mobileAria" aria-label="મોબાઇલ મેનુ">
       <a href="#story" data-i18n="nav.story">સૂર્યથી પાણી</a>
       <a href="#showcase" data-i18n="nav.showcase">3D પંપ</a>
+      <a href="#subsidy" data-i18n="nav.subsidy">સબસિડી</a>
       <a href="#finder" data-i18n="nav.finder">યોગ્ય પંપ</a>
       <a href="#products" data-i18n="nav.products">સોલ્યુશન્સ</a>
       <a href="#gallery" data-i18n="nav.gallery">ગેલેરી</a>
+      <a href="#faq" data-i18n="nav.faq">પ્રશ્નો</a>
       <a href="#service" data-i18n="nav.service">સર્વિસ</a>
-      <a href="#contact" id="drawer-wa-btn" class="btn btn-sun btn-block" data-i18n="hero.cta.wa">WhatsApp પર પૂછો</a>
+      <a href="https://wa.me/910000000000" id="drawer-wa-btn" class="btn btn-sun btn-block" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta.wa">WhatsApp પર પૂછો</a>
     </nav>
   </div>
 
   <main id="main-content">
-    <!-- SECTION 1: FULL-BLEED CINEMATIC 3D HERO + SCROLL STORY -->
+    <!-- SECTION 1: FULL-BLEED CINEMATIC 3D HERO + POSTER FALLBACK + SCROLL STORY -->
     <section class="cinema-track" id="hero">
       <div class="cinema-stage" id="cinema-stage">
+        <img
+          id="hero-poster"
+          class="hero-poster"
+          src="./images/hero-poster.jpg"
+          alt="ઇન્ટરેક્ટિવ 3D સોલર ખેતર, પેનલ અને વહેતા પાણીનું દૃશ્ય"
+          data-i18n-alt="hero.canvasLabel"
+          width="1600"
+          height="900"
+          decoding="async"
+          fetchpriority="high"
+        />
         <canvas id="hero-canvas" role="img" data-i18n-aria="hero.canvasLabel" aria-label="ઇન્ટરેક્ટિવ 3D સોલર ખેતર, પેનલ અને વહેતા પાણીનું દૃશ્ય"></canvas>
         <div class="cinema-scrim" aria-hidden="true"></div>
 
-        <!-- Non-WebGL Graceful Fallback -->
-        <div class="webgl-fallback" id="webgl-fallback" hidden>
-          <div class="fallback-card">
-            <h2 data-i18n="hero.webglFallbackTitle">3D દૃશ્ય આ ઉપકરણ પર ઉપલબ્ધ નથી</h2>
-            <p data-i18n="hero.webglFallbackText">ચિંતા કરશો નહીં — તમે અમારા તમામ સોલર પંપ, ફાઇન્ડર અને વિગતો નીચે સરળતાથી જોઈ શકો છો.</p>
-          </div>
-        </div>
-
-        <!-- Clean Architectural Hero Overlay -->
+        <!-- Clean Architectural Hero Overlay (Always readable over live 3D OR poster) -->
         <div class="hero-overlay" id="hero-overlay">
           <div class="hero-copy-wrap">
             <h1 class="hero-title" data-i18n="hero.title">સૂર્યશક્તિથી સમૃદ્ધ ખેતર, ઉજ્જવળ આવતીકાલ</h1>
             <p class="hero-subtitle" data-i18n="hero.subtitle">ખેતી માટે આધુનિક સોલર પંપ અને વિશ્વસનીય સોલર સોલ્યુશન્સ.</p>
             <div class="hero-ctas">
               <a href="#showcase" class="btn btn-sun btn-lg" data-i18n="hero.cta.primary">સોલર પંપ જુઓ</a>
-              <a href="#" id="hero-wa-btn" class="btn btn-ghost-light btn-lg" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/910000000000" id="hero-wa-btn" class="btn btn-ghost-light btn-lg" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="hero.cta.wa">WhatsApp પર પૂછો</span>
                 <span aria-hidden="true">↗</span>
               </a>
+              <button type="button" id="launch-3d-btn" class="btn btn-outline-light btn-lg" hidden data-i18n="hero.launch3d">3D દૃશ્ય ખોલો</button>
             </div>
+            <p class="hero-status-note" id="hero-status-note" role="status" hidden></p>
           </div>
 
           <div class="hero-bottom-bar">
-            <a href="#story" class="scroll-cue">
+            <a href="#story" class="scroll-cue" id="hero-scroll-cue">
               <span class="scroll-line" aria-hidden="true"></span>
               <span data-i18n="hero.scrollHint">સ્ક્રોલ કરો અને સૂર્યથી પાણીની સફર જુઓ</span>
             </a>
-            <div class="hero-meta-mono">
-              <span data-i18n="hero.demoNote">DEMO // 910000000000</span>
-              <span class="sep">·</span>
-              <span><span data-i18n="quality.label">3D ગુણવત્તા</span>: <strong id="quality-tier-label">AUTO</strong></span>
-            </div>
+            <div class="hero-demo-note" data-i18n="hero.demoNote">ક્લાયન્ટ ડેમો • નંબર અને વિગતો ઉદાહરણ માટે છે (910000000000)</div>
           </div>
         </div>
 
@@ -145,11 +149,11 @@
 
         <div class="showcase-grid">
           <div class="showcase-viewport" id="showcase-viewport">
-            <canvas id="showcase-canvas" aria-label="Interactive 3D Solar Pump Assembly"></canvas>
+            <canvas id="showcase-canvas" data-i18n-aria="showcase.canvasAria" aria-label="ઇન્ટરેક્ટિવ 3D સોલર પંપ એસેમ્બલી"></canvas>
             <div class="hotspot-layer" id="hotspot-layer"></div>
 
             <div class="hotspot-popover" id="hotspot-popover" hidden>
-              <button type="button" class="popover-close" id="hotspot-close" aria-label="Close">×</button>
+              <button type="button" class="popover-close" id="hotspot-close" data-i18n-aria="showcase.closeAria" aria-label="બંધ કરો">×</button>
               <h3 id="hotspot-title"></h3>
               <p id="hotspot-desc"></p>
             </div>
@@ -157,13 +161,13 @@
             <div class="viewport-top">
               <span class="drag-hint" data-i18n="showcase.dragHint">ફેરવવા ખેંચો • ઝૂમ કરો • હોટસ્પોટ દબાવો</span>
               <div class="viewport-top-actions">
-                <button type="button" class="ctrl-btn" id="showcase-zoom-out" aria-label="Zoom out">−</button>
-                <button type="button" class="ctrl-btn" id="showcase-zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" class="ctrl-btn" id="showcase-zoom-out" data-i18n-aria="showcase.zoomOutAria" aria-label="ઝૂમ આઉટ">−</button>
+                <button type="button" class="ctrl-btn" id="showcase-zoom-in" data-i18n-aria="showcase.zoomInAria" aria-label="ઝૂમ ઇન">+</button>
                 <button type="button" class="ctrl-btn ctrl-text" id="showcase-reset" data-i18n="showcase.reset">કેમેરા રીસેટ</button>
               </div>
             </div>
 
-            <div class="viewport-views" role="group" aria-label="Camera views">
+            <div class="viewport-views" role="group" data-i18n-aria="showcase.viewsAria" aria-label="કેમેરા દૃશ્યો">
               <button type="button" class="ctrl-btn ctrl-text is-active" data-cam-view="hero" data-i18n="showcase.view.hero">સંપૂર્ણ દૃશ્ય</button>
               <button type="button" class="ctrl-btn ctrl-text" data-cam-view="panels" data-i18n="showcase.view.panels">પેનલ</button>
               <button type="button" class="ctrl-btn ctrl-text" data-cam-view="pump" data-i18n="showcase.view.pump">પંપ યુનિટ</button>
@@ -175,12 +179,12 @@
             <div class="panel-top-row">
               <span class="mono-label" data-i18n="showcase.selectLabel">નમૂના મોડેલ પસંદ કરો</span>
             </div>
-            <div class="model-selector" id="model-selector" role="tablist" aria-label="Sample pump models"></div>
+            <div class="model-selector" id="model-selector" role="tablist" data-i18n-aria="showcase.modelsAria" aria-label="નમૂના પંપ મોડેલ"></div>
 
             <div class="selected-pump-details" id="selected-pump-details">
               <div class="selected-pump-head">
-                <h3 id="sel-pump-name">Sample Pump B</h3>
-                <span class="mono-spec" id="sel-pump-watts">XX W (Sample)</span>
+                <h3 id="sel-pump-name">નમૂના પંપ B</h3>
+                <span class="mono-spec" id="sel-pump-watts">સર્વે મુજબ (ડેમો)</span>
               </div>
               <p class="selected-pump-benefit" id="sel-pump-benefit"></p>
 
@@ -195,11 +199,11 @@
                 </div>
                 <div>
                   <dt data-i18n="showcase.specWater">ડેમો પ્રવાહ</dt>
-                  <dd id="sel-pump-flow">1.00× (demo)</dd>
+                  <dd id="sel-pump-flow">1.00× (ડેમો)</dd>
                 </div>
               </dl>
 
-              <a href="#" id="sel-pump-wa" class="btn btn-dark btn-block btn-lg" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/910000000000" id="sel-pump-wa" class="btn btn-dark btn-block btn-lg" target="_blank" rel="noopener noreferrer">
                 <span id="sel-pump-wa-text">WhatsApp પર પૂછો</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -210,12 +214,122 @@
       </div>
     </section>
 
-    <!-- SECTION 3: SMART PUMP FINDER (DARK ARCHITECTURAL BAND) -->
+    <!-- SECTION 3: GUJARAT ROOFTOP SOLAR SUBSIDY CALCULATOR (STUDIO BAND) -->
+    <section class="section subsidy-section" id="subsidy">
+      <div class="container">
+        <div class="editorial-head">
+          <h2 class="section-title" data-i18n="subsidy.title">ગુજરાત રૂફટોપ સોલર સબસિડી કેલ્ક્યુલેટર</h2>
+          <p class="section-lede" data-i18n="subsidy.lede">22 ઓક્ટોબર 2026 ના ગુજરાત GR અને PM સૂર્ય ઘર યોજનાની ચકાસાયેલી ડિસેમ્બર 2026 માહિતી મુજબ અંદાજિત ગણતરી.</p>
+        </div>
+
+        <div class="subsidy-grid">
+          <div class="subsidy-controls">
+            <fieldset class="field-group field-group-light">
+              <legend data-i18n="subsidy.catLegend">લાભાર્થી શ્રેણી</legend>
+              <div class="seg-grid seg-grid-2">
+                <label class="seg-option seg-option-light">
+                  <input type="radio" name="sub-cat" value="general" checked />
+                  <span data-i18n="subsidy.cat.general">જનરલ શ્રેણી (10% ફાળો)</span>
+                </label>
+                <label class="seg-option seg-option-light">
+                  <input type="radio" name="sub-cat" value="scst" />
+                  <span data-i18n="subsidy.cat.scst">SC / ST શ્રેણી (5% ફાળો)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group field-group-light">
+              <legend data-i18n="subsidy.sizeLegend">સિસ્ટમની ક્ષમતા પસંદ કરો</legend>
+              <div class="seg-grid seg-grid-sizes">
+                <label class="seg-option seg-option-light">
+                  <input type="radio" name="sub-size" value="1" />
+                  <span>1 kW</span>
+                </label>
+                <label class="seg-option seg-option-light">
+                  <input type="radio" name="sub-size" value="2" checked />
+                  <span>2 kW</span>
+                </label>
+                <label class="seg-option seg-option-light">
+                  <input type="radio" name="sub-size" value="2.18" />
+                  <span>2.18 kWp</span>
+                </label>
+                <label class="seg-option seg-option-light">
+                  <input type="radio" name="sub-size" value="3" />
+                  <span>3 kW</span>
+                </label>
+                <label class="seg-option seg-option-light">
+                  <input type="radio" name="sub-size" value="4" />
+                  <span>4 kW</span>
+                </label>
+                <label class="seg-option seg-option-light">
+                  <input type="radio" name="sub-size" value="5" />
+                  <span>5 kW</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="subsidy-ledger" aria-live="polite">
+            <div class="subsidy-pay-row">
+              <div>
+                <span class="mono-label" data-i18n="subsidy.youPay">તમારે ચૂકવવાની અંદાજિત રકમ</span>
+                <strong class="subsidy-net-cost" id="sub-net-cost">₹10,720</strong>
+              </div>
+              <span class="subsidy-share-tag" id="sub-share-tag">બેન્ચમાર્કના ~10%</span>
+            </div>
+
+            <dl class="spec-list subsidy-specs">
+              <div>
+                <dt data-i18n="subsidy.benchmarkLabel">બેન્ચમાર્ક કિંમત (અંદાજ)</dt>
+                <dd id="sub-benchmark">₹1,07,200</dd>
+              </div>
+              <div>
+                <dt data-i18n="subsidy.centralLabel">કેન્દ્ર PM સૂર્ય ઘર સબસિડી</dt>
+                <dd id="sub-central">₹60,000</dd>
+              </div>
+              <div>
+                <dt data-i18n="subsidy.stateLabel">ગુજરાત રાજ્ય ટોપ-અપ</dt>
+                <dd id="sub-state-topup">₹36,480</dd>
+              </div>
+            </dl>
+
+            <div class="subsidy-callout-note" id="sub-special-note" hidden></div>
+
+            <a href="https://wa.me/910000000000" id="sub-wa-btn" class="btn btn-dark btn-block btn-lg" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="subsidy.waCta">આ ક્ષમતા માટે WhatsApp પર પૂછો</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="subsidy-notices">
+          <div class="eligibility-block">
+            <h3 data-i18n="subsidy.eligTitle">પાત્રતાની મુખ્ય શરતો (ગુજરાત GR)</h3>
+            <ul class="check-list">
+              <li data-i18n="subsidy.elig1">ઘરેલું (રેસિડેન્શિયલ) ગ્રીડ-કનેક્ટેડ વીજ મીટર (UGVCL / રાજ્ય DISCOM) હોવું જરૂરી.</li>
+              <li data-i18n="subsidy.elig2">સિસ્ટમ 22 ઓક્ટોબર 2026 ના રોજ અથવા તે પછી કમિશન થયેલી હોવી જોઈએ.</li>
+              <li data-i18n="subsidy.elig3">કુલ DC ક્ષમતા 2.18 kWp કે તેથી ઓછી હોવી જોઈએ (જૂની પેનલ સહિત).</li>
+              <li data-i18n="subsidy.elig4">3 વર્ષ સુધી સિસ્ટમ વિસ્તરણ પર લોક-ઇન સમયગાળો લાગુ પડે છે.</li>
+              <li data-i18n="subsidy.elig5">માત્ર DCR / ALMM ભારતમાં બનેલા મોડ્યુલ્સ ફરજિયાત છે.</li>
+              <li data-i18n="subsidy.elig6">DBT સહાય સીધી UGVCL / DISCOM મારફતે મળે છે (અલગ રાજ્ય પોર્ટલની જરૂર નથી).</li>
+            </ul>
+          </div>
+
+          <aside class="portal-notice" role="note">
+            <h3 data-i18n="subsidy.portalTitle">મહત્વપૂર્ણ પોર્ટલ અપડેટ (ડિસેમ્બર 2026)</h3>
+            <p data-i18n="subsidy.portalText">1 કરોડના લક્ષ્યાંકને કારણે 10 ડિસેમ્બર 2026 થી pmsuryaghar.gov.in પર નવી નોંધણી હંગામી ધોરણે અટકાવવામાં આવી હતી. અરજી કરતાં પહેલાં અધિકૃત પોર્ટલ પર હાલની સ્થિતિ જરૂર ચકાસો.</p>
+            <a href="https://pmsuryaghar.gov.in" class="inline-ext-link" target="_blank" rel="noopener noreferrer" data-i18n="subsidy.portalLink">pmsuryaghar.gov.in પર સ્થિતિ જુઓ ↗</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SMARTER PUMP FINDER + PM-KUSUM NOTICE (DARK BAND) -->
     <section class="section finder-section" id="finder">
       <div class="container">
         <div class="editorial-head editorial-head-dark">
           <h2 class="section-title section-title-light" data-i18n="finder.title">તમારા ખેતર માટે યોગ્ય પંપ શોધો.</h2>
-          <p class="section-lede section-lede-light" data-i18n="finder.lede">સરળ માહિતી પસંદ કરો અને નમૂના મોડેલમાંથી સૂચન જુઓ.</p>
+          <p class="section-lede section-lede-light" data-i18n="finder.lede">બોરવેલની ઊંડાણ (ફૂટમાં), વીજળીની ઉપલબ્ધતા, જમીન અને પાક પસંદ કરી વ્યવહારુ HP સૂચન જુઓ.</p>
         </div>
 
         <div class="finder-shell">
@@ -232,6 +346,25 @@
 
             <div class="finder-row">
               <label class="field field-dark">
+                <span data-i18n="finder.depthLabel">પાણીનું સ્તર / બોરવેલ ઊંડાણ (ફૂટમાં)</span>
+                <select name="depth" id="finder-depth">
+                  <option value="0-30" data-i18n="finder.depth.0-30">0–30 ફૂટ (છીછરું)</option>
+                  <option value="30-100" selected data-i18n="finder.depth.30-100">30–100 ફૂટ</option>
+                  <option value="100-200" data-i18n="finder.depth.100-200">100–200 ફૂટ</option>
+                  <option value="200-300+" data-i18n="finder.depth.200-300+">200–300+ ફૂટ (ઊંડું)</option>
+                </select>
+              </label>
+
+              <label class="field field-dark">
+                <span data-i18n="finder.gridLabel">હાલની ખેતી વીજળી લાઇન</span>
+                <select name="grid" id="finder-grid">
+                  <option value="none" selected data-i18n="finder.grid.none">વીજળી લાઇન નથી</option>
+                  <option value="night" data-i18n="finder.grid.night">રાત્રિ / અનિયમિત વીજળી</option>
+                  <option value="daytime" data-i18n="finder.grid.daytime">નિયમિત દિવસે વીજળી</option>
+                </select>
+              </label>
+
+              <label class="field field-dark">
                 <span data-i18n="finder.cropLabel">પાક</span>
                 <select name="crop" id="finder-crop">
                   <option value="cotton" data-i18n="finder.crop.cotton">કપાસ</option>
@@ -239,23 +372,6 @@
                   <option value="wheat" data-i18n="finder.crop.wheat">ઘઉં</option>
                   <option value="cumin" data-i18n="finder.crop.cumin">જીરું</option>
                   <option value="other" data-i18n="finder.crop.other">અન્ય</option>
-                </select>
-              </label>
-
-              <label class="field field-dark">
-                <span data-i18n="finder.depthLabel">પાણીની ઊંડાણ (વૈકલ્પિક સંદર્ભ)</span>
-                <select name="depth" id="finder-depth">
-                  <option value="shallow" data-i18n="finder.depth.shallow">ઓછી ઊંડાણ</option>
-                  <option value="mid" selected data-i18n="finder.depth.mid">મધ્યમ ઊંડાણ</option>
-                  <option value="deep" data-i18n="finder.depth.deep">વધુ ઊંડાણ</option>
-                </select>
-              </label>
-
-              <label class="field field-dark">
-                <span data-i18n="finder.waterLabel">પાણીની ઉપલબ્ધતા</span>
-                <select name="water" id="finder-water">
-                  <option value="good" data-i18n="finder.water.good">પૂરતું પાણી</option>
-                  <option value="seasonal" data-i18n="finder.water.seasonal">મોસમી પાણી</option>
                 </select>
               </label>
             </div>
@@ -268,30 +384,42 @@
               </div>
             </div>
             <div class="finder-result-copy">
-              <span class="mono-label mono-sun" data-i18n="finder.resultTag">ઉદાહરણરૂપ સૂચન</span>
-              <h3 id="finder-pump-title">Sample Pump B</h3>
+              <span class="mono-label mono-sun" data-i18n="finder.resultTag">અંદાજિત સૂચન</span>
+              <h3 id="finder-pump-title">નમૂના પંપ B</h3>
+              <div class="finder-hp-spec" id="finder-hp-spec">સૂચવેલ ક્ષમતા: 3–5 HP • સબમર્સિબલ પંપ</div>
               <p id="finder-pump-explain"></p>
-              <a href="#" id="finder-wa-btn" class="btn btn-sun btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="finder.waCta">WhatsApp પર આ મોડેલ પૂછો</a>
-              <p class="disclaimer-line" data-i18n="finder.disclaimer">આ ફક્ત ઉદાહરણરૂપ સૂચન છે. અંતિમ પંપ પસંદગી માટે પાણીની ઊંડાણ, બોરવેલની સ્થિતિ, પાણીની જરૂરિયાત અને સ્થળ પર ટેકનિકલ તપાસ જરૂરી છે.</p>
+              <p class="finder-grid-note" id="finder-grid-note"></p>
+              <div class="finder-warning" id="finder-power-warning" role="status" hidden>
+                <strong data-i18n="finder.daytimeWarnTitle">નાણાકીય વળતર અંગે પ્રામાણિક ચેતવણી</strong>
+                <p data-i18n="finder.daytimeWarnText">જો તમારા ખેતરમાં પહેલેથી નિયમિત દિવસે ખેતી માટે વીજળી ઉપલબ્ધ હોય, તો સોલર પંપનો ખર્ચ નાણાકીય રીતે વસૂલ થવો મુશ્કેલ છે. રોકાણ કરતાં પહેલાં વાસ્તવિક બચતની ફરી ચકાસણી કરો.</p>
+              </div>
+              <a href="https://wa.me/910000000000" id="finder-wa-btn" class="btn btn-sun btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="finder.waCta">WhatsApp પર આ સૂચન પૂછો</a>
+              <p class="disclaimer-line" data-i18n="finder.disclaimer">આ ફક્ત અંદાજિત સૂચન છે. અંતિમ HP અને પંપની પસંદગી માટે સ્થળ પર બોરવેલનું પાણી (yield), ડાયનેમિક હેડ અને પાઇપલાઇનની તપાસ જરૂરી છે.</p>
             </div>
           </div>
+
+          <aside class="kusum-notice" role="note">
+            <h3 data-i18n="kusum.title">PM-KUSUM સોલર પંપ સબસિડી સ્થિતિ (ડિસેમ્બર 2026)</h3>
+            <p data-i18n="kusum.body">PM-KUSUM ફેઝ-1 માટે નવી અરજીઓ 31 માર્ચ 2026 થી બંધ છે (ફક્ત અગાઉ મંજૂર થયેલા પ્રોજેક્ટ્સ 31 માર્ચ 2027 સુધી પૂર્ણ થાય છે). ડિસેમ્બર 2026 ના અંત સુધી PM-KUSUM 2.0 ને અંતિમ મંજૂરી મળી નથી. અમે કોઈપણ પંપ સબસિડી કે "90% સબસિડી"નું વચન આપતા નથી. કૃપા કરીને પૈસા લેતા એજન્ટોથી સાવચેત રહો અને ફક્ત અધિકૃત સરકારી પોર્ટલ પર જ માહિતી ચકાસો.</p>
+            <a href="https://pmkusum.mnre.gov.in" class="inline-ext-link inline-ext-light" target="_blank" rel="noopener noreferrer" data-i18n="kusum.link">pmkusum.mnre.gov.in પર ચકાસો ↗</a>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: ARCHITECTURAL PRODUCT LINEUP -->
+    <!-- SECTION 5: ARCHITECTURAL PRODUCT LINEUP -->
     <section class="section products-section" id="products">
       <div class="container">
         <div class="editorial-head">
           <h2 class="section-title" data-i18n="products.title">સોલર સોલ્યુશન્સની સંપૂર્ણ શ્રેણી</h2>
-          <p class="section-lede" data-i18n="products.lede">ખેતી, ઘર, દુકાન અને ગ્રામ્ય રસ્તાઓ માટે અલગ-અલગ 3D મોડેલ સાથેના નમૂના પ્રોડક્ટ્સ.</p>
+          <p class="section-lede" data-i18n="products.lede">ખેતી, ઘર, દુકાન અને ગ્રામ્ય રસ્તાઓ માટે 3D સ્ટુડિયો કોન્સેપ્ટ મોડેલ સાથેના નમૂના પ્રોડક્ટ્સ.</p>
         </div>
 
         <div class="catalogue-layout" id="catalogue-layout"></div>
       </div>
     </section>
 
-    <!-- SECTION 5: 3D HARDWARE CONCEPT INDEX -->
+    <!-- SECTION 6: 3D HARDWARE CONCEPT INDEX -->
     <section class="section gallery-section" id="gallery">
       <div class="container">
         <div class="editorial-head editorial-head-dark">
@@ -303,13 +431,13 @@
       </div>
     </section>
 
-    <!-- SECTION 6: COMPANY TRUST (HAIRLINE COLUMNS) -->
+    <!-- SECTION 7: COMPANY TRUST (HAIRLINE COLUMNS) -->
     <section class="section trust-section" id="about">
       <div class="container">
         <div class="trust-layout">
           <div class="trust-head">
-            <h2 class="section-title" data-i18n="trust.title">વર્ષ [Year] થી [District] ના ખેડૂતોની સેવામાં.</h2>
-            <p class="section-lede" data-i18n="trust.sub">Serving farmers in [District] since [Year].</p>
+            <h2 class="section-title" data-i18n="trust.title">હિંમતનગર, ગુજરાતના ખેડૂતો અને પરિવારો માટે સોલર ઉકેલ.</h2>
+            <p class="section-lede" data-i18n="trust.sub">આ ક્લાયન્ટ ડેમો છે — વાસ્તવિક વ્યવસાયની વિગતો ક્લાયન્ટની પુષ્ટિ પછી ઉમેરાશે.</p>
           </div>
           <div class="trust-pillars">
             <article class="trust-pillar">
@@ -329,37 +457,56 @@
       </div>
     </section>
 
-    <!-- SECTION 7: SERVICE CALLOUT (FLAT FULL-WIDTH BAND) -->
+    <!-- SECTION 8: BILINGUAL FAQ ACCORDION (STUDIO BAND) -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="editorial-head">
+          <h2 class="section-title" data-i18n="faq.title">સામાન્ય પ્રશ્નો (FAQ)</h2>
+          <p class="section-lede" data-i18n="faq.lede">સોલર પંપ, રૂફટોપ, જાળવણી અને વોરંટી વિશે ખેડૂતો અને ગ્રાહકોના મુખ્ય પ્રશ્નોના ટૂંકા, પ્રામાણિક જવાબ.</p>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: SERVICE CALLOUT (FLAT FULL-WIDTH BAND) -->
     <section class="service-section" id="service">
       <div class="container service-band">
         <div>
           <h2 class="section-title section-title-light" data-i18n="service.title">તમારો સોલર પંપ કામ નથી કરતો?</h2>
-          <p class="service-desc" data-i18n="service.desc">તમારી વિગતો અને સમસ્યા અમને જણાવો. આ ડેમો પ્રિવ્યૂ છે — કોઈ વાસ્તવિક ડેટા મોકલાતો નથી.</p>
+          <p class="service-desc" data-i18n="service.desc">તમારી વિગતો અને સમસ્યા ભરી WhatsApp સંદેશ તૈયાર કરો. આ ડેમો પ્રિવ્યૂ છે — કોઈ સર્વર પર ડેટા સાચવાતો નથી.</p>
         </div>
         <button type="button" class="btn btn-sun btn-lg" id="open-service-modal" data-i18n="service.cta">સર્વિસ વિનંતી ખોલો</button>
       </div>
     </section>
 
-    <!-- SECTION 8: ENQUIRY & WHATSAPP CONTACT -->
+    <!-- SECTION 10: ENQUIRY & WHATSAPP CONTACT -->
     <section class="section contact-section" id="contact">
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info">
             <h2 class="section-title" data-i18n="contact.title">WhatsApp પર સીધી વાત કરો</h2>
-            <p class="section-lede" data-i18n="contact.desc">હિંમતનગર, ગુજરાત. ડેમો ફોન નંબર: 910000000000. નીચેનું ફોર્મ ફક્ત સ્થાનિક ડેમો માટે છે.</p>
+            <p class="section-lede" data-i18n="contact.desc">હિંમતનગર, ગુજરાત. ડેમો ફોન નંબર: 910000000000. ફોર્મ ભર્યા પછી સીધો WhatsApp સંદેશ તૈયાર થશે.</p>
 
             <dl class="contact-meta">
               <div>
                 <dt data-i18n="contact.locationLabel">સ્થળ</dt>
-                <dd data-i18n="contact.locationVal">હિંમતનગર, ગુજરાત, ભારત ([Address placeholder])</dd>
+                <dd>
+                  <span data-i18n="contact.locationVal">હિંમતનગર, સાબરકાંઠા, ગુજરાત (ચોક્કસ સરનામું ડેમોમાં દર્શાવેલ નથી)</span>
+                  <a href="https://maps.google.com/?q=Himmatnagar,+Gujarat,+India" class="inline-map-link" target="_blank" rel="noopener noreferrer" data-i18n="contact.mapsLink">Google Maps પર જુઓ ↗</a>
+                </dd>
               </div>
               <div>
-                <dt data-i18n="contact.phoneLabel">ડેમો WhatsApp નંબર</dt>
+                <dt data-i18n="contact.hoursLabel">કામકાજનો સમય (ડેમો નમૂનો)</dt>
+                <dd data-i18n="contact.hoursVal">સોમ–શનિ, સવારે 9:30 થી સાંજે 7:00 — ડેમો</dd>
+              </div>
+              <div>
+                <dt data-i18n="contact.phoneLabel">ડેમો WhatsApp / કૉલ નંબર</dt>
                 <dd data-i18n="contact.phoneVal">+91 00000 00000 (ડેમો)</dd>
               </div>
             </dl>
 
-            <a href="#" id="contact-wa-btn" class="btn btn-dark btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="contact.waBtn">WhatsApp પર પૂછો (ડેમો)</a>
+            <a href="https://wa.me/910000000000" id="contact-wa-btn" class="btn btn-dark btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="contact.waBtn">WhatsApp પર પૂછો (ડેમો)</a>
           </div>
 
           <div class="contact-form-wrap">
@@ -386,15 +533,15 @@
                 <label class="field">
                   <span data-i18n="form.product">પ્રોડક્ટ પસંદ કરો</span>
                   <select name="product">
-                    <option value="Sample Pump A">Sample Pump A</option>
-                    <option value="Sample Pump B" selected>Sample Pump B</option>
-                    <option value="Sample Pump C">Sample Pump C</option>
-                    <option value="Sample Pump D">Sample Pump D</option>
-                    <option value="Solar PV Module">Solar PV Module</option>
-                    <option value="Solar Water Heater">Solar Water Heater</option>
-                    <option value="Rooftop Solar System">Rooftop Solar System</option>
-                    <option value="Solar Street Light">Solar Street Light</option>
-                    <option value="Solar Submersible Pump">Solar Submersible Pump</option>
+                    <option value="A" data-i18n="pump.A.name">નમૂના પંપ A</option>
+                    <option value="B" selected data-i18n="pump.B.name">નમૂના પંપ B</option>
+                    <option value="C" data-i18n="pump.C.name">નમૂના પંપ C</option>
+                    <option value="D" data-i18n="pump.D.name">નમૂના પંપ D</option>
+                    <option value="pv" data-i18n="prod.pv.title">સોલર PV મોડ્યુલ</option>
+                    <option value="heater" data-i18n="prod.heater.title">સોલર વોટર હીટર</option>
+                    <option value="rooftop" data-i18n="prod.rooftop.title">રૂફટોપ સોલર સિસ્ટમ</option>
+                    <option value="street" data-i18n="prod.street.title">સોલર સ્ટ્રીટ લાઇટ</option>
+                    <option value="submersible" data-i18n="prod.sub.title">સોલર સબમર્સિબલ પંપ</option>
                   </select>
                 </label>
               </div>
@@ -404,13 +551,14 @@
                 <textarea name="message" rows="3" data-i18n-placeholder="form.messagePh" placeholder="તમારી જરૂરિયાત જણાવો"></textarea>
               </label>
 
-              <button type="submit" class="btn btn-green btn-lg btn-block" data-i18n="form.submitEnquiry">પૂછપરછ નોંધાવો (ડેમો)</button>
-              <p class="form-demo-note" data-i18n="form.demoNote">ડેમો સૂચના: કોઈ માહિતી સર્વર પર મોકલવામાં કે સાચવવામાં આવતી નથી.</p>
+              <button type="submit" class="btn btn-green btn-lg btn-block" data-i18n="form.submitEnquiry">WhatsApp પર પૂછપરછ મોકલો (ડેમો)</button>
+              <p class="form-demo-note" data-i18n="form.demoNote">ડેમો સૂચના: કોઈ માહિતી સર્વર પર સાચવાતી નથી. WhatsApp ડેમો નંબર: 910000000000.</p>
             </form>
 
             <div class="form-success" id="enquiry-success" hidden>
-              <h3 data-i18n="form.okTitle">ડેમો વિનંતી સફળતાપૂર્વક નોંધાઈ!</h3>
-              <p data-i18n="form.okText">આ ફક્ત ક્લાયન્ટ ડેમો છે. તમારો સંદેશ વાસ્તવમાં VMD Solar Energy ને મોકલવામાં આવ્યો નથી.</p>
+              <h3 data-i18n="form.okTitle">WhatsApp સંદેશ તૈયાર છે!</h3>
+              <p data-i18n="form.okText">જો WhatsApp આપમેળે ન ખૂલ્યું હોય, તો નીચેના બટન પર ક્લિક કરો. ડેમો નંબર: 910000000000 — કોઈ માહિતી સર્વર પર સાચવવામાં આવતી નથી.</p>
+              <a href="https://wa.me/910000000000" id="enquiry-wa-fallback" class="btn btn-sun btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="form.openWaFallback">WhatsApp પર ખોલો (ડેમો) ↗</a>
               <button type="button" class="btn btn-outline" id="enquiry-reset" data-i18n="form.again">ફરી ભરો</button>
             </div>
           </div>
@@ -424,10 +572,15 @@
       <div>
         <strong class="footer-brand" data-i18n="brand.name">VMD સોલર એનર્જી</strong>
         <p data-i18n="footer.desc">હિંમતનગર, ગુજરાત માટે ઇન્ટરેક્ટિવ 3D સોલર એનર્જી વેબસાઇટ ડેમો પ્રસ્તાવ.</p>
-        <p class="footer-warn" data-i18n="footer.demoWarn">બધા ઉત્પાદન નામો, સ્પેસિફિકેશન, [District]/[Year] પ્લેસહોલ્ડર્સ અને WhatsApp નંબર (910000000000) ફક્ત ડેમો માટે છે.</p>
+        <p class="footer-hours">
+          <span data-i18n="footer.hours">સમય: સોમ–શનિ, સવારે 9:30 થી સાંજે 7:00 — ડેમો</span>
+          <span aria-hidden="true"> · </span>
+          <a href="https://maps.google.com/?q=Himmatnagar,+Gujarat,+India" class="footer-map-link" target="_blank" rel="noopener noreferrer" data-i18n="footer.mapsLink">Google Maps: હિંમતનગર ↗</a>
+        </p>
+        <p class="footer-warn" data-i18n="footer.demoWarn">બધા ઉત્પાદન નામો, નમૂના સ્પેસિફિકેશન, સમય અને WhatsApp નંબર (910000000000) ફક્ત ડેમો માટે છે.</p>
       </div>
       <div class="footer-meta">
-        <span data-i18n="footer.copy">© 2026 VMD Solar Energy (Demo Proposal)</span>
+        <span data-i18n="footer.copy">© 2026 VMD સોલર એનર્જી (ડેમો પ્રસ્તાવ)</span>
         <a href="#hero" data-i18n="footer.top">ઉપર જાઓ ↑</a>
       </div>
     </div>
@@ -439,7 +592,7 @@
       <div class="modal-head">
         <div>
           <h2 id="service-modal-title" data-i18n="modal.title">સર્વિસ વિનંતી</h2>
-          <p data-i18n="modal.sub">ડેમો ફોર્મ — કોઈ વાસ્તવિક ડેટા મોકલાતો નથી.</p>
+          <p data-i18n="modal.sub">ડેમો ફોર્મ — તમારી વિગતો સાથે WhatsApp સંદેશ તૈયાર થશે (910000000000).</p>
         </div>
         <button type="button" class="modal-close" id="close-service-modal" data-i18n-aria="modal.close" aria-label="બંધ કરો">×</button>
       </div>
@@ -466,7 +619,7 @@
           </label>
           <label class="field">
             <span data-i18n="form.pumpModel">પંપ મોડેલ</span>
-            <input type="text" name="pumpModel" required data-i18n-placeholder="form.pumpModelPh" placeholder="દા.ત. Sample Pump B" />
+            <input type="text" name="pumpModel" required data-i18n-placeholder="form.pumpModelPh" placeholder="દા.ત. નમૂના પંપ B / 5 HP પંપ" />
             <small class="field-error" aria-live="polite"></small>
           </label>
         </div>
@@ -477,17 +630,28 @@
           <small class="field-error" aria-live="polite"></small>
         </label>
 
-        <button type="submit" class="btn btn-green btn-lg btn-block" data-i18n="form.submitService">સર્વિસ વિનંતી મોકલો (ડેમો)</button>
-        <p class="form-demo-note" data-i18n="form.demoNote">ડેમો સૂચના: કોઈ માહિતી સર્વર પર મોકલવામાં કે સાચવવામાં આવતી નથી.</p>
+        <button type="submit" class="btn btn-green btn-lg btn-block" data-i18n="form.submitService">WhatsApp પર સર્વિસ વિનંતી મોકલો (ડેમો)</button>
+        <p class="form-demo-note" data-i18n="form.demoNote">ડેમો સૂચના: કોઈ માહિતી સર્વર પર સાચવાતી નથી. WhatsApp ડેમો નંબર: 910000000000.</p>
       </form>
 
       <div class="form-success" id="service-success" hidden>
-        <h3 data-i18n="form.okTitle">ડેમો વિનંતી સફળતાપૂર્વક નોંધાઈ!</h3>
-        <p data-i18n="form.okText">આ ફક્ત ક્લાયન્ટ ડેમો છે. તમારો સંદેશ વાસ્તવમાં VMD Solar Energy ને મોકલવામાં આવ્યો નથી.</p>
+        <h3 data-i18n="form.okTitle">WhatsApp સંદેશ તૈયાર છે!</h3>
+        <p data-i18n="form.okText">જો WhatsApp આપમેળે ન ખૂલ્યું હોય, તો નીચેના બટન પર ક્લિક કરો. ડેમો નંબર: 910000000000 — કોઈ માહિતી સર્વર પર સાચવવામાં આવતી નથી.</p>
+        <a href="https://wa.me/910000000000" id="service-wa-fallback" class="btn btn-sun btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="form.openWaFallback">WhatsApp પર ખોલો (ડેમો) ↗</a>
         <button type="button" class="btn btn-outline" id="service-reset" data-i18n="form.again">ફરી ભરો</button>
       </div>
     </div>
   </dialog>
+
+  <!-- Sticky Mobile Bottom Bar (< 900px only) -->
+  <nav class="mobile-sticky-bar" data-i18n-aria="sticky.aria" aria-label="ઝડપી સંપર્ક વિકલ્પો">
+    <a href="tel:+910000000000" class="sticky-action sticky-call">
+      <span data-i18n="sticky.call">કૉલ (ડેમો)</span>
+    </a>
+    <a href="https://wa.me/910000000000" id="sticky-wa-btn" class="sticky-action sticky-wa" target="_blank" rel="noopener noreferrer">
+      <span data-i18n="sticky.wa">WhatsApp</span>
+    </a>
+  </nav>
 
   <script type="module" src="/src/main.js"></script>
 </body>

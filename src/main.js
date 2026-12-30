@@ -5,11 +5,13 @@ import { createTranslator } from './data/i18n.js';
 import {
   PUMP_MODELS,
   OTHER_PRODUCTS,
-  LAND_TO_PUMP,
   GALLERY_ITEMS,
+  recommendPump,
   buildWhatsAppUrl
 } from './data/products.js';
-import { detectWebGL, getQualityProfile } from './three/capabilities.js';
+import { calculateSubsidy } from './data/subsidy.js';
+import { FAQ_ITEMS } from './data/faq.js';
+import { detectWebGL, getQualityProfile, getHeroAutoLoadDecision } from './three/capabilities.js';
 import { initHeroScene } from './three/heroScene.js';
 import { initShowcaseScene } from './three/showcaseScene.js';
 import { createStudioRenderer, initFinderPreview } from './three/studioRenderer.js';
@@ -36,14 +38,35 @@ let currentStoryStep = 0;
 let activeHotspot = null;
 let showcaseApi = null;
 let finderApi = null;
+let heroApi = null;
+let heroMode = 'poster'; // 'poster' | 'loading' | 'live' | 'no-webgl' | 'error'
 
 // ---------------- Helpers ----------------
+function applyExtendedI18n() {
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-alt');
+    if (key) el.setAttribute('alt', t(key));
+  });
+}
+
 function updateStaticWhatsAppLinks() {
   const generalUrl = buildWhatsAppUrl(t('wa.general'));
-  ['header-wa-btn', 'hero-wa-btn', 'drawer-wa-btn', 'contact-wa-btn'].forEach((id) => {
+  ['header-wa-btn', 'hero-wa-btn', 'drawer-wa-btn', 'contact-wa-btn', 'sticky-wa-btn'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.setAttribute('href', generalUrl);
   });
+}
+
+function getPumpDisplayName(pump) {
+  return t(pump.nameKey);
+}
+
+function getProductDisplayNameByValue(val) {
+  const pump = PUMP_MODELS.find((m) => m.id === val);
+  if (pump) return getPumpDisplayName(pump);
+  const prod = OTHER_PRODUCTS.find((p) => p.id === val);
+  if (prod) return t(prod.titleKey);
+  return val;
 }
 
 function updateStoryHud(step = currentStoryStep, progress = 0) {
@@ -62,6 +85,79 @@ function updateStoryHud(step = currentStoryStep, progress = 0) {
   }
 }
 
+// ---------------- Hero Poster / Live 3D Controller ----------------
+function setHeroUiState(mode, noteKey = '') {
+  heroMode = mode;
+  const track = document.getElementById('hero');
+  const canvas = document.getElementById('hero-canvas');
+  const launchBtn = document.getElementById('launch-3d-btn');
+  const noteEl = document.getElementById('hero-status-note');
+  const scrollCue = document.getElementById('hero-scroll-cue');
+  const isLive = mode === 'live';
+
+  track?.classList.toggle('is-static-hero', !isLive);
+  canvas?.classList.toggle('is-ready', isLive);
+  if (scrollCue) scrollCue.hidden = !isLive;
+
+  if (launchBtn) {
+    const showBtn = mode === 'poster' || mode === 'error' || mode === 'loading';
+    launchBtn.hidden = !showBtn;
+    launchBtn.disabled = mode === 'loading';
+    launchBtn.textContent = t(mode === 'loading' ? 'hero.launching3d' : 'hero.launch3d');
+  }
+
+  if (noteEl) {
+    if (noteKey) {
+      noteEl.dataset.noteKey = noteKey;
+      noteEl.textContent = t(noteKey);
+      noteEl.hidden = false;
+    } else {
+      delete noteEl.dataset.noteKey;
+      noteEl.textContent = '';
+      noteEl.hidden = true;
+    }
+  }
+}
+
+function startHero3D() {
+  if (heroApi || !hasWebGL) return;
+  const canvas = document.getElementById('hero-canvas');
+  const heroOverlay = document.getElementById('hero-overlay');
+  const storyHud = document.getElementById('story-hud');
+  const storyRail = document.getElementById('story-progress-rail');
+
+  setHeroUiState('loading', '');
+
+  initHeroScene({
+    canvas,
+    quality,
+    onProgress(progress) {
+      const heroOpacity = Math.max(0, 1 - progress * 5.2);
+      heroOverlay.style.opacity = heroOpacity.toFixed(3);
+      heroOverlay.style.pointerEvents = heroOpacity > 0.12 ? 'auto' : 'none';
+      const showStory = progress > 0.13 && progress < 0.99;
+      storyHud.classList.toggle('is-visible', showStory);
+      storyRail?.classList.toggle('is-visible', showStory);
+      const fillEl = document.getElementById('story-progress-fill');
+      if (fillEl) fillEl.style.width = `${(progress * 100).toFixed(1)}%`;
+    },
+    onStoryStep(step, progress) {
+      updateStoryHud(step, progress);
+    },
+    onContextLost() {
+      heroApi = null;
+      setHeroUiState('error', 'hero.error3dNote');
+    }
+  }).then((api) => {
+    heroApi = api;
+    setHeroUiState('live', '');
+    ScrollTrigger.refresh();
+  }).catch((err) => {
+    console.warn('Hero 3D scene fallback to poster:', err);
+    setHeroUiState('error', 'hero.error3dNote');
+  });
+}
+
 // ---------------- Model Selector & Showcase UI ----------------
 function renderModelSelector() {
   const wrap = document.getElementById('model-selector');
@@ -74,7 +170,7 @@ function renderModelSelector() {
     btn.className = 'model-btn' + (p.id === selectedPumpId ? ' is-active' : '');
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', p.id === selectedPumpId ? 'true' : 'false');
-    btn.innerHTML = `<strong>${p.code}</strong><span>${t(p.landKey)}</span>`;
+    btn.innerHTML = `<strong>${getPumpDisplayName(p)}</strong><span>${t(p.landKey)}</span>`;
     btn.addEventListener('click', () => {
       selectedPumpId = p.id;
       renderModelSelector();
@@ -87,17 +183,18 @@ function renderModelSelector() {
 
 function updateSelectedPumpPanel() {
   const p = PUMP_MODELS.find((m) => m.id === selectedPumpId) || PUMP_MODELS[1];
-  document.getElementById('sel-pump-name').textContent = p.code;
-  document.getElementById('sel-pump-watts').textContent = p.watts;
+  const displayName = getPumpDisplayName(p);
+  document.getElementById('sel-pump-name').textContent = displayName;
+  document.getElementById('sel-pump-watts').textContent = t(p.specKey);
   document.getElementById('sel-pump-benefit').textContent = t(p.benefitKey);
   document.getElementById('sel-pump-panels').textContent = t('showcase.panelCount', { n: p.panelsCount });
   document.getElementById('sel-pump-land').textContent = t(p.landKey);
-  document.getElementById('sel-pump-flow').textContent = `${p.flowStrength.toFixed(2)}× (demo)`;
+  document.getElementById('sel-pump-flow').textContent = t('showcase.flowVal', { x: p.flowStrength.toFixed(2) });
 
   const waBtn = document.getElementById('sel-pump-wa');
   const waText = document.getElementById('sel-pump-wa-text');
-  waBtn.href = buildWhatsAppUrl(t('wa.product', { product: p.code }));
-  waText.textContent = t('showcase.waCta', { pump: p.code });
+  waBtn.href = buildWhatsAppUrl(t('wa.product', { product: displayName }));
+  waText.textContent = t('showcase.waCta', { pump: displayName });
 }
 
 function updateHotspotPopover() {
@@ -114,35 +211,111 @@ function updateHotspotPopover() {
   pop.classList.add('is-open');
 }
 
-// ---------------- Smart Pump Finder ----------------
+// ---------------- Gujarat Rooftop Solar Subsidy Calculator ----------------
+function updateSubsidyCalculator() {
+  const sizeKey = document.querySelector('input[name="sub-size"]:checked')?.value || '2';
+  const cat = document.querySelector('input[name="sub-cat"]:checked')?.value || 'general';
+  const res = calculateSubsidy(sizeKey, cat);
+
+  const netEl = document.getElementById('sub-net-cost');
+  const tagEl = document.getElementById('sub-share-tag');
+  const benchEl = document.getElementById('sub-benchmark');
+  const centralEl = document.getElementById('sub-central');
+  const stateEl = document.getElementById('sub-state-topup');
+  const noteEl = document.getElementById('sub-special-note');
+  const waBtn = document.getElementById('sub-wa-btn');
+
+  if (!netEl) return;
+
+  const formatINR = (val) => `₹${new Intl.NumberFormat('en-IN').format(Math.round(val))}`;
+
+  if (res.stateEligible) {
+    netEl.textContent = res.userPaysText;
+    tagEl.textContent = t('subsidy.shareTag', { pct: res.pct });
+    tagEl.classList.remove('is-ineligible');
+    benchEl.textContent = res.benchmarkText;
+    centralEl.textContent = formatINR(res.central);
+    stateEl.textContent = res.stateText;
+
+    if (res.isApprox) {
+      noteEl.textContent = t('subsidy.approxNote');
+      noteEl.hidden = false;
+    } else {
+      noteEl.hidden = true;
+    }
+  } else {
+    netEl.textContent = t('subsidy.quoteFormula');
+    tagEl.textContent = t('subsidy.noTopupTag');
+    tagEl.classList.add('is-ineligible');
+    benchEl.textContent = t('subsidy.benchmarkQuote');
+    centralEl.textContent = formatINR(res.central);
+    stateEl.textContent = res.stateText;
+    noteEl.textContent = t('subsidy.capNote');
+    noteEl.hidden = false;
+  }
+
+  const catLabel = t(cat === 'scst' ? 'subsidy.cat.scst' : 'subsidy.cat.general');
+  waBtn.href = buildWhatsAppUrl(t('wa.subsidy', { kw: res.tier.label, category: catLabel }));
+}
+
+// ---------------- Smarter Agricultural Pump Finder ----------------
 function updateFinder() {
   const form = document.getElementById('finder-form');
   if (!form) return;
   const land = form.querySelector('input[name="land"]:checked')?.value || '2-5';
-  const cropSel = document.getElementById('finder-crop');
   const depthSel = document.getElementById('finder-depth');
-  const cropText = cropSel.options[cropSel.selectedIndex]?.textContent || '';
-  const depthText = depthSel.options[depthSel.selectedIndex]?.textContent || '';
+  const gridSel = document.getElementById('finder-grid');
+  const cropSel = document.getElementById('finder-crop');
+
+  const depth = depthSel?.value || '30-100';
+  const grid = gridSel?.value || 'none';
+  const crop = cropSel?.value || 'cotton';
+
   const landLabelKey = { '1-2': 'finder.land1', '2-5': 'finder.land2', '5-10': 'finder.land3', '10+': 'finder.land4' }[land];
   const landText = t(landLabelKey);
+  const depthText = t(`finder.depth.${depth}`);
+  const gridText = t(`finder.grid.${grid}`);
+  const cropText = t(`finder.crop.${crop}`);
 
-  const recId = LAND_TO_PUMP[land] || 'B';
-  const recPump = PUMP_MODELS.find((m) => m.id === recId) || PUMP_MODELS[1];
+  const rec = recommendPump({ depth, land, crop, grid });
+  const recPump = PUMP_MODELS.find((m) => m.id === rec.pumpId) || PUMP_MODELS[1];
+  const pumpName = getPumpDisplayName(recPump);
+  const typeText = t(rec.pumpTypeKey);
 
-  document.getElementById('finder-pump-title').textContent = recPump.code;
-  document.getElementById('finder-pump-explain').textContent = t('finder.resultExplain', {
+  document.getElementById('finder-pump-title').textContent = pumpName;
+  document.getElementById('finder-hp-spec').textContent = t('finder.hpSpec', { hp: rec.hpRange, type: typeText });
+
+  let explain = t('finder.resultExplain', {
+    depth: depthText,
     land: landText,
     crop: cropText,
-    pump: recPump.code
+    hp: rec.hpRange,
+    type: typeText,
+    pump: pumpName
   });
+  if (rec.adjustedUp) explain += ` ${t('finder.adjustedNote')}`;
+  document.getElementById('finder-pump-explain').textContent = explain;
+  document.getElementById('finder-grid-note').textContent = t(rec.gridNoteKey);
+
+  const warnBox = document.getElementById('finder-power-warning');
+  if (warnBox) warnBox.hidden = !rec.showDaytimeWarning;
+
   document.getElementById('finder-wa-btn').href = buildWhatsAppUrl(
-    t('wa.finder', { land: landText, crop: cropText, depth: depthText, pump: recPump.code })
+    t('wa.finder', {
+      depth: depthText,
+      grid: gridText,
+      land: landText,
+      crop: cropText,
+      hp: rec.hpRange,
+      type: typeText,
+      pump: pumpName
+    })
   );
 
   finderApi?.updatePump(recPump);
 }
 
-// ---------------- Product Catalogue (Distinct Asymmetric Layouts) ----------------
+// ---------------- Product Catalogue & Gallery ----------------
 function renderCatalogueShell() {
   const root = document.getElementById('catalogue-layout');
   if (!root) return;
@@ -155,19 +328,20 @@ function renderCatalogueShell() {
     const article = document.createElement('article');
     article.className = `product-item is-${prod.layout}`;
     article.dataset.productId = prod.id;
+    const titleText = t(prod.titleKey);
     article.innerHTML = `
       <div class="product-visual">
-        <img data-studio-model="${prod.modelPath}" data-studio-id="${prod.id}" alt="${t(prod.titleKey)}" />
+        <img data-studio-model="${prod.modelPath}" data-studio-id="${prod.id}" data-i18n-alt="${prod.titleKey}" alt="${titleText}" />
       </div>
       <div class="product-body">
         <span class="product-tag" data-i18n="${prod.tagKey}">${t(prod.tagKey)}</span>
-        <h3 data-i18n="${prod.titleKey}">${t(prod.titleKey)}</h3>
+        <h3 data-i18n="${prod.titleKey}">${titleText}</h3>
         <p data-i18n="${prod.lineKey}">${t(prod.lineKey)}</p>
         <div class="product-spec" data-i18n="${prod.specKey}">${t(prod.specKey)}</div>
-        <a href="${buildWhatsAppUrl(t('wa.product', { product: prod.waName }))}"
+        <a href="${buildWhatsAppUrl(t('wa.product', { product: titleText }))}"
            class="btn ${prod.layout === 'featured' ? 'btn-sun' : 'btn-dark'}"
            target="_blank" rel="noopener noreferrer"
-           data-wa-product="${prod.waName}"
+           data-wa-product-key="${prod.titleKey}"
            data-i18n="products.enquire">${t('products.enquire')}</a>
       </div>
     `;
@@ -191,7 +365,7 @@ function renderGalleryShell() {
     card.className = 'gallery-card';
     card.innerHTML = `
       <div class="gallery-thumb">
-        <img data-gallery-model="./models/${item.model}.glb" data-gallery-preset="${item.preset}" alt="${t(item.titleKey)}" />
+        <img data-gallery-model="./models/${item.model}.glb" data-gallery-preset="${item.preset}" data-i18n-alt="${item.titleKey}" alt="${t(item.titleKey)}" />
         <span data-i18n="gallery.tag">${t('gallery.tag')}</span>
       </div>
       <figcaption class="gallery-meta">
@@ -200,6 +374,25 @@ function renderGalleryShell() {
       </figcaption>
     `;
     rail.appendChild(card);
+  });
+}
+
+function renderFaq() {
+  const list = document.getElementById('faq-list');
+  if (!list) return;
+  list.innerHTML = '';
+
+  FAQ_ITEMS.forEach((item, index) => {
+    const details = document.createElement('details');
+    details.className = 'faq-item';
+    if (index === 0) details.open = true;
+    details.innerHTML = `
+      <summary data-i18n="${item.qKey}">${t(item.qKey)}</summary>
+      <div class="faq-answer">
+        <p data-i18n="${item.aKey}">${t(item.aKey)}</p>
+      </div>
+    `;
+    list.appendChild(details);
   });
 }
 
@@ -250,11 +443,12 @@ async function hydrateStudioVisuals() {
   studio.dispose();
 }
 
-// ---------------- Forms (Local Demo Only) ----------------
-function wireDemoForm(formId, successId, resetId) {
+// ---------------- Forms → Open Pre-Filled WhatsApp + Inline Fallback ----------------
+function wireWhatsAppForm(formId, successId, resetId, fallbackLinkId, type) {
   const form = document.getElementById(formId);
   const success = document.getElementById(successId);
   const resetBtn = document.getElementById(resetId);
+  const fallbackLink = document.getElementById(fallbackLinkId);
   if (!form || !success) return;
 
   function setErr(input, msg) {
@@ -280,10 +474,33 @@ function wireDemoForm(formId, successId, resetId) {
         valid = false;
       }
     });
-
     if (!valid) return;
+
+    const fd = new FormData(form);
+    const lines = [];
+    if (type === 'enquiry') {
+      lines.push(t('wa.enquiryHeader'));
+      lines.push(`${t('wa.lbl.name')}: ${String(fd.get('name') || '').trim()}`);
+      lines.push(`${t('wa.lbl.village')}: ${String(fd.get('village') || '').trim()}`);
+      lines.push(`${t('wa.lbl.phone')}: ${String(fd.get('phone') || '').trim()}`);
+      lines.push(`${t('wa.lbl.product')}: ${getProductDisplayNameByValue(String(fd.get('product') || 'B'))}`);
+      const msg = String(fd.get('message') || '').trim();
+      if (msg) lines.push(`${t('wa.lbl.message')}: ${msg}`);
+    } else {
+      lines.push(t('wa.serviceHeader'));
+      lines.push(`${t('wa.lbl.name')}: ${String(fd.get('name') || '').trim()}`);
+      lines.push(`${t('wa.lbl.village')}: ${String(fd.get('village') || '').trim()}`);
+      lines.push(`${t('wa.lbl.phone')}: ${String(fd.get('phone') || '').trim()}`);
+      lines.push(`${t('wa.lbl.pumpModel')}: ${String(fd.get('pumpModel') || '').trim()}`);
+      lines.push(`${t('wa.lbl.problem')}: ${String(fd.get('problem') || '').trim()}`);
+    }
+
+    const url = buildWhatsAppUrl(lines.join('\n'));
+    if (fallbackLink) fallbackLink.setAttribute('href', url);
+
     form.hidden = true;
     success.hidden = false;
+    window.open(url, '_blank', 'noopener,noreferrer');
   });
 
   resetBtn?.addEventListener('click', () => {
@@ -323,7 +540,6 @@ function wireNavigation() {
     });
   });
 
-  // Active nav indicator
   const sections = navLinks
     .map((a) => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);
@@ -351,9 +567,7 @@ function wireModal() {
     if (typeof modal.showModal === 'function') modal.showModal();
     else modal.setAttribute('open', '');
   });
-  closeBtn?.addEventListener('click', () => {
-    modal.close();
-  });
+  closeBtn?.addEventListener('click', () => modal.close());
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) modal.close();
   });
@@ -364,14 +578,25 @@ function wireLanguageSwitch() {
     btn.addEventListener('click', () => {
       const lang = btn.getAttribute('data-lang-btn');
       i18n.setLang(lang);
+      applyExtendedI18n();
       updateStaticWhatsAppLinks();
       updateStoryHud(currentStoryStep);
       renderModelSelector();
       updateSelectedPumpPanel();
       updateHotspotPopover();
+      updateSubsidyCalculator();
       updateFinder();
-      document.querySelectorAll('[data-wa-product]').forEach((el) => {
-        el.href = buildWhatsAppUrl(t('wa.product', { product: el.dataset.waProduct }));
+
+      const noteEl = document.getElementById('hero-status-note');
+      if (noteEl?.dataset.noteKey) noteEl.textContent = t(noteEl.dataset.noteKey);
+      const launchBtn = document.getElementById('launch-3d-btn');
+      if (launchBtn && !launchBtn.hidden) {
+        launchBtn.textContent = t(heroMode === 'loading' ? 'hero.launching3d' : 'hero.launch3d');
+      }
+
+      document.querySelectorAll('[data-wa-product-key]').forEach((el) => {
+        const name = t(el.dataset.waProductKey);
+        el.href = buildWhatsAppUrl(t('wa.product', { product: name }));
       });
     });
   });
@@ -379,15 +604,15 @@ function wireLanguageSwitch() {
 
 function initSectionReveals() {
   if (quality.reduced) return;
-  document.querySelectorAll('.section-head, .trust-pillar, .service-band, .product-item').forEach((el) => {
+  document.querySelectorAll('.editorial-head, .trust-pillar, .service-band, .product-item, .subsidy-ledger, .kusum-notice').forEach((el) => {
     gsap.from(el, {
-      y: 26,
+      y: 22,
       opacity: 0,
-      duration: 0.72,
+      duration: 0.65,
       ease: 'power3.out',
       scrollTrigger: {
         trigger: el,
-        start: 'top 86%',
+        start: 'top 88%',
         once: true
       }
     });
@@ -396,36 +621,43 @@ function initSectionReveals() {
 
 // ---------------- Boot ----------------
 async function boot() {
-  document.getElementById('quality-tier-label').textContent = quality.tier;
-
   renderCatalogueShell();
   renderGalleryShell();
+  renderFaq();
   i18n.apply();
+  applyExtendedI18n();
   updateStaticWhatsAppLinks();
   renderModelSelector();
   updateSelectedPumpPanel();
+  updateSubsidyCalculator();
   updateFinder();
   wireNavigation();
   wireModal();
   wireLanguageSwitch();
-  wireDemoForm('enquiry-form', 'enquiry-success', 'enquiry-reset');
-  wireDemoForm('service-form', 'service-success', 'service-reset');
+  wireWhatsAppForm('enquiry-form', 'enquiry-success', 'enquiry-reset', 'enquiry-wa-fallback', 'enquiry');
+  wireWhatsAppForm('service-form', 'service-success', 'service-reset', 'service-wa-fallback', 'service');
 
-  // Wire Pump Finder live updates
+  // Wire Subsidy Calculator
+  document.querySelectorAll('input[name="sub-cat"], input[name="sub-size"]').forEach((input) => {
+    input.addEventListener('change', updateSubsidyCalculator);
+  });
+
+  // Wire Smarter Pump Finder
   document.getElementById('finder-form')?.addEventListener('change', updateFinder);
 
-  // Wire Showcase hotspot close & camera presets
+  // Wire Hero Launch 3D tap button
+  document.getElementById('launch-3d-btn')?.addEventListener('click', () => {
+    startHero3D();
+  });
+
+  // Wire Showcase controls
   document.getElementById('hotspot-close')?.addEventListener('click', () => {
     activeHotspot = null;
     updateHotspotPopover();
     showcaseApi?.clearActiveHotspot();
   });
-  document.getElementById('showcase-zoom-in')?.addEventListener('click', () => {
-    showcaseApi?.zoomBy(0.78);
-  });
-  document.getElementById('showcase-zoom-out')?.addEventListener('click', () => {
-    showcaseApi?.zoomBy(1.28);
-  });
+  document.getElementById('showcase-zoom-in')?.addEventListener('click', () => showcaseApi?.zoomBy(0.78));
+  document.getElementById('showcase-zoom-out')?.addEventListener('click', () => showcaseApi?.zoomBy(1.28));
   document.getElementById('showcase-reset')?.addEventListener('click', () => {
     showcaseApi?.goToView('hero');
     document.querySelectorAll('[data-cam-view]').forEach((b) => {
@@ -440,70 +672,46 @@ async function boot() {
     });
   });
 
+  // Hero auto-load decision (always instant poster first; auto-upgrade to 3D unless Save-Data/2G/low-end/no-WebGL)
+  const decision = getHeroAutoLoadDecision(quality, hasWebGL);
   if (!hasWebGL) {
-    document.getElementById('webgl-fallback').hidden = false;
-    document.getElementById('hero-canvas').style.display = 'none';
-    return;
+    setHeroUiState('no-webgl', 'hero.noWebglNote');
+  } else if (decision.autoLoad) {
+    startHero3D();
+  } else {
+    setHeroUiState('poster', 'hero.staticNote');
   }
 
-  // Hero + Scroll Storytelling Canvas
-  const heroOverlay = document.getElementById('hero-overlay');
-  const storyHud = document.getElementById('story-hud');
-  const storyRail = document.getElementById('story-progress-rail');
-  initHeroScene({
-    canvas: document.getElementById('hero-canvas'),
-    quality,
-    onProgress(progress) {
-      const heroOpacity = Math.max(0, 1 - progress * 5.2);
-      heroOverlay.style.opacity = heroOpacity.toFixed(3);
-      heroOverlay.style.pointerEvents = heroOpacity > 0.12 ? 'auto' : 'none';
-      const showStory = progress > 0.13 && progress < 0.99;
-      storyHud.classList.toggle('is-visible', showStory);
-      storyRail?.classList.toggle('is-visible', showStory);
-      const fillEl = document.getElementById('story-progress-fill');
-      if (fillEl) fillEl.style.width = `${(progress * 100).toFixed(1)}%`;
-    },
-    onStoryStep(step, progress) {
-      updateStoryHud(step, progress);
-    }
-  }).catch((err) => {
-    console.error('Hero 3D scene failed:', err);
-    document.getElementById('webgl-fallback').hidden = false;
-  });
+  // Secondary 3D scenes & studio renders
+  if (hasWebGL) {
+    const initialPump = PUMP_MODELS.find((m) => m.id === selectedPumpId) || PUMP_MODELS[1];
+    const loadSecondary = () => {
+      initShowcaseScene({
+        canvas: document.getElementById('showcase-canvas'),
+        hotspotLayer: document.getElementById('hotspot-layer'),
+        quality,
+        initialPump,
+        t,
+        onHotspotSelect(hs) {
+          activeHotspot = hs;
+          updateHotspotPopover();
+        }
+      }).then((api) => { showcaseApi = api; }).catch((err) => console.warn('Showcase failed:', err));
 
-  // Initialize Interactive Showcase + Finder + Studio Snapshots lazily when ready
-  const initialPump = PUMP_MODELS.find((m) => m.id === selectedPumpId) || PUMP_MODELS[1];
+      initFinderPreview({
+        canvas: document.getElementById('finder-canvas'),
+        quality,
+        initialPump
+      }).then((api) => {
+        finderApi = api;
+        updateFinder();
+      }).catch((err) => console.warn('Finder preview failed:', err));
 
-  const loadSecondaryScenes = () => {
-    initShowcaseScene({
-      canvas: document.getElementById('showcase-canvas'),
-      hotspotLayer: document.getElementById('hotspot-layer'),
-      quality,
-      initialPump,
-      onHotspotSelect(hs) {
-        activeHotspot = hs;
-        updateHotspotPopover();
-      }
-    }).then((api) => {
-      showcaseApi = api;
-    }).catch((err) => console.error('Showcase scene failed:', err));
+      hydrateStudioVisuals();
+    };
 
-    initFinderPreview({
-      canvas: document.getElementById('finder-canvas'),
-      quality,
-      initialPump
-    }).then((api) => {
-      finderApi = api;
-      updateFinder();
-    }).catch((err) => console.error('Finder preview failed:', err));
-
-    hydrateStudioVisuals();
-  };
-
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(loadSecondaryScenes, { timeout: 1200 });
-  } else {
-    setTimeout(loadSecondaryScenes, 250);
+    if ('requestIdleCallback' in window) requestIdleCallback(loadSecondary, { timeout: 1200 });
+    else setTimeout(loadSecondary, 250);
   }
 
   initSectionReveals();

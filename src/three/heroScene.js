@@ -129,7 +129,7 @@ function createCropClusterGeometry() {
   return geo;
 }
 
-export async function initHeroScene({ canvas, quality, onStoryStep, onProgress }) {
+export async function initHeroScene({ canvas, quality, onStoryStep, onProgress, onContextLost }) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: quality.antialias,
@@ -525,6 +525,7 @@ export async function initHeroScene({ canvas, quality, onStoryStep, onProgress }
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     if (rafId) cancelAnimationFrame(rafId);
+    onContextLost?.(e);
   });
 
   // Choreographed Hero Entrance Timeline — runs AFTER real GLB models mount so user ALWAYS sees it!

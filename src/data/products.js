@@ -6,9 +6,10 @@ export const WA_NUMBER = '910000000000'; // Demo number only — never a real ph
 export const PUMP_MODELS = [
   {
     id: 'A',
-    code: 'Sample Pump A',
+    nameKey: 'pump.A.name',
     tier: 'compact',
-    watts: 'XX W (Sample)',
+    specKey: 'pump.wattsSample',
+    hpLabelKey: 'pump.A.hp',
     panelsCount: 2,
     landKey: 'pump.A.land',
     benefitKey: 'pump.A.benefit',
@@ -22,9 +23,10 @@ export const PUMP_MODELS = [
   },
   {
     id: 'B',
-    code: 'Sample Pump B',
+    nameKey: 'pump.B.name',
     tier: 'balanced',
-    watts: 'XX W (Sample)',
+    specKey: 'pump.wattsSample',
+    hpLabelKey: 'pump.B.hp',
     panelsCount: 4,
     landKey: 'pump.B.land',
     benefitKey: 'pump.B.benefit',
@@ -38,9 +40,10 @@ export const PUMP_MODELS = [
   },
   {
     id: 'C',
-    code: 'Sample Pump C',
+    nameKey: 'pump.C.name',
     tier: 'high',
-    watts: 'XX W (Sample)',
+    specKey: 'pump.wattsSample',
+    hpLabelKey: 'pump.C.hp',
     panelsCount: 6,
     landKey: 'pump.C.land',
     benefitKey: 'pump.C.benefit',
@@ -54,9 +57,10 @@ export const PUMP_MODELS = [
   },
   {
     id: 'D',
-    code: 'Sample Pump D',
+    nameKey: 'pump.D.name',
     tier: 'heavy',
-    watts: 'XX W (Sample)',
+    specKey: 'pump.wattsSample',
+    hpLabelKey: 'pump.D.hp',
     panelsCount: 8,
     landKey: 'pump.D.land',
     benefitKey: 'pump.D.benefit',
@@ -105,8 +109,7 @@ export const OTHER_PRODUCTS = [
     lineKey: 'prod.pv.line',
     specKey: 'prod.pv.spec',
     tagKey: 'prod.pv.tag',
-    layout: 'featured',
-    waName: 'Solar PV Module'
+    layout: 'featured'
   },
   {
     id: 'heater',
@@ -115,8 +118,7 @@ export const OTHER_PRODUCTS = [
     lineKey: 'prod.heater.line',
     specKey: 'prod.heater.spec',
     tagKey: 'prod.heater.tag',
-    layout: 'split',
-    waName: 'Solar Water Heater'
+    layout: 'split'
   },
   {
     id: 'rooftop',
@@ -125,8 +127,7 @@ export const OTHER_PRODUCTS = [
     lineKey: 'prod.rooftop.line',
     specKey: 'prod.rooftop.spec',
     tagKey: 'prod.rooftop.tag',
-    layout: 'wide',
-    waName: 'Rooftop Solar System'
+    layout: 'wide'
   },
   {
     id: 'street',
@@ -135,8 +136,7 @@ export const OTHER_PRODUCTS = [
     lineKey: 'prod.street.line',
     specKey: 'prod.street.spec',
     tagKey: 'prod.street.tag',
-    layout: 'compact',
-    waName: 'Solar Street Light'
+    layout: 'compact'
   },
   {
     id: 'submersible',
@@ -145,17 +145,47 @@ export const OTHER_PRODUCTS = [
     lineKey: 'prod.sub.line',
     specKey: 'prod.sub.spec',
     tagKey: 'prod.sub.tag',
-    layout: 'compact',
-    waName: 'Solar Submersible Pump'
+    layout: 'compact'
   }
 ];
 
-export const LAND_TO_PUMP = {
-  '1-2': 'A',
-  '2-5': 'B',
-  '5-10': 'C',
-  '10+': 'D'
+// Smarter Agricultural Pump Finder mapping
+// Depth (ft) sets practical base pump type & HP; larger acreage and high-water-demand crops bump slightly upward.
+const DEPTH_TIERS = {
+  '0-30': { baseTier: 0, baseType: 'surface' }, // 1–2 HP Surface
+  '30-100': { baseTier: 2, baseType: 'submersible' }, // 3–5 HP Submersible
+  '100-200': { baseTier: 3, baseType: 'submersible' }, // 5–7.5 HP Submersible
+  '200-300+': { baseTier: 4, baseType: 'submersible' } // 7.5–10 HP Submersible
 };
+
+const HP_TIERS = [
+  { hp: '1–2 HP', pumpId: 'A' },
+  { hp: '2–3 HP', pumpId: 'A' },
+  { hp: '3–5 HP', pumpId: 'B' },
+  { hp: '5–7.5 HP', pumpId: 'C' },
+  { hp: '7.5–10 HP', pumpId: 'D' }
+];
+
+export function recommendPump({ depth = '30-100', land = '2-5', crop = 'cotton', grid = 'none' } = {}) {
+  const cfg = DEPTH_TIERS[depth] || DEPTH_TIERS['30-100'];
+  let bump = 0;
+  if (land === '5-10') bump += 0.5;
+  else if (land === '10+') bump += 1;
+  if (crop === 'cotton' || crop === 'wheat') bump += 0.5;
+
+  const step = Math.floor(bump);
+  const tierIdx = Math.min(HP_TIERS.length - 1, cfg.baseTier + step);
+  const tier = HP_TIERS[tierIdx];
+
+  return {
+    hpRange: tier.hp,
+    pumpTypeKey: cfg.baseType === 'surface' ? 'finder.type.surface' : 'finder.type.submersible',
+    pumpId: tier.pumpId,
+    adjustedUp: step > 0,
+    showDaytimeWarning: grid === 'daytime',
+    gridNoteKey: grid === 'daytime' ? 'finder.gridNote.daytime' : grid === 'night' ? 'finder.gridNote.night' : 'finder.gridNote.none'
+  };
+}
 
 export const GALLERY_ITEMS = [
   {
